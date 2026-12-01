@@ -307,10 +307,6 @@
     rdfs:range xsd:integer ;
     rdfs:comment "Number of analyzed Git trees containing SHACL shape documents."@en .
 
-:content_sha256_groups a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of distinct document contents identified by SHA-256."@en .
-
 :parsed_file_rows a rdf:Property ;
     rdfs:range xsd:integer ;
     rdfs:comment "Number of parsed file records in the extraction tables."@en .

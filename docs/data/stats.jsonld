@@ -211,10 +211,6 @@
       "@id": "sef:trees_with_shape_documents",
       "@type": "xsd:integer"
     },
-    "content_sha256_groups": {
-      "@id": "sef:content_sha256_groups",
-      "@type": "xsd:integer"
-    },
     "parsed_file_rows": {
       "@id": "sef:parsed_file_rows",
       "@type": "xsd:integer"
@@ -817,7 +813,6 @@
         "parse_error_files": 263,
         "shape_documents": 50625,
         "trees_with_shape_documents": 3657,
-        "content_sha256_groups": 33230,
         "parsed_file_rows": 1386769,
         "parsed_shape_rows": 4019975,
         "parsed_constraint_rows": 14599701,
@@ -2443,7 +2438,6 @@
       "has_domain_classification": {
         "@type": "DomainClassificationAnalysis",
         "shape_documents": 50625,
-        "content_sha256_groups": 33230,
         "git_trees": 3657,
         "donor_families": 3646,
         "documents_with_application_domain": 16227,
