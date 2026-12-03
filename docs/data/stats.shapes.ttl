@@ -7,6 +7,9 @@
 @prefix sef:  <https://w3id.org/shacl-en-forme/vocab#> .
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 
+#
+# Analysis results
+#
 sef:AnalysisResultsShape
     a sh:NodeShape ;
     sh:targetClass sef:AnalysisResults ;
@@ -16,125 +19,579 @@ sef:AnalysisResultsShape
         sh:minCount 1 ; sh:maxCount 1 ;
     ] ;
     sh:property [
+        sh:path sef:intended_unique_verified_trees ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:unavailable_distinct_git_trees ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:lower_bound ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
         sh:path sef:has_coverage ;
-        sh:class sef:DatasetCoverage ;
+        sh:node sef:DatasetCoverageShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_shape_inventory ;
+        sh:node sef:ShapeInventoryShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_constraint_frequencies ;
+        sh:node sef:FeatureFrequencyAnalysisShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_target_frequencies ;
+        sh:node sef:FeatureFrequencyAnalysisShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_sparql_analysis ;
+        sh:node sef:SparqlAnalysisShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_property_path_analysis ;
+        sh:node sef:PropertyPathAnalysisShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_repository_view ;
+        sh:node sef:RepositoryViewShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_concentration ;
+        sh:node sef:ConcentrationAnalysisShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_alignment ;
+        sh:node sef:AlignmentAnalysisShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_vocabulary_usage ;
+        sh:node sef:VocabularyUsageAnalysisShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_owl_shacl_comparison ;
+        sh:node sef:OwlShaclConstraintAnalysisShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] ;
     sh:property [
         sh:path sef:has_consistency ;
-        sh:class sef:ConsistencyAnalysis ;
+        sh:node sef:ConsistencyAnalysisShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] ;
     sh:property [
         sh:path sef:has_document_characteristics ;
-        sh:class sef:DocumentCharacteristicsAnalysis ;
-        sh:minCount 1 ; sh:maxCount 1 ;
-    ] ;
-    sh:property [
-        sh:path sef:has_domain_classification ;
-        sh:class sef:DomainClassificationAnalysis ;
+        sh:node sef:DocumentCharacteristicsAnalysisShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] ;
     sh:property [
         sh:path sef:has_shape_characteristics ;
-        sh:class sef:ShapeCharacteristicsAnalysis ;
+        sh:node sef:ShapeCharacteristicsAnalysisShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_domain_classification ;
+        sh:node sef:DomainClassificationAnalysisShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_shape_distribution ;
+        sh:node sef:ShapeDistributionAnalysisShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_term_declaration_analysis ;
+        sh:node sef:TermDeclarationAnalysisShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_document_declaration_analysis ;
+        sh:node sef:DocumentDeclarationAnalysisShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_satisfiability_analysis ;
+        sh:node sef:SatisfiabilityAnalysisShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_complexity_classification ;
+        sh:node sef:ComplexityClassificationAnalysisShape ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] ;
     sh:property [
         sh:path sef:has_cardinality_value_analysis ;
-        sh:class sef:CardinalityValueAnalysis ;
+        sh:node sef:CardinalityValueAnalysisShape ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+#
+# Coverage and inventory
+#
+
+sef:DatasetCoverageShape
+    a sh:NodeShape ;
+    sh:targetClass sef:DatasetCoverage ;
+    sh:property [
+        sh:path sef:verified_repositories ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:intended_unique_verified_trees ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:extracted_unique_trees ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:inventory_files ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:parsed_files ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:jsonld_context_unresolved_files ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:sniff_rejected_files ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:parse_error_files ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:shape_documents ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:trees_with_shape_documents ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:parsed_file_rows ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:parsed_shape_rows ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:parsed_constraint_rows ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:parsed_ontology_term_rows ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:parsed_path_declaration_rows ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:discovery_date ;
+        sh:datatype xsd:date ;
         sh:maxCount 1 ;
     ] ;
     sh:property [
-        sh:path sef:has_complexity_classification ;
-        sh:class sef:ComplexityClassificationAnalysis ;
-        sh:maxCount 1 ;
-    ] ;
-    sh:property [
-        sh:path sef:has_satisfiability_analysis ;
-        sh:class sef:SatisfiabilityAnalysis ;
+        sh:path sef:code_search_queries ;
+        sh:datatype xsd:integer ;
         sh:maxCount 1 ;
     ] .
 
-sef:ShapeCharacteristicsAnalysisShape
+sef:ShapeInventoryShape
     a sh:NodeShape ;
-    sh:targetClass sef:ShapeCharacteristicsAnalysis ;
+    sh:targetClass sef:ShapeInventory ;
     sh:property [
         sh:path sef:denominator_extracted_trees ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:node_shapes ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:property_shapes ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:distinct_shapes ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_distribution ;
+        sh:node sef:DistributionSummaryShape ;
+        sh:minCount 1 ;
+    ] .
+
+sef:DistributionSummaryShape
+    a sh:NodeShape ;
+    sh:targetClass sef:DistributionSummary ;
+    sh:property [
+        sh:path sef:of_measure ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:sample_size ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:minimum ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:maximum ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:mean ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:median ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:percentile_25 ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:percentile_75 ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:percentile_95 ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:standard_deviation ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+sef:RepositoryViewShape
+    a sh:NodeShape ;
+    sh:targetClass sef:RepositoryView ;
+    sh:property [
+        sh:path sef:verified_repositories ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:repositories_whose_tree_was_extracted ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:repositories_whose_tree_was_not_extracted ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+#
+# Frequencies and paths
+#
+sef:FeatureFrequencyAnalysisShape
+    a sh:NodeShape ;
+    sh:targetClass sef:FeatureFrequencyAnalysis ;
+    sh:property [
+        sh:path sef:denominator_extracted_trees ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:denominator_verified_repositories ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:total_occurrences ;
         sh:datatype xsd:integer ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] ;
     sh:property [
         sh:path sef:feature_frequency ;
-        sh:class sef:FeatureFrequency ;
-        sh:minCount 8 ; sh:maxCount 8 ;
-    ] ;
-    sh:property [
-        sh:path sef:trees_with_deactivated_true ;
-        sh:datatype xsd:integer ;
-        sh:minCount 1 ; sh:maxCount 1 ;
-    ] ;
-    sh:property [
-        sh:path sef:percent_with_deactivated_true ;
-        sh:datatype xsd:decimal ;
-        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:node sef:FeatureFrequencyShape ;
+        sh:minCount 1 ;
     ] .
 
-sef:ClassificationResultShape
+sef:FeatureFrequencyShape
     a sh:NodeShape ;
-    sh:targetClass sef:ClassificationResult ;
+    sh:targetClass sef:FeatureFrequency ;
     sh:property [
-        sh:path sef:category ;
-        sh:class skos:Concept ;
+        sh:path sef:feature ;
         sh:nodeKind sh:IRI ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] ;
     sh:property [
-        sh:path sef:counting_unit ;
-        sh:class skos:Concept ;
-        sh:nodeKind sh:IRI ;
-        sh:minCount 1 ; sh:maxCount 1 ;
-    ] ;
-    sh:property [
-        sh:path sef:n_with_label ;
+        sh:path sef:unique_trees ;
         sh:datatype xsd:integer ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] ;
     sh:property [
-        sh:path sef:denominator ;
-        sh:datatype xsd:integer ;
-        sh:minCount 1 ; sh:maxCount 1 ;
-    ] ;
-    sh:property [
-        sh:path sef:rate ;
+        sh:path sef:percent_of_extracted_trees ;
         sh:datatype xsd:decimal ;
         sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:occurrences ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:verified_repositories ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:percent_of_verified_repositories ;
+        sh:datatype xsd:decimal ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:percent_of_node_shapes ;
+        sh:datatype xsd:decimal ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:percent_of_property_shapes ;
+        sh:datatype xsd:decimal ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:path_form ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
     ] .
 
-sef:ConsistencyAnalysisShape
+sef:PropertyPathAnalysisShape
     a sh:NodeShape ;
-    sh:targetClass sef:ConsistencyAnalysis ;
-    sh:property [
-        sh:path sef:confirmed_consistency_findings ;
-        sh:datatype xsd:integer ;
-        sh:minCount 1 ; sh:maxCount 1 ;
-    ] ;
-    sh:property [
-        sh:path sef:trees_with_consistency_findings ;
-        sh:datatype xsd:integer ;
-        sh:minCount 1 ; sh:maxCount 1 ;
-    ] ;
-    sh:property [
-        sh:path sef:contents_with_consistency_findings ;
-        sh:datatype xsd:integer ;
-        sh:minCount 1 ; sh:maxCount 1 ;
-    ] ;
+    sh:targetClass sef:PropertyPathAnalysis ;
     sh:property [
         sh:path sef:denominator_extracted_trees ;
         sh:datatype xsd:integer ;
         sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:path_declarations ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:classified_path_declarations ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:unclassified_path_declarations ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:classifier_coverage_percent ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:nested_forms_counted_separately ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:feature_frequency ;
+        sh:node sef:FeatureFrequencyShape ;
+        sh:minCount 1 ;
     ] .
 
+#
+# Concentration and shape distribution
+#
+sef:ConcentrationAnalysisShape
+    a sh:NodeShape ;
+    sh:targetClass sef:ConcentrationAnalysis ;
+    sh:property [
+        sh:path sef:population_label ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:distinct_shape_total ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:percentile_slice ;
+        sh:node sef:ConcentrationSliceShape ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:heavy_tree ;
+        sh:node sef:TreeConcentrationRecordShape ;
+        sh:minCount 1 ;
+    ] .
+
+sef:ShapeDistributionAnalysisShape
+    a sh:NodeShape ;
+    sh:targetClass sef:ShapeDistributionAnalysis ;
+    sh:property [
+        sh:path sef:population_label ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:distinct_shape_total ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:percentile_slice ;
+        sh:node sef:ConcentrationSliceShape ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:explicitly_typed_shapes ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] .
+
+sef:ConcentrationSliceShape
+    a sh:NodeShape ;
+    sh:targetClass sef:ConcentrationSlice ;
+    sh:property [
+        sh:path sef:percentile_threshold ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:tree_count ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:distinct_shapes ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:share_of_total ;
+        sh:datatype xsd:decimal ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:share_of_total_percent ;
+        sh:datatype xsd:decimal ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:or (
+        [
+            sh:property [
+                sh:path sef:share_of_total ;
+                sh:datatype xsd:decimal ;
+                sh:minCount 1 ; sh:maxCount 1 ;
+            ]
+        ]
+        [
+            sh:property [
+                sh:path sef:share_of_total_percent ;
+                sh:datatype xsd:decimal ;
+                sh:minCount 1 ; sh:maxCount 1 ;
+            ]
+        ]
+    ) .
+
+sef:TreeConcentrationRecordShape
+    a sh:NodeShape ;
+    sh:targetClass sef:TreeConcentrationRecord ;
+    sh:property [
+        sh:path sef:donor ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:tree_sha ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:repository_count ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:node_shapes ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:property_shapes ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:distinct_shapes ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:counts_partial ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:enumeration_complete ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+#
+# Ontology alignment and declarations
+#
 sef:AlignmentAnalysisShape
     a sh:NodeShape ;
     sh:targetClass sef:AlignmentAnalysis ;
@@ -169,8 +626,8 @@ sef:VocabularyUsageAnalysisShape
     ] ;
     sh:property [
         sh:path sef:vocabulary_frequency ;
-        sh:class sef:VocabularyFrequency ;
-        sh:minCount 14 ; sh:maxCount 14 ;
+        sh:node sef:VocabularyFrequencyShape ;
+        sh:minCount 1 ;
     ] .
 
 sef:VocabularyFrequencyShape
@@ -179,6 +636,7 @@ sef:VocabularyFrequencyShape
     sh:property [
         sh:path sef:vocabulary ;
         sh:class skos:Concept ;
+        sh:nodeKind sh:IRI ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] ;
     sh:property [
@@ -234,8 +692,325 @@ sef:OwlShaclConstraintAnalysisShape
         sh:path sef:identical_max_cardinality_tree_property_pairs ;
         sh:datatype xsd:integer ;
         sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:total_comparisons ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:total_matches ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:overall_match_rate_percent ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:value_difference_comparisons ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:missing_parameter_comparisons ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:single_value_differences ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:exact_cardinality_pair_missing ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:different_min_cardinality_comparisons ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:constraint_comparison ;
+        sh:node sef:ConstraintComparisonRateShape ;
+        sh:minCount 1 ;
     ] .
 
+sef:ConstraintComparisonRateShape
+    a sh:NodeShape ;
+    sh:targetClass sef:ConstraintComparisonRate ;
+    sh:property [
+        sh:path sef:ontology_constraint ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:corresponding_shacl_parameter ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:comparisons ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:matches ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:match_rate_percent ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:range_kind ;
+        sh:class skos:Concept ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+    ] .
+
+sef:TermDeclarationAnalysisShape
+    a sh:NodeShape ;
+    sh:targetClass sef:TermDeclarationAnalysis ;
+    sh:property [
+        sh:path sef:total_iris ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:iris_with_matching_declaration ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:percent_with_matching_declaration ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:iris_declared_in_same_tree ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:percent_declared_in_same_tree ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:declaration_source_count ;
+        sh:node sef:DeclarationSourceCountShape ;
+        sh:minCount 1 ;
+    ] .
+
+sef:DocumentDeclarationAnalysisShape
+    a sh:NodeShape ;
+    sh:targetClass sef:DocumentDeclarationAnalysis ;
+    sh:property [
+        sh:path sef:total_documents ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:documents_with_matching_declaration ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:percent_with_matching_declaration ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:documents_with_single_file_declaring_all_terms ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:documents_with_singleton_term_matches_only ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:declaration_source_count ;
+        sh:node sef:DeclarationSourceCountShape ;
+        sh:minCount 1 ;
+    ] .
+
+sef:DeclarationSourceCountShape
+    a sh:NodeShape ;
+    sh:targetClass sef:DeclarationSourceCount ;
+    sh:property [
+        sh:path sef:declaration_source ;
+        sh:class skos:Concept ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:item_count ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:share_of_total_percent ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+#
+# Consistency, characteristics, domains
+#
+sef:ConsistencyAnalysisShape
+    a sh:NodeShape ;
+    sh:targetClass sef:ConsistencyAnalysis ;
+    sh:property [
+        sh:path sef:confirmed_consistency_findings ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:trees_with_consistency_findings ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:contents_with_consistency_findings ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:denominator_extracted_trees ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:shapes_graph_policy ;
+        sh:class skos:Concept ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+    ] .
+
+sef:DocumentCharacteristicsAnalysisShape
+    a sh:NodeShape ;
+    sh:targetClass sef:DocumentCharacteristicsAnalysis ;
+    sh:property [
+        sh:path sef:test_or_example_path_documents ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:generation_related_path_documents ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:ontology_or_profile_indicator_documents ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+sef:ShapeCharacteristicsAnalysisShape
+    a sh:NodeShape ;
+    sh:targetClass sef:ShapeCharacteristicsAnalysis ;
+    sh:property [
+        sh:path sef:denominator_extracted_trees ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:denominator_node_shapes ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:denominator_property_shapes ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:feature_frequency ;
+        sh:node sef:FeatureFrequencyShape ;
+        sh:minCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:trees_with_deactivated_true ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:percent_with_deactivated_true ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+sef:DomainClassificationAnalysisShape
+    a sh:NodeShape ;
+    sh:targetClass sef:DomainClassificationAnalysis ;
+    sh:property [
+        sh:path sef:shape_documents ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:git_trees ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:donor_families ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:documents_with_application_domain ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:classification_result ;
+        sh:node sef:ClassificationResultShape ;
+        sh:minCount 1 ;
+    ] .
+
+sef:ClassificationResultShape
+    a sh:NodeShape ;
+    sh:targetClass sef:ClassificationResult ;
+    sh:property [
+        sh:path sef:category ;
+        sh:class skos:Concept ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:counting_unit ;
+        sh:class skos:Concept ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:n_with_label ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:denominator ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:rate ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+#
+# SPARQL
+#
 sef:SparqlAnalysisShape
     a sh:NodeShape ;
     sh:targetClass sef:SparqlAnalysis ;
@@ -276,8 +1051,8 @@ sef:SparqlAnalysisShape
     ] ;
     sh:property [
         sh:path sef:construct_frequency ;
-        sh:class sef:SparqlConstructFrequency ;
-        sh:minCount 13 ; sh:maxCount 13 ;
+        sh:node sef:SparqlConstructFrequencyShape ;
+        sh:minCount 1 ;
     ] ;
     sh:property [
         sh:path sef:trees_with_custom_constraint_components ;
@@ -295,12 +1070,57 @@ sef:SparqlAnalysisShape
         sh:minCount 1 ; sh:maxCount 1 ;
     ] ;
     sh:property [
+        sh:path sef:sparql_target_trees ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:sparql_only_content_trees ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:sparql_only_verification_trees ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
         sh:path sef:minus_constraint_references ;
         sh:datatype xsd:integer ;
         sh:maxCount 1 ;
     ] ;
     sh:property [
+        sh:path sef:minus_distinct_normalized_select_queries ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:minus_w3c_negative_test_occurrences ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:minus_w3c_negative_test_trees ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
         sh:path sef:custom_component_iris ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:custom_components_with_suitable_mandatory_paths ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:custom_components_with_all_mandatory_parameters_used ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:custom_components_with_multi_shape_matches ;
         sh:datatype xsd:integer ;
         sh:maxCount 1 ;
     ] .
@@ -324,41 +1144,95 @@ sef:SparqlConstructFrequencyShape
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
 
-sef:DocumentCharacteristicsAnalysisShape
+#
+# Satisfiability, complexity, cardinality
+#
+sef:SatisfiabilityAnalysisShape
     a sh:NodeShape ;
-    sh:targetClass sef:DocumentCharacteristicsAnalysis ;
+    sh:targetClass sef:SatisfiabilityAnalysis ;
     sh:property [
-        sh:path sef:test_or_example_path_documents ;
+        sh:path sef:shapes_evaluated ;
         sh:datatype xsd:integer ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] ;
     sh:property [
-        sh:path sef:generation_related_path_documents ;
-        sh:datatype xsd:integer ;
-        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:path sef:result_count ;
+        sh:node sef:SatisfiabilityResultCountShape ;
+        sh:minCount 1 ;
     ] ;
     sh:property [
-        sh:path sef:ontology_or_profile_indicator_documents ;
+        sh:path sef:vampire_version ;
+        sh:datatype xsd:string ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:timeout_seconds ;
         sh:datatype xsd:integer ;
-        sh:minCount 1 ; sh:maxCount 1 ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:unique_name_assumption ;
+        sh:datatype xsd:boolean ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:inconclusive_no_decision ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:inconclusive_timeout ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:inconclusive_uninterpretable_output ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:tool_errors_literal_path ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:tool_errors_other ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:unsatisfiable_custom_path_hasvalue ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:unsatisfiable_deactivated_treated_active ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:unsatisfiable_multiple_sh_in ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
     ] .
 
-sef:CardinalityValueAnalysisShape
+sef:SatisfiabilityResultCountShape
     a sh:NodeShape ;
-    sh:targetClass sef:CardinalityValueAnalysis ;
+    sh:targetClass sef:SatisfiabilityResultCount ;
     sh:property [
-        sh:path sef:valid_min_count_values ;
+        sh:path sef:satisfiability_result ;
+        sh:class skos:Concept ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:shapes ;
         sh:datatype xsd:integer ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] ;
     sh:property [
-        sh:path sef:min_count_at_least_two_occurrences ;
-        sh:datatype xsd:integer ;
-        sh:minCount 1 ; sh:maxCount 1 ;
-    ] ;
-    sh:property [
-        sh:path sef:max_count_at_least_one_occurrences ;
-        sh:datatype xsd:integer ;
+        sh:path sef:share_percent ;
+        sh:datatype xsd:decimal ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
 
@@ -369,6 +1243,11 @@ sef:ComplexityClassificationAnalysisShape
         sh:path sef:subdocuments_classified ;
         sh:datatype xsd:integer ;
         sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:fragment_count ;
+        sh:node sef:FragmentClassificationCountShape ;
+        sh:minCount 1 ;
     ] ;
     sh:property [
         sh:path sef:recursive_subdocuments_excluded ;
@@ -387,8 +1266,32 @@ sef:ComplexityClassificationAnalysisShape
     ] ;
     sh:property [
         sh:path sef:independent_fragment_coverage ;
-        sh:class sef:IndependentFragmentCoverage ;
-        sh:maxCount 2 ;
+        sh:node sef:IndependentFragmentCoverageShape ;
+        sh:minCount 1 ;
+    ] .
+
+sef:FragmentClassificationCountShape
+    a sh:NodeShape ;
+    sh:targetClass sef:FragmentClassificationCount ;
+    sh:property [
+        sh:path sef:fragment ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:satisfiability_complexity ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:subdocuments ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:share_percent ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
     ] .
 
 sef:IndependentFragmentCoverageShape
@@ -396,10 +1299,45 @@ sef:IndependentFragmentCoverageShape
     sh:targetClass sef:IndependentFragmentCoverage ;
     sh:property [
         sh:path sef:fragment ;
+        sh:nodeKind sh:IRI ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] ;
     sh:property [
         sh:path sef:share_percent ;
         sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+sef:CardinalityValueAnalysisShape
+    a sh:NodeShape ;
+    sh:targetClass sef:CardinalityValueAnalysis ;
+    sh:property [
+        sh:path sef:valid_min_count_values ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:min_count_zero_percent ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:min_count_one_percent ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:min_count_at_least_two_percent ;
+        sh:datatype xsd:decimal ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:min_count_at_least_two_occurrences ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:max_count_at_least_one_occurrences ;
+        sh:datatype xsd:integer ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .
