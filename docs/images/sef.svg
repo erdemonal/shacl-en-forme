@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
+  <title id="title">SHACL en Forme</title>
+  <rect x="5" y="5" width="118" height="118" fill="white"/>
+  <rect x="30" y="26" width="23" height="42" fill="#0055A4"/>
+  <rect x="76" y="26" width="22" height="42" fill="#EF4135"/>
+  <path d="M30 26 H98 V68 H30Z M30 47 H98 M53 26 V68 M76 26 V68" stroke="#152c50" stroke-width="2.5" fill="none"/>
+  <circle cx="87" cy="36" r="7" stroke="white" fill="#EF4135" stroke-width="2.5"/>
+  <text x="64" y="104" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-weight="bold"><tspan font-size="34" fill="#0055A4">S</tspan><tspan font-size="22" fill="#152c50">E</tspan><tspan font-size="34" fill="#EF4135">F</tspan></text>
+</svg>

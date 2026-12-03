@@ -5,6 +5,8 @@
 @prefix skos: <http://www.w3.org/2004/02/skos/core#> .
 @prefix dct:  <http://purl.org/dc/terms/> .
 @prefix vann: <http://purl.org/vocab/vann/> .
+@prefix foaf: <http://xmlns.com/foaf/0.1/> .
+@prefix bibo: <http://purl.org/ontology/bibo/> .
 @prefix erdemonal: <https://w3id.org/people/erdemonal/> .
 @prefix :     <https://w3id.org/shacl-en-forme/vocab#> .
 
@@ -22,14 +24,16 @@
     dct:issued "2026-11-22"^^xsd:date ;
     dct:bibliographicCitation "Önal, E. (2026). SHACL en Forme vocabulary (Version 1.1.0). https://w3id.org/shacl-en-forme/vocab/1.1.0/index.ttl"@en ;
     dct:source <https://www.w3.org/TR/2017/REC-shacl-20170720/> ;
+    dct:isPartOf <https://doi.org/10.5281/zenodo.24444343> ;
     owl:versionInfo "1.1.0" ;
     owl:versionIRI <https://w3id.org/shacl-en-forme/vocab/1.1.0/index.ttl> ;
+    foaf:logo <https://w3id.org/shacl-en-forme/images/sef.svg> ;
+    bibo:status <http://purl.org/ontology/bibo/status/published> ;
     vann:preferredNamespaceUri "https://w3id.org/shacl-en-forme/vocab#" ;
     vann:preferredNamespacePrefix "sef" ;
     rdfs:seeAlso <https://w3id.org/shacl-en-forme/> ,
                  <https://w3id.org/shacl-en-forme/data/stats.jsonld> ,
-                 <https://www.w3.org/TR/2017/REC-shacl-20170720/> ,
-                 <https://doi.org/10.5281/zenodo.24444343> .
+                 <https://www.w3.org/TR/2017/REC-shacl-20170720/> .
 
 #
 # Classes

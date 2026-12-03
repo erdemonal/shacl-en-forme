@@ -1,4 +1,4 @@
-# SHACL en Forme <a href="https://www.w3.org/TR/shacl/"><img src="docs/images/shacl.svg" align="right" width="120" height="120" alt="SHACL"></a>
+# SHACL en Forme <a href="https://w3id.org/shacl-en-forme/"><img src="docs/images/sef.svg" align="right" width="120" height="120" alt="SHACL en Forme"></a>
 
 [![100.00 % FAIR](https://img.shields.io/badge/FAIR_assessment-100.00_%25-green)](https://w3id.org/fairchecker/assessment/6afdf0f106b01a7def4eed72)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24444343.svg)](https://doi.org/10.5281/zenodo.24444343)
