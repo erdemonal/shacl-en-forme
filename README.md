@@ -21,7 +21,7 @@ The resource covers SHACL shapes, targets, property paths, Core constraint param
 
 - [Website](https://w3id.org/shacl-en-forme/)
 - [Statistics (JSON-LD)](https://w3id.org/shacl-en-forme/data/stats.jsonld)
-- [RDF Vocabulary (Turtle)](https://w3id.org/shacl-en-forme/vocab/index.ttl)
+- RDF Vocabulary: [Turtle](https://w3id.org/shacl-en-forme/vocab/index.ttl), [RDF/XML](https://w3id.org/shacl-en-forme/vocab/index.rdf), [JSON-LD](https://w3id.org/shacl-en-forme/vocab/index.jsonld)
 
 ## SPARQL Queries
 
