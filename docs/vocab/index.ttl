@@ -12,20 +12,31 @@
     a owl:Ontology ;
     rdfs:label "SHACL en Forme vocabulary"@en ;
     rdfs:comment "Vocabulary for SHACL usage statistics collected from GitHub repositories."@en ;
-    dct:created "2026-10-12"^^xsd:date ;
-    dct:modified "2026-11-21"^^xsd:date ;
+    dct:title "SHACL en Forme vocabulary"@en ;
+    dct:description "Vocabulary for SHACL usage statistics collected from GitHub repositories."@en ;
+    dct:license <https://creativecommons.org/licenses/by/4.0/> ;
     dct:creator erdemonal:me ;
+    dct:publisher erdemonal:me ;
+    dct:created "2026-10-12"^^xsd:date ;
+    dct:modified "2026-12-03"^^xsd:date ;
+    dct:issued "2026-11-22"^^xsd:date ;
+    dct:bibliographicCitation "Önal, E. (2026). SHACL en Forme vocabulary (Version 1.1.0). https://w3id.org/shacl-en-forme/vocab/1.1.0/index.ttl"@en ;
+    dct:source <https://www.w3.org/TR/2017/REC-shacl-20170720/> ;
+    owl:versionInfo "1.1.0" ;
+    owl:versionIRI <https://w3id.org/shacl-en-forme/vocab/1.1.0/index.ttl> ;
     vann:preferredNamespaceUri "https://w3id.org/shacl-en-forme/vocab#" ;
     vann:preferredNamespacePrefix "sef" ;
     rdfs:seeAlso <https://w3id.org/shacl-en-forme/> ,
                  <https://w3id.org/shacl-en-forme/data/stats.jsonld> ,
-                 <https://www.w3.org/TR/2017/REC-shacl-20170720/> .
+                 <https://www.w3.org/TR/2017/REC-shacl-20170720/> ,
+                 <https://doi.org/10.5281/zenodo.24444343> .
 
 #
 # Classes
 #
 :AnalysisResults a rdfs:Class ;
-    rdfs:label "Analysis results"@en .
+    rdfs:label "Analysis results"@en ;
+    rdfs:comment "Published SHACL en Forme analysis results."@en .
 
 :DatasetCoverage a rdfs:Class ;
     rdfs:label "Dataset coverage"@en ;
@@ -49,7 +60,7 @@
 
 :SparqlAnalysis a rdfs:Class ;
     rdfs:label "SPARQL analysis"@en ;
-    rdfs:comment "SHACL-SPARQL usage identified through structurally valid SPARQL constructs, including sh:sparql links and explicitly typed SPARQL constraint nodes counted per RDF file, parseable SELECT-query construct prevalence among eligible Git trees, and custom SPARQL-based constraint component usage."@en .
+    rdfs:comment "SHACL-SPARQL usage identified through structurally valid SPARQL constructs, including sh:sparql links and explicitly typed SPARQL constraint nodes counted per RDF file, parseable SELECT-query construct prevalence among Git trees with parseable SELECT queries, and custom SPARQL-based constraint component usage."@en .
 
 :SparqlConstructFrequency a rdfs:Class ;
     rdfs:label "SPARQL construct frequency"@en ;
@@ -141,7 +152,7 @@
 
 :DeclarationSourceCount a rdfs:Class ;
     rdfs:label "Declaration source count"@en ;
-    rdfs:comment "Count and share for one declaration-source category."@en .
+    rdfs:comment "Count and share for one declaration source category."@en .
 
 :ConstraintComparisonRate a rdfs:Class ;
     rdfs:label "Constraint comparison rate"@en ;
@@ -175,75 +186,191 @@
 #
 # Linking Properties
 #
-:has_coverage a rdf:Property ; rdfs:range :DatasetCoverage .
-:has_shape_inventory a rdf:Property ; rdfs:range :ShapeInventory .
-:has_constraint_frequencies a rdf:Property ; rdfs:range :FeatureFrequencyAnalysis .
-:has_target_frequencies a rdf:Property ; rdfs:range :FeatureFrequencyAnalysis .
-:has_sparql_analysis a rdf:Property ; rdfs:range :SparqlAnalysis .
-:has_property_path_analysis a rdf:Property ; rdfs:range :PropertyPathAnalysis .
-:has_repository_view a rdf:Property ; rdfs:range :RepositoryView .
-:has_concentration a rdf:Property ; rdfs:range :ConcentrationAnalysis .
-:has_alignment a rdf:Property ; rdfs:range :AlignmentAnalysis .
-:has_vocabulary_usage a rdf:Property ; rdfs:range :VocabularyUsageAnalysis .
-:vocabulary_frequency a rdf:Property ; rdfs:range :VocabularyFrequency .
-:vocabulary a rdf:Property ; rdfs:range skos:Concept .
-:percent_of_trees a rdf:Property ; rdfs:range xsd:decimal .
-:has_owl_shacl_comparison a rdf:Property ; rdfs:range :OwlShaclConstraintAnalysis .
-:has_consistency a rdf:Property ; rdfs:range :ConsistencyAnalysis .
-:has_document_characteristics a rdf:Property ; rdfs:range :DocumentCharacteristicsAnalysis .
-:has_shape_characteristics a rdf:Property ; rdfs:range :ShapeCharacteristicsAnalysis .
-:has_domain_classification a rdf:Property ; rdfs:range :DomainClassificationAnalysis .
-:has_shape_distribution a rdf:Property ; rdfs:range :ShapeDistributionAnalysis .
-:has_term_declaration_analysis a rdf:Property ; rdfs:range :TermDeclarationAnalysis .
-:has_document_declaration_analysis a rdf:Property ; rdfs:range :DocumentDeclarationAnalysis .
-:has_satisfiability_analysis a rdf:Property ; rdfs:range :SatisfiabilityAnalysis .
-:has_complexity_classification a rdf:Property ; rdfs:range :ComplexityClassificationAnalysis .
-:has_cardinality_value_analysis a rdf:Property ; rdfs:range :CardinalityValueAnalysis .
+:has_coverage a rdf:Property ;
+    rdfs:label "has coverage"@en ;
+    rdfs:comment "Dataset coverage counts for repositories, Git trees, files, and shape documents."@en ;
+    rdfs:range :DatasetCoverage .
+:has_shape_inventory a rdf:Property ;
+    rdfs:label "has shape inventory"@en ;
+    rdfs:comment "Counts of explicitly typed node and property shapes."@en ;
+    rdfs:range :ShapeInventory .
+:has_constraint_frequencies a rdf:Property ;
+    rdfs:label "has constraint frequencies"@en ;
+    rdfs:comment "Occurrence counts and Git tree prevalence for SHACL Core constraint parameters."@en ;
+    rdfs:range :FeatureFrequencyAnalysis .
+:has_target_frequencies a rdf:Property ;
+    rdfs:label "has target frequencies"@en ;
+    rdfs:comment "Occurrence counts and Git tree prevalence for SHACL target predicates."@en ;
+    rdfs:range :FeatureFrequencyAnalysis .
+:has_sparql_analysis a rdf:Property ;
+    rdfs:label "has SPARQL analysis"@en ;
+    rdfs:comment "SHACL-SPARQL usage counts for constraints, query constructs, and custom components."@en ;
+    rdfs:range :SparqlAnalysis .
+:has_property_path_analysis a rdf:Property ;
+    rdfs:label "has property path analysis"@en ;
+    rdfs:comment "Counts of SHACL property path forms."@en ;
+    rdfs:range :PropertyPathAnalysis .
+:has_repository_view a rdf:Property ;
+    rdfs:label "has repository view"@en ;
+    rdfs:comment "Repository counts by whether the corresponding Git tree was extracted."@en ;
+    rdfs:range :RepositoryView .
+:has_concentration a rdf:Property ;
+    rdfs:label "has concentration"@en ;
+    rdfs:comment "Distribution of shapes across Git trees."@en ;
+    rdfs:range :ConcentrationAnalysis .
+:has_alignment a rdf:Property ;
+    rdfs:label "has alignment"@en ;
+    rdfs:comment "Same-tree matches between SHACL references and ontology declarations."@en ;
+    rdfs:range :AlignmentAnalysis .
+:has_vocabulary_usage a rdf:Property ;
+    rdfs:label "has vocabulary usage"@en ;
+    rdfs:comment "Git tree prevalence of references to selected public RDF vocabularies."@en ;
+    rdfs:range :VocabularyUsageAnalysis .
+:vocabulary_frequency a rdf:Property ;
+    rdfs:label "vocabulary frequency"@en ;
+    rdfs:comment "Git tree frequency counts for one referenced public vocabulary."@en ;
+    rdfs:range :VocabularyFrequency .
+:vocabulary a rdf:Property ;
+    rdfs:label "vocabulary"@en ;
+    rdfs:comment "Identifies the public RDF vocabulary counted in a vocabulary frequency record."@en ;
+    rdfs:range skos:Concept .
+:percent_of_trees a rdf:Property ;
+    rdfs:label "percent of trees"@en ;
+    rdfs:comment "Share of Git trees in the relevant denominator in which the feature occurs."@en ;
+    rdfs:range xsd:decimal .
+:has_owl_shacl_comparison a rdf:Property ;
+    rdfs:label "has OWL SHACL comparison"@en ;
+    rdfs:comment "Structural comparisons between OWL or RDFS constraints and SHACL parameters."@en ;
+    rdfs:range :OwlShaclConstraintAnalysis .
+:has_consistency a rdf:Property ;
+    rdfs:label "has consistency"@en ;
+    rdfs:comment "Detected conflicts among SHACL Core constraints."@en ;
+    rdfs:range :ConsistencyAnalysis .
+:has_document_characteristics a rdf:Property ;
+    rdfs:label "has document characteristics"@en ;
+    rdfs:comment "Path and naming characteristics of shape documents."@en ;
+    rdfs:range :DocumentCharacteristicsAnalysis .
+:has_shape_characteristics a rdf:Property ;
+    rdfs:label "has shape characteristics"@en ;
+    rdfs:comment "Non-validating shape properties such as severity, messages, and annotations."@en ;
+    rdfs:range :ShapeCharacteristicsAnalysis .
+:has_domain_classification a rdf:Property ;
+    rdfs:label "has domain classification"@en ;
+    rdfs:comment "Application domain classifications of shape documents."@en ;
+    rdfs:range :DomainClassificationAnalysis .
+:has_shape_distribution a rdf:Property ;
+    rdfs:label "has shape distribution"@en ;
+    rdfs:comment "Concentration of distinct shapes across Git trees."@en ;
+    rdfs:range :ShapeDistributionAnalysis .
+:has_term_declaration_analysis a rdf:Property ;
+    rdfs:label "has term declaration analysis"@en ;
+    rdfs:comment "Matching class and property declarations for IRIs used by SHACL shapes."@en ;
+    rdfs:range :TermDeclarationAnalysis .
+:has_document_declaration_analysis a rdf:Property ;
+    rdfs:label "has document declaration analysis"@en ;
+    rdfs:comment "SHACL documents whose terms have matching declarations in other RDF documents."@en ;
+    rdfs:range :DocumentDeclarationAnalysis .
+:has_satisfiability_analysis a rdf:Property ;
+    rdfs:label "has satisfiability analysis"@en ;
+    rdfs:comment "Satisfiability outcomes for distinct constraint structures."@en ;
+    rdfs:range :SatisfiabilityAnalysis .
+:has_complexity_classification a rdf:Property ;
+    rdfs:label "has complexity classification"@en ;
+    rdfs:comment "Decidability fragment classification of non-recursive SHACL subdocuments."@en ;
+    rdfs:range :ComplexityClassificationAnalysis .
+:has_cardinality_value_analysis a rdf:Property ;
+    rdfs:label "has cardinality value analysis"@en ;
+    rdfs:comment "Distribution of valid sh:minCount and sh:maxCount values."@en ;
+    rdfs:range :CardinalityValueAnalysis .
 
-:declaration_source_count a rdf:Property ; rdfs:range :DeclarationSourceCount .
-:constraint_comparison a rdf:Property ; rdfs:range :ConstraintComparisonRate .
-:result_count a rdf:Property ; rdfs:range :SatisfiabilityResultCount .
-:fragment_count a rdf:Property ; rdfs:range :FragmentClassificationCount .
-:independent_fragment_coverage a rdf:Property ; rdfs:range :IndependentFragmentCoverage .
+:declaration_source_count a rdf:Property ;
+    rdfs:label "declaration source count"@en ;
+    rdfs:comment "IRI or document counts for one declaration source category."@en ;
+    rdfs:range :DeclarationSourceCount .
+:constraint_comparison a rdf:Property ;
+    rdfs:label "constraint comparison"@en ;
+    rdfs:comment "Comparison counts and match rate for one OWL or RDFS constraint form."@en ;
+    rdfs:range :ConstraintComparisonRate .
+:result_count a rdf:Property ;
+    rdfs:label "result count"@en ;
+    rdfs:comment "Number and share of distinct constraint structures for one satisfiability outcome."@en ;
+    rdfs:range :SatisfiabilityResultCount .
+:fragment_count a rdf:Property ;
+    rdfs:label "fragment count"@en ;
+    rdfs:comment "Subdocument count and share for one exclusive fragment category."@en ;
+    rdfs:range :FragmentClassificationCount .
+:independent_fragment_coverage a rdf:Property ;
+    rdfs:label "independent fragment coverage"@en ;
+    rdfs:comment "Share of classified subdocuments that belong to a fragment when membership is counted independently of exclusive assignment."@en ;
+    rdfs:range :IndependentFragmentCoverage .
 
 :declaration_source a rdf:Property ;
     rdfs:label "declaration source"@en ;
+    rdfs:comment "Category of where a matching class or property declaration was found."@en ;
     rdfs:range skos:Concept .
 
 :ontology_constraint a rdf:Property ;
     rdfs:label "ontology constraint"@en ;
+    rdfs:comment "OWL restriction or RDFS range form compared with SHACL."@en ;
     rdfs:range rdfs:Resource .
 
 :corresponding_shacl_parameter a rdf:Property ;
     rdfs:label "corresponding SHACL parameter"@en ;
+    rdfs:comment "SHACL parameter or parameter combination corresponding to an ontology constraint form."@en ;
     rdfs:range rdfs:Resource .
 
 :satisfiability_result a rdf:Property ;
     rdfs:label "satisfiability result"@en ;
+    rdfs:comment "Satisfiability outcome assigned to a distinct constraint structure."@en ;
     rdfs:range skos:Concept .
 
 :fragment a rdf:Property ;
     rdfs:label "fragment"@en ;
+    rdfs:comment "Decidable SHACL fragment category used in exclusive or independent classification."@en ;
     rdfs:range skos:Concept .
 
 :range_kind a rdf:Property ;
     rdfs:label "range kind"@en ;
+    rdfs:comment "Whether an rdfs:range comparison concerns a class or a datatype."@en ;
     rdfs:range skos:Concept .
 
 :trees_with_deactivated_true a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of analyzed Git trees containing at least one sh:deactivated true statement."@en .
+    rdfs:label "trees with deactivated true"@en ;
+    rdfs:comment "Number of analyzed Git trees containing at least one sh:deactivated true statement."@en ;
+    rdfs:range xsd:integer .
 
 :percent_with_deactivated_true a rdf:Property ;
-    rdfs:range xsd:decimal ;
-    rdfs:comment "Share of analyzed Git trees containing at least one sh:deactivated true statement."@en .
-:has_distribution a rdf:Property ; rdfs:range :DistributionSummary .
-:feature_frequency a rdf:Property ; rdfs:range :FeatureFrequency .
-:classification_result a rdf:Property ; rdfs:range :ClassificationResult .
-:alignment_rate a rdf:Property ; rdfs:range :AlignmentRate .
-:finding_count a rdf:Property ; rdfs:range :FindingCount .
-:percentile_slice a rdf:Property ; rdfs:range :ConcentrationSlice .
-:heavy_tree a rdf:Property ; rdfs:range :TreeConcentrationRecord .
+    rdfs:label "percent with deactivated true"@en ;
+    rdfs:comment "Share of analyzed Git trees containing at least one sh:deactivated true statement."@en ;
+    rdfs:range xsd:decimal .
+:has_distribution a rdf:Property ;
+    rdfs:label "has distribution"@en ;
+    rdfs:comment "Numeric distribution summary for a measure."@en ;
+    rdfs:range :DistributionSummary .
+:feature_frequency a rdf:Property ;
+    rdfs:label "feature frequency"@en ;
+    rdfs:comment "Occurrence and prevalence counts for one SHACL feature or path form."@en ;
+    rdfs:range :FeatureFrequency .
+:classification_result a rdf:Property ;
+    rdfs:label "classification result"@en ;
+    rdfs:comment "Count and rate for one classification category."@en ;
+    rdfs:range :ClassificationResult .
+:alignment_rate a rdf:Property ;
+    rdfs:label "alignment rate"@en ;
+    rdfs:comment "Numerator, denominator, and micro rate for one alignment measure."@en ;
+    rdfs:range :AlignmentRate .
+:finding_count a rdf:Property ;
+    rdfs:label "finding count"@en ;
+    rdfs:comment "Number of consistency findings of one type."@en ;
+    rdfs:range :FindingCount .
+:percentile_slice a rdf:Property ;
+    rdfs:label "percentile slice"@en ;
+    rdfs:comment "Share of shapes in a percentile group of Git trees."@en ;
+    rdfs:range :ConcentrationSlice .
+:heavy_tree a rdf:Property ;
+    rdfs:label "heavy tree"@en ;
+    rdfs:comment "Shape counts for one Git tree with many shapes in the concentration analysis."@en ;
+    rdfs:range :TreeConcentrationRecord .
 
 :category a rdf:Property ;
     rdfs:label "category"@en ;
@@ -267,10 +394,12 @@
 
 :alignment_measure a rdf:Property ;
     rdfs:label "alignment measure"@en ;
+    rdfs:comment "Direction and term kind used for same-tree ontology and SHACL alignment."@en ;
     rdfs:range skos:Concept .
 
 :finding_type a rdf:Property ;
     rdfs:label "finding type"@en ;
+    rdfs:comment "Type of SHACL Core constraint conflict detected in consistency analysis."@en ;
     rdfs:range skos:Concept .
 
 :of_measure a rdf:Property ;
@@ -288,215 +417,367 @@
 # Measurement Properties
 #
 :lower_bound a rdf:Property ;
-    rdfs:range xsd:boolean ;
-    rdfs:comment "True if extraction or parsing may have missed occurrences."@en .
+    rdfs:label "lower bound"@en ;
+    rdfs:comment "True if extraction or parsing may have missed occurrences."@en ;
+    rdfs:range xsd:boolean .
 
 :intended_unique_verified_trees a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of distinct verified Git trees selected for analysis."@en .
+    rdfs:label "intended unique verified trees"@en ;
+    rdfs:comment "Number of distinct verified Git trees selected for analysis."@en ;
+    rdfs:range xsd:integer .
 
 :extracted_unique_trees a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of distinct Git trees extracted."@en .
+    rdfs:label "extracted unique trees"@en ;
+    rdfs:comment "Number of distinct Git trees extracted."@en ;
+    rdfs:range xsd:integer .
 
 :unavailable_distinct_git_trees a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of verified Git trees unavailable for extraction."@en .
+    rdfs:label "unavailable distinct Git trees"@en ;
+    rdfs:comment "Number of verified Git trees unavailable for extraction."@en ;
+    rdfs:range xsd:integer .
 
-:inventory_files a rdf:Property ; rdfs:range xsd:integer .
-:parsed_files a rdf:Property ; rdfs:range xsd:integer .
-:jsonld_context_unresolved_files a rdf:Property ; rdfs:range xsd:integer .
-:sniff_rejected_files a rdf:Property ; rdfs:range xsd:integer .
-:parse_error_files a rdf:Property ; rdfs:range xsd:integer .
+:inventory_files a rdf:Property ;
+    rdfs:label "inventory files"@en ;
+    rdfs:comment "Number of files identified for RDF processing in the inventory."@en ;
+    rdfs:range xsd:integer .
+:parsed_files a rdf:Property ;
+    rdfs:label "parsed files"@en ;
+    rdfs:comment "Number of inventory files successfully parsed as RDF."@en ;
+    rdfs:range xsd:integer .
+:jsonld_context_unresolved_files a rdf:Property ;
+    rdfs:label "JSON-LD context unresolved files"@en ;
+    rdfs:comment "Number of files rejected because a JSON-LD context could not be resolved."@en ;
+    rdfs:range xsd:integer .
+:sniff_rejected_files a rdf:Property ;
+    rdfs:label "sniff rejected files"@en ;
+    rdfs:comment "Number of files rejected by content sniffing before RDF parsing."@en ;
+    rdfs:range xsd:integer .
+:parse_error_files a rdf:Property ;
+    rdfs:label "parse error files"@en ;
+    rdfs:comment "Number of files that failed RDF parsing."@en ;
+    rdfs:range xsd:integer .
 
 :shape_documents a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of RDF documents containing SHACL shapes."@en .
+    rdfs:label "shape documents"@en ;
+    rdfs:comment "Number of RDF documents containing SHACL shapes."@en ;
+    rdfs:range xsd:integer .
 
 :trees_with_shape_documents a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of analyzed Git trees containing SHACL shape documents."@en .
+    rdfs:label "trees with shape documents"@en ;
+    rdfs:comment "Number of analyzed Git trees containing SHACL shape documents."@en ;
+    rdfs:range xsd:integer .
 
 :parsed_file_rows a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of parsed file records in the extraction tables."@en .
+    rdfs:label "parsed file rows"@en ;
+    rdfs:comment "Number of parsed file records in the extraction tables."@en ;
+    rdfs:range xsd:integer .
 
 :parsed_shape_rows a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of parsed shape records in the extraction tables."@en .
+    rdfs:label "parsed shape rows"@en ;
+    rdfs:comment "Number of parsed shape records in the extraction tables."@en ;
+    rdfs:range xsd:integer .
 
 :parsed_constraint_rows a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of parsed constraint records in the extraction tables."@en .
+    rdfs:label "parsed constraint rows"@en ;
+    rdfs:comment "Number of parsed constraint records in the extraction tables."@en ;
+    rdfs:range xsd:integer .
 
-:parsed_ontology_term_rows a rdf:Property ; rdfs:range xsd:integer .
-:parsed_path_declaration_rows a rdf:Property ; rdfs:range xsd:integer .
+:parsed_ontology_term_rows a rdf:Property ;
+    rdfs:label "parsed ontology term rows"@en ;
+    rdfs:comment "Number of parsed ontology term records in the extraction tables."@en ;
+    rdfs:range xsd:integer .
+:parsed_path_declaration_rows a rdf:Property ;
+    rdfs:label "parsed path declaration rows"@en ;
+    rdfs:comment "Number of parsed sh:path declaration records in the extraction tables."@en ;
+    rdfs:range xsd:integer .
 
 :node_shapes a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of explicitly typed SHACL node shapes per Git tree."@en .
+    rdfs:label "node shapes"@en ;
+    rdfs:comment "Number of explicitly typed SHACL node shapes per Git tree."@en ;
+    rdfs:range xsd:integer .
 
 :property_shapes a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of explicitly typed SHACL property shapes per Git tree."@en .
+    rdfs:label "property shapes"@en ;
+    rdfs:comment "Number of explicitly typed SHACL property shapes per Git tree."@en ;
+    rdfs:range xsd:integer .
 
 :distinct_shapes a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of distinct explicitly typed shapes per Git tree."@en .
+    rdfs:label "distinct shapes"@en ;
+    rdfs:comment "Number of distinct explicitly typed shapes per Git tree."@en ;
+    rdfs:range xsd:integer .
 
-:occurrences a rdf:Property ; rdfs:range xsd:integer .
-:unique_trees a rdf:Property ; rdfs:range xsd:integer .
-:percent_of_extracted_trees a rdf:Property ; rdfs:range xsd:decimal .
+:occurrences a rdf:Property ;
+    rdfs:label "occurrences"@en ;
+    rdfs:comment "Number of RDF triples that use the counted predicate or feature."@en ;
+    rdfs:range xsd:integer .
+:unique_trees a rdf:Property ;
+    rdfs:label "unique trees"@en ;
+    rdfs:comment "Number of distinct analyzed Git trees in which the feature occurs."@en ;
+    rdfs:range xsd:integer .
+:percent_of_extracted_trees a rdf:Property ;
+    rdfs:label "percent of extracted trees"@en ;
+    rdfs:comment "Share of analyzed Git trees in which the feature occurs."@en ;
+    rdfs:range xsd:decimal .
 
 :denominator_node_shapes a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of explicitly and implicitly identified node shapes used as the denominator for node shape prevalence."@en .
+    rdfs:label "denominator node shapes"@en ;
+    rdfs:comment "Number of explicitly and implicitly identified node shapes used as the denominator for node shape prevalence."@en ;
+    rdfs:range xsd:integer .
 
 :denominator_property_shapes a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of explicitly and implicitly identified property shapes used as the denominator for property shape prevalence."@en .
+    rdfs:label "denominator property shapes"@en ;
+    rdfs:comment "Number of explicitly and implicitly identified property shapes used as the denominator for property shape prevalence."@en ;
+    rdfs:range xsd:integer .
 
 :percent_of_node_shapes a rdf:Property ;
-    rdfs:range xsd:decimal ;
-    rdfs:comment "Share of identified node shapes that use the feature."@en .
+    rdfs:label "percent of node shapes"@en ;
+    rdfs:comment "Share of identified node shapes that use the feature."@en ;
+    rdfs:range xsd:decimal .
 
 :percent_of_property_shapes a rdf:Property ;
-    rdfs:range xsd:decimal ;
-    rdfs:comment "Share of identified property shapes that use the feature."@en .
+    rdfs:label "percent of property shapes"@en ;
+    rdfs:comment "Share of identified property shapes that use the feature."@en ;
+    rdfs:range xsd:decimal .
 
 :verified_repositories a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of verified non-fork GitHub repositories in the final analysis population after excluding Git trees without extracted SHACL shape documents."@en .
+    rdfs:label "verified repositories"@en ;
+    rdfs:comment "Number of verified non-fork GitHub repositories in the final analysis population after excluding Git trees without extracted SHACL shape documents."@en ;
+    rdfs:range xsd:integer .
 
-:percent_of_verified_repositories a rdf:Property ; rdfs:range xsd:decimal .
-:denominator_extracted_trees a rdf:Property ; rdfs:range xsd:integer .
-:denominator_verified_repositories a rdf:Property ; rdfs:range xsd:integer .
-:total_occurrences a rdf:Property ; rdfs:range xsd:integer .
+:percent_of_verified_repositories a rdf:Property ;
+    rdfs:label "percent of verified repositories"@en ;
+    rdfs:comment "Share of verified repositories in which the feature occurs."@en ;
+    rdfs:range xsd:decimal .
+:denominator_extracted_trees a rdf:Property ;
+    rdfs:label "denominator extracted trees"@en ;
+    rdfs:comment "Number of analyzed Git trees used as the prevalence denominator."@en ;
+    rdfs:range xsd:integer .
+:denominator_verified_repositories a rdf:Property ;
+    rdfs:label "denominator verified repositories"@en ;
+    rdfs:comment "Number of verified repositories used as the prevalence denominator."@en ;
+    rdfs:range xsd:integer .
+:total_occurrences a rdf:Property ;
+    rdfs:label "total occurrences"@en ;
+    rdfs:comment "Total occurrence count across the reported features."@en ;
+    rdfs:range xsd:integer .
 
 :trees_with_structural_constraints a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of analyzed Git trees containing structurally valid SHACL-SPARQL constructs."@en .
+    rdfs:label "trees with structural constraints"@en ;
+    rdfs:comment "Number of analyzed Git trees containing structurally valid SHACL-SPARQL constructs."@en ;
+    rdfs:range xsd:integer .
 
 :sparql_links a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of structurally valid sh:sparql triples counted as links."@en .
+    rdfs:label "SPARQL links"@en ;
+    rdfs:comment "Number of structurally valid sh:sparql triples counted as links."@en ;
+    rdfs:range xsd:integer .
 
 :sparql_constraint_nodes a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of SPARQL constraint nodes counted per RDF file when explicitly typed as sh:SPARQLConstraint or a subclass."@en .
-:sparql_target_trees a rdf:Property ; rdfs:range xsd:integer .
-:sparql_only_content_trees a rdf:Property ; rdfs:range xsd:integer .
-:sparql_only_verification_trees a rdf:Property ; rdfs:range xsd:integer .
+    rdfs:label "SPARQL constraint nodes"@en ;
+    rdfs:comment "Number of SPARQL constraint nodes counted per RDF file when explicitly typed as sh:SPARQLConstraint or a subclass."@en ;
+    rdfs:range xsd:integer .
+:sparql_target_trees a rdf:Property ;
+    rdfs:label "SPARQL target trees"@en ;
+    rdfs:comment "Number of analyzed Git trees containing SPARQL-based targets."@en ;
+    rdfs:range xsd:integer .
+:sparql_only_content_trees a rdf:Property ;
+    rdfs:label "SPARQL only content trees"@en ;
+    rdfs:comment "Number of analyzed Git trees whose SHACL content was identified only through SPARQL-based constructs."@en ;
+    rdfs:range xsd:integer .
+:sparql_only_verification_trees a rdf:Property ;
+    rdfs:label "SPARQL only verification trees"@en ;
+    rdfs:comment "Number of repositories that qualified for verification only through SPARQL-based constructs."@en ;
+    rdfs:range xsd:integer .
 
 :parseable_select_links a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of sh:sparql links whose query text parses as a SELECT query."@en .
+    rdfs:label "parseable SELECT links"@en ;
+    rdfs:comment "Number of sh:sparql links whose query text parses as a SELECT query."@en ;
+    rdfs:range xsd:integer .
 
 :trees_with_parseable_select a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of analyzed Git trees containing at least one parseable SELECT query linked from SHACL-SPARQL."@en .
+    rdfs:label "trees with parseable SELECT"@en ;
+    rdfs:comment "Number of analyzed Git trees containing at least one parseable SELECT query linked from SHACL-SPARQL."@en ;
+    rdfs:range xsd:integer .
 
 :construct_frequency a rdf:Property ;
-    rdfs:range :SparqlConstructFrequency ;
-    rdfs:comment "SPARQL construct prevalence among Git trees with parseable SELECT queries."@en .
+    rdfs:label "construct frequency"@en ;
+    rdfs:comment "SPARQL construct prevalence among Git trees with parseable SELECT queries."@en ;
+    rdfs:range :SparqlConstructFrequency .
 
 :construct_label a rdf:Property ;
-    rdfs:range xsd:string ;
-    rdfs:comment "Label of a SPARQL construct observed in parseable SELECT queries."@en .
+    rdfs:label "construct label"@en ;
+    rdfs:comment "Label of a SPARQL construct observed in parseable SELECT queries."@en ;
+    rdfs:range xsd:string .
 
 :trees_with_custom_constraint_components a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of analyzed Git trees containing custom SPARQL-based constraint components."@en .
+    rdfs:label "trees with custom constraint components"@en ;
+    rdfs:comment "Number of analyzed Git trees containing custom SPARQL-based constraint components."@en ;
+    rdfs:range xsd:integer .
 
 :trees_with_ask_based_validators a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of analyzed Git trees containing ASK-based SPARQL validators for custom constraint components."@en .
+    rdfs:label "trees with ASK-based validators"@en ;
+    rdfs:comment "Number of analyzed Git trees containing ASK-based SPARQL validators for custom constraint components."@en ;
+    rdfs:range xsd:integer .
 
 :trees_with_select_based_validators a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of analyzed Git trees containing SELECT-based SPARQL validators for custom constraint components."@en .
+    rdfs:label "trees with SELECT-based validators"@en ;
+    rdfs:comment "Number of analyzed Git trees containing SELECT-based SPARQL validators for custom constraint components."@en ;
+    rdfs:range xsd:integer .
 
-:path_declarations a rdf:Property ; rdfs:range xsd:integer .
+:path_declarations a rdf:Property ;
+    rdfs:label "path declarations"@en ;
+    rdfs:comment "Number of sh:path declarations in the property path analysis."@en ;
+    rdfs:range xsd:integer .
 
 :classified_path_declarations a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of declarations assigned a SHACL property path form."@en .
+    rdfs:label "classified path declarations"@en ;
+    rdfs:comment "Number of declarations assigned a SHACL property path form."@en ;
+    rdfs:range xsd:integer .
 
-:unclassified_path_declarations a rdf:Property ; rdfs:range xsd:integer .
-:classifier_coverage_percent a rdf:Property ; rdfs:range xsd:decimal .
-:nested_forms_counted_separately a rdf:Property ; rdfs:range xsd:boolean .
+:unclassified_path_declarations a rdf:Property ;
+    rdfs:label "unclassified path declarations"@en ;
+    rdfs:comment "Number of sh:path declarations that could not be assigned a SHACL path form."@en ;
+    rdfs:range xsd:integer .
+:classifier_coverage_percent a rdf:Property ;
+    rdfs:label "classifier coverage percent"@en ;
+    rdfs:comment "Share of path declarations assigned a SHACL property path form."@en ;
+    rdfs:range xsd:decimal .
+:nested_forms_counted_separately a rdf:Property ;
+    rdfs:label "nested forms counted separately"@en ;
+    rdfs:comment "True if nested property path forms are counted in addition to their enclosing form."@en ;
+    rdfs:range xsd:boolean .
 
-:repositories_whose_tree_was_extracted a rdf:Property ; rdfs:range xsd:integer .
-:repositories_whose_tree_was_not_extracted a rdf:Property ; rdfs:range xsd:integer .
+:repositories_whose_tree_was_extracted a rdf:Property ;
+    rdfs:label "repositories whose tree was extracted"@en ;
+    rdfs:comment "Number of verified repositories whose Git tree was extracted for analysis."@en ;
+    rdfs:range xsd:integer .
+:repositories_whose_tree_was_not_extracted a rdf:Property ;
+    rdfs:label "repositories whose tree was not extracted"@en ;
+    rdfs:comment "Number of verified repositories whose Git tree was not extracted for analysis."@en ;
+    rdfs:range xsd:integer .
 
 :population_label a rdf:Property ;
-    rdfs:range xsd:string ;
-    rdfs:comment "Label of the population used in concentration analysis."@en .
+    rdfs:label "population label"@en ;
+    rdfs:comment "Label of the population used in concentration analysis."@en ;
+    rdfs:range xsd:string .
 
-:distinct_shape_total a rdf:Property ; rdfs:range xsd:integer .
-:percentile_threshold a rdf:Property ; rdfs:range xsd:decimal .
-:tree_count a rdf:Property ; rdfs:range xsd:integer .
-:share_of_total a rdf:Property ; rdfs:range xsd:decimal .
-:donor a rdf:Property ; rdfs:range xsd:string .
-:tree_sha a rdf:Property ; rdfs:range xsd:string .
-:repository_count a rdf:Property ; rdfs:range xsd:integer .
-:counts_partial a rdf:Property ; rdfs:range xsd:boolean .
-:enumeration_complete a rdf:Property ; rdfs:range xsd:boolean .
+:distinct_shape_total a rdf:Property ;
+    rdfs:label "distinct shape total"@en ;
+    rdfs:comment "Total number of distinct shapes in the concentration population."@en ;
+    rdfs:range xsd:integer .
+:percentile_threshold a rdf:Property ;
+    rdfs:label "percentile threshold"@en ;
+    rdfs:comment "Upper percentile threshold defining a concentration slice of Git trees."@en ;
+    rdfs:range xsd:decimal .
+:tree_count a rdf:Property ;
+    rdfs:label "tree count"@en ;
+    rdfs:comment "Number of Git trees in a concentration slice."@en ;
+    rdfs:range xsd:integer .
+:share_of_total a rdf:Property ;
+    rdfs:label "share of total"@en ;
+    rdfs:comment "Share of the concentration population contained in a slice, as a proportion."@en ;
+    rdfs:range xsd:decimal .
+:donor a rdf:Property ;
+    rdfs:label "donor"@en ;
+    rdfs:comment "Identifier of a Git tree with many shapes in the concentration analysis."@en ;
+    rdfs:range xsd:string .
+:tree_sha a rdf:Property ;
+    rdfs:label "tree SHA"@en ;
+    rdfs:comment "Git tree SHA recorded in the concentration analysis."@en ;
+    rdfs:range xsd:string .
+:repository_count a rdf:Property ;
+    rdfs:label "repository count"@en ;
+    rdfs:comment "Number of repositories associated with a recorded Git tree."@en ;
+    rdfs:range xsd:integer .
+:counts_partial a rdf:Property ;
+    rdfs:label "counts partial"@en ;
+    rdfs:comment "True if reported concentration counts for a tree are incomplete."@en ;
+    rdfs:range xsd:boolean .
+:enumeration_complete a rdf:Property ;
+    rdfs:label "enumeration complete"@en ;
+    rdfs:comment "True if enumeration of heavy trees for the concentration analysis is complete."@en ;
+    rdfs:range xsd:boolean .
 
 :both_stream_trees a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of extracted Git trees containing both SHACL shapes and ontology terms."@en .
+    rdfs:label "both stream trees"@en ;
+    rdfs:comment "Number of extracted Git trees containing both SHACL shapes and ontology terms."@en ;
+    rdfs:range xsd:integer .
 
 :trees_with_matching_ontology_terms a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of both-stream Git trees with at least one SHACL class or property IRI matching an ontology declaration in the same tree."@en .
+    rdfs:label "trees with matching ontology terms"@en ;
+    rdfs:comment "Number of Git trees that contain both SHACL shapes and ontology terms and have at least one SHACL class or property IRI matching an ontology declaration in the same tree."@en ;
+    rdfs:range xsd:integer .
 
 :trees_without_matching_ontology_terms a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of both-stream Git trees with no SHACL class or property IRI matching an ontology declaration in the same tree."@en .
+    rdfs:label "trees without matching ontology terms"@en ;
+    rdfs:comment "Number of Git trees that contain both SHACL shapes and ontology terms and have no SHACL class or property IRI matching an ontology declaration in the same tree."@en ;
+    rdfs:range xsd:integer .
 
 :trees_with_property_range_comparisons a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of Git trees covered by property range comparisons between rdfs:range and sh:class or sh:datatype."@en .
+    rdfs:label "trees with property range comparisons"@en ;
+    rdfs:comment "Number of Git trees covered by property range comparisons between rdfs:range and sh:class or sh:datatype."@en ;
+    rdfs:range xsd:integer .
 
 :identical_range_tree_property_pairs a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of distinct tree-property pairs in which rdfs:range and sh:class or sh:datatype referenced identical IRIs."@en .
+    rdfs:label "identical range tree-property pairs"@en ;
+    rdfs:comment "Number of distinct tree-property pairs in which rdfs:range and sh:class or sh:datatype referenced identical IRIs."@en ;
+    rdfs:range xsd:integer .
 
 :trees_with_owl_value_restriction_comparisons a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of Git trees covered by OWL value restriction comparisons with sh:class and sh:datatype."@en .
+    rdfs:label "trees with OWL value restriction comparisons"@en ;
+    rdfs:comment "Number of Git trees covered by OWL value restriction comparisons with sh:class and sh:datatype."@en ;
+    rdfs:range xsd:integer .
 
 :identical_all_values_from_comparisons a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of comparisons in which owl:allValuesFrom and sh:class or sh:datatype referenced identical value type IRIs."@en .
+    rdfs:label "identical allValuesFrom comparisons"@en ;
+    rdfs:comment "Number of comparisons in which owl:allValuesFrom and sh:class or sh:datatype referenced identical value type IRIs."@en ;
+    rdfs:range xsd:integer .
 
 :identical_some_values_from_comparisons a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of comparisons in which owl:someValuesFrom and sh:class or sh:datatype referenced identical value type IRIs."@en .
+    rdfs:label "identical someValuesFrom comparisons"@en ;
+    rdfs:comment "Number of comparisons in which owl:someValuesFrom and sh:class or sh:datatype referenced identical value type IRIs."@en ;
+    rdfs:range xsd:integer .
 
 :trees_with_cardinality_comparisons a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of Git trees covered by OWL cardinality comparisons with sh:minCount or sh:maxCount."@en .
+    rdfs:label "trees with cardinality comparisons"@en ;
+    rdfs:comment "Number of Git trees covered by OWL cardinality comparisons with sh:minCount or sh:maxCount."@en ;
+    rdfs:range xsd:integer .
 
 :identical_min_cardinality_tree_property_pairs a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of tree-property pairs with identical minimum cardinality bounds."@en .
+    rdfs:label "identical min cardinality tree-property pairs"@en ;
+    rdfs:comment "Number of tree-property pairs with identical minimum cardinality bounds."@en ;
+    rdfs:range xsd:integer .
 
 :identical_max_cardinality_tree_property_pairs a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of tree-property pairs with identical maximum cardinality bounds."@en .
+    rdfs:label "identical max cardinality tree-property pairs"@en ;
+    rdfs:comment "Number of tree-property pairs with identical maximum cardinality bounds."@en ;
+    rdfs:range xsd:integer .
 
-:shapes_without_ontology_terms a rdf:Property ; rdfs:range xsd:integer .
-:ontology_without_shapes a rdf:Property ; rdfs:range xsd:integer .
+:shapes_without_ontology_terms a rdf:Property ;
+    rdfs:label "shapes without ontology terms"@en ;
+    rdfs:comment "Number of extracted Git trees containing SHACL shapes but no ontology terms."@en ;
+    rdfs:range xsd:integer .
+:ontology_without_shapes a rdf:Property ;
+    rdfs:label "ontology without shapes"@en ;
+    rdfs:comment "Number of extracted Git trees containing ontology terms but no SHACL shapes."@en ;
+    rdfs:range xsd:integer .
 
 :neither_stream_trees a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of extracted Git trees containing neither SHACL shapes nor ontology terms."@en .
+    rdfs:label "neither stream trees"@en ;
+    rdfs:comment "Number of extracted Git trees containing neither SHACL shapes nor ontology terms."@en ;
+    rdfs:range xsd:integer .
 
-:numerator a rdf:Property ; rdfs:range xsd:integer .
-:denominator a rdf:Property ; rdfs:range xsd:integer .
-:micro_rate a rdf:Property ; rdfs:range xsd:decimal .
+:numerator a rdf:Property ;
+    rdfs:label "numerator"@en ;
+    rdfs:comment "Numerator used to compute an alignment or comparison rate."@en ;
+    rdfs:range xsd:integer .
+:denominator a rdf:Property ;
+    rdfs:label "denominator"@en ;
+    rdfs:comment "Denominator used to compute an alignment or comparison rate."@en ;
+    rdfs:range xsd:integer .
+:micro_rate a rdf:Property ;
+    rdfs:label "micro rate"@en ;
+    rdfs:comment "Micro-averaged rate computed as the sum of numerators divided by the sum of denominators."@en ;
+    rdfs:range xsd:decimal .
 
 :confirmed_consistency_findings a rdf:Property ;
     rdfs:label "confirmed consistency findings"@en ;
@@ -514,111 +795,327 @@
     rdfs:range xsd:integer .
 
 :test_or_example_path_documents a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of shape documents whose file paths or names contain test or example references."@en .
+    rdfs:label "test or example path documents"@en ;
+    rdfs:comment "Number of shape documents whose file paths or names contain test or example references."@en ;
+    rdfs:range xsd:integer .
 
 :generation_related_path_documents a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of shape documents whose file paths or names contain generation-related terms."@en .
+    rdfs:label "generation-related path documents"@en ;
+    rdfs:comment "Number of shape documents whose file paths or names contain generation-related terms."@en ;
+    rdfs:range xsd:integer .
 
 :ontology_or_profile_indicator_documents a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of shape documents with ontology or application profile indicators in file organization or naming."@en .
+    rdfs:label "ontology or profile indicator documents"@en ;
+    rdfs:comment "Number of shape documents with ontology or application profile indicators in file organization or naming."@en ;
+    rdfs:range xsd:integer .
 
 :documents_with_application_domain a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of shape documents assigned to at least one application domain."@en .
+    rdfs:label "documents with application domain"@en ;
+    rdfs:comment "Number of shape documents assigned to at least one application domain."@en ;
+    rdfs:range xsd:integer .
 
-:count a rdf:Property ; rdfs:range xsd:integer .
+:count a rdf:Property ;
+    rdfs:label "count"@en ;
+    rdfs:comment "Generic integer count for a classified or measured item."@en ;
+    rdfs:range xsd:integer .
 
 :n_with_label a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of items assigned to a classification category."@en .
+    rdfs:label "n with label"@en ;
+    rdfs:comment "Number of items assigned to a classification category."@en ;
+    rdfs:range xsd:integer .
 
 :rate a rdf:Property ;
-    rdfs:range xsd:decimal ;
-    rdfs:comment "Proportion of classified items within a specified population."@en .
+    rdfs:label "rate"@en ;
+    rdfs:comment "Proportion of classified items within a specified population."@en ;
+    rdfs:range xsd:decimal .
 
 :multi_label a rdf:Property ;
-    rdfs:range xsd:boolean ;
-    rdfs:comment "True if an item can belong to multiple categories."@en .
+    rdfs:label "multiple labels"@en ;
+    rdfs:comment "True if an item can belong to multiple categories."@en ;
+    rdfs:range xsd:boolean .
 
-:git_trees a rdf:Property ; rdfs:range xsd:integer .
-:donor_families a rdf:Property ; rdfs:range xsd:integer .
+:git_trees a rdf:Property ;
+    rdfs:label "Git trees"@en ;
+    rdfs:comment "Number of Git trees associated with a reported category or finding."@en ;
+    rdfs:range xsd:integer .
+:donor_families a rdf:Property ;
+    rdfs:label "donor families"@en ;
+    rdfs:comment "Number of related Git tree groups that contribute many shapes in the concentration analysis."@en ;
+    rdfs:range xsd:integer .
 
-:sample_size a rdf:Property ; rdfs:range xsd:integer .
-:minimum a rdf:Property ; rdfs:range xsd:decimal .
-:maximum a rdf:Property ; rdfs:range xsd:decimal .
-:mean a rdf:Property ; rdfs:range xsd:decimal .
-:median a rdf:Property ; rdfs:range xsd:decimal .
-:percentile_25 a rdf:Property ; rdfs:range xsd:decimal .
-:percentile_75 a rdf:Property ; rdfs:range xsd:decimal .
-:percentile_95 a rdf:Property ; rdfs:range xsd:decimal .
-:standard_deviation a rdf:Property ; rdfs:range xsd:decimal .
+:sample_size a rdf:Property ;
+    rdfs:label "sample size"@en ;
+    rdfs:comment "Number of observations in a distribution summary."@en ;
+    rdfs:range xsd:integer .
+:minimum a rdf:Property ;
+    rdfs:label "minimum"@en ;
+    rdfs:comment "Minimum value in a distribution summary."@en ;
+    rdfs:range xsd:decimal .
+:maximum a rdf:Property ;
+    rdfs:label "maximum"@en ;
+    rdfs:comment "Maximum value in a distribution summary."@en ;
+    rdfs:range xsd:decimal .
+:mean a rdf:Property ;
+    rdfs:label "mean"@en ;
+    rdfs:comment "Mean value in a distribution summary."@en ;
+    rdfs:range xsd:decimal .
+:median a rdf:Property ;
+    rdfs:label "median"@en ;
+    rdfs:comment "Median value in a distribution summary."@en ;
+    rdfs:range xsd:decimal .
+:percentile_25 a rdf:Property ;
+    rdfs:label "25th percentile"@en ;
+    rdfs:comment "25th percentile in a distribution summary."@en ;
+    rdfs:range xsd:decimal .
+:percentile_75 a rdf:Property ;
+    rdfs:label "75th percentile"@en ;
+    rdfs:comment "75th percentile in a distribution summary."@en ;
+    rdfs:range xsd:decimal .
+:percentile_95 a rdf:Property ;
+    rdfs:label "95th percentile"@en ;
+    rdfs:comment "95th percentile in a distribution summary."@en ;
+    rdfs:range xsd:decimal .
+:standard_deviation a rdf:Property ;
+    rdfs:label "standard deviation"@en ;
+    rdfs:comment "Standard deviation in a distribution summary."@en ;
+    rdfs:range xsd:decimal .
 
-:share_of_total_percent a rdf:Property ; rdfs:range xsd:decimal .
-:item_count a rdf:Property ; rdfs:range xsd:integer .
-:comparisons a rdf:Property ; rdfs:range xsd:integer .
-:matches a rdf:Property ; rdfs:range xsd:integer .
-:match_rate_percent a rdf:Property ; rdfs:range xsd:decimal .
+:share_of_total_percent a rdf:Property ;
+    rdfs:label "share of total percent"@en ;
+    rdfs:comment "Share of a total population expressed as a percentage."@en ;
+    rdfs:range xsd:decimal .
+:item_count a rdf:Property ;
+    rdfs:label "item count"@en ;
+    rdfs:comment "Number of items in a declaration source count record."@en ;
+    rdfs:range xsd:integer .
+:comparisons a rdf:Property ;
+    rdfs:label "comparisons"@en ;
+    rdfs:comment "Number of comparisons between ontology constraints and SHACL for one constraint form."@en ;
+    rdfs:range xsd:integer .
+:matches a rdf:Property ;
+    rdfs:label "matches"@en ;
+    rdfs:comment "Number of comparisons in which the derived ontology values were fully matched by SHACL."@en ;
+    rdfs:range xsd:integer .
+:match_rate_percent a rdf:Property ;
+    rdfs:label "match rate percent"@en ;
+    rdfs:comment "Share of comparisons that matched, expressed as a percentage."@en ;
+    rdfs:range xsd:decimal .
 :shapes a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Count of distinct constraint structures for a satisfiability outcome."@en .
-:share_percent a rdf:Property ; rdfs:range xsd:decimal .
-:subdocuments a rdf:Property ; rdfs:range xsd:integer .
-:satisfiability_complexity a rdf:Property ; rdfs:range xsd:string .
-:total_iris a rdf:Property ; rdfs:range xsd:integer .
-:iris_with_matching_declaration a rdf:Property ; rdfs:range xsd:integer .
-:percent_with_matching_declaration a rdf:Property ; rdfs:range xsd:decimal .
-:iris_declared_in_same_tree a rdf:Property ; rdfs:range xsd:integer .
-:percent_declared_in_same_tree a rdf:Property ; rdfs:range xsd:decimal .
-:total_documents a rdf:Property ; rdfs:range xsd:integer .
-:documents_with_matching_declaration a rdf:Property ; rdfs:range xsd:integer .
-:documents_with_single_file_declaring_all_terms a rdf:Property ; rdfs:range xsd:integer .
-:documents_with_singleton_term_matches_only a rdf:Property ; rdfs:range xsd:integer .
-:total_comparisons a rdf:Property ; rdfs:range xsd:integer .
-:total_matches a rdf:Property ; rdfs:range xsd:integer .
-:overall_match_rate_percent a rdf:Property ; rdfs:range xsd:decimal .
-:value_difference_comparisons a rdf:Property ; rdfs:range xsd:integer .
-:missing_parameter_comparisons a rdf:Property ; rdfs:range xsd:integer .
-:single_value_differences a rdf:Property ; rdfs:range xsd:integer .
-:exact_cardinality_pair_missing a rdf:Property ; rdfs:range xsd:integer .
-:different_min_cardinality_comparisons a rdf:Property ; rdfs:range xsd:integer .
+    rdfs:label "shapes"@en ;
+    rdfs:comment "Count of distinct constraint structures for a satisfiability outcome."@en ;
+    rdfs:range xsd:integer .
+:share_percent a rdf:Property ;
+    rdfs:label "share percent"@en ;
+    rdfs:comment "Share of a total expressed as a percentage."@en ;
+    rdfs:range xsd:decimal .
+:subdocuments a rdf:Property ;
+    rdfs:label "subdocuments"@en ;
+    rdfs:comment "Number of SHACL subdocuments assigned to a fragment category."@en ;
+    rdfs:range xsd:integer .
+:satisfiability_complexity a rdf:Property ;
+    rdfs:label "satisfiability complexity"@en ;
+    rdfs:comment "Published satisfiability complexity bound associated with a fragment category."@en ;
+    rdfs:range xsd:string .
+:total_iris a rdf:Property ;
+    rdfs:label "total IRIs"@en ;
+    rdfs:comment "Number of distinct IRIs used by SHACL shapes as classes or properties."@en ;
+    rdfs:range xsd:integer .
+:iris_with_matching_declaration a rdf:Property ;
+    rdfs:label "IRIs with matching declaration"@en ;
+    rdfs:comment "Number of IRIs with a matching class or property declaration in at least one source."@en ;
+    rdfs:range xsd:integer .
+:percent_with_matching_declaration a rdf:Property ;
+    rdfs:label "percent with matching declaration"@en ;
+    rdfs:comment "Share of IRIs with a matching declaration."@en ;
+    rdfs:range xsd:decimal .
+:iris_declared_in_same_tree a rdf:Property ;
+    rdfs:label "IRIs declared in same tree"@en ;
+    rdfs:comment "Number of IRIs with a matching declaration in the same Git tree where they are used."@en ;
+    rdfs:range xsd:integer .
+:percent_declared_in_same_tree a rdf:Property ;
+    rdfs:label "percent declared in same tree"@en ;
+    rdfs:comment "Share of IRIs declared in the same Git tree where they are used."@en ;
+    rdfs:range xsd:decimal .
+:total_documents a rdf:Property ;
+    rdfs:label "total documents"@en ;
+    rdfs:comment "Number of SHACL documents in the document declaration analysis."@en ;
+    rdfs:range xsd:integer .
+:documents_with_matching_declaration a rdf:Property ;
+    rdfs:label "documents with matching declaration"@en ;
+    rdfs:comment "Number of SHACL documents with at least one term matching a declaration in another RDF document."@en ;
+    rdfs:range xsd:integer .
+:documents_with_single_file_declaring_all_terms a rdf:Property ;
+    rdfs:label "documents with single file declaring all terms"@en ;
+    rdfs:comment "Number of SHACL documents for which one RDF file declared all matched terms."@en ;
+    rdfs:range xsd:integer .
+:documents_with_singleton_term_matches_only a rdf:Property ;
+    rdfs:label "documents with singleton term matches only"@en ;
+    rdfs:comment "Number of SHACL documents with two or more distinct terms in which each matching file declared only one of those terms."@en ;
+    rdfs:range xsd:integer .
+:total_comparisons a rdf:Property ;
+    rdfs:label "total comparisons"@en ;
+    rdfs:comment "Total number of OWL or RDFS to SHACL comparisons."@en ;
+    rdfs:range xsd:integer .
+:total_matches a rdf:Property ;
+    rdfs:label "total matches"@en ;
+    rdfs:comment "Total number of matching OWL or RDFS to SHACL comparisons."@en ;
+    rdfs:range xsd:integer .
+:overall_match_rate_percent a rdf:Property ;
+    rdfs:label "overall match rate percent"@en ;
+    rdfs:comment "Overall share of matching comparisons across all compared constraint forms."@en ;
+    rdfs:range xsd:decimal .
+:value_difference_comparisons a rdf:Property ;
+    rdfs:label "value difference comparisons"@en ;
+    rdfs:comment "Number of comparisons in which the SHACL parameter had values but did not fully match the derived ontology values."@en ;
+    rdfs:range xsd:integer .
+:missing_parameter_comparisons a rdf:Property ;
+    rdfs:label "missing parameter comparisons"@en ;
+    rdfs:comment "Number of comparisons in which the expected SHACL parameter had no value."@en ;
+    rdfs:range xsd:integer .
+:single_value_differences a rdf:Property ;
+    rdfs:label "single value differences"@en ;
+    rdfs:comment "Number of value-difference comparisons that compared two different single values."@en ;
+    rdfs:range xsd:integer .
+:exact_cardinality_pair_missing a rdf:Property ;
+    rdfs:label "exact cardinality pair missing"@en ;
+    rdfs:comment "Number of exact-cardinality comparisons missing both sh:minCount and sh:maxCount on the same property shape."@en ;
+    rdfs:range xsd:integer .
+:different_min_cardinality_comparisons a rdf:Property ;
+    rdfs:label "different min cardinality comparisons"@en ;
+    rdfs:comment "Number of comparisons with different minimum cardinality values between OWL and SHACL."@en ;
+    rdfs:range xsd:integer .
 :shapes_evaluated a rdf:Property ;
-    rdfs:range xsd:integer ;
-    rdfs:comment "Number of distinct constraint structures evaluated for satisfiability after deduplication."@en .
-:subdocuments_classified a rdf:Property ; rdfs:range xsd:integer .
-:discovery_date a rdf:Property ; rdfs:range xsd:date .
-:code_search_queries a rdf:Property ; rdfs:range xsd:integer .
-:explicitly_typed_shapes a rdf:Property ; rdfs:range xsd:integer .
-:recursive_subdocuments_excluded a rdf:Property ; rdfs:range xsd:integer .
-:base_or_base_with_c_percent a rdf:Property ; rdfs:range xsd:decimal .
-:outside_sza_only_additional_c_percent a rdf:Property ; rdfs:range xsd:decimal .
-:valid_min_count_values a rdf:Property ; rdfs:range xsd:integer .
-:min_count_zero_percent a rdf:Property ; rdfs:range xsd:decimal .
-:min_count_one_percent a rdf:Property ; rdfs:range xsd:decimal .
-:min_count_at_least_two_percent a rdf:Property ; rdfs:range xsd:decimal .
-:min_count_at_least_two_occurrences a rdf:Property ; rdfs:range xsd:integer .
-:max_count_at_least_one_occurrences a rdf:Property ; rdfs:range xsd:integer .
-:vampire_version a rdf:Property ; rdfs:range xsd:string .
-:timeout_seconds a rdf:Property ; rdfs:range xsd:integer .
-:unique_name_assumption a rdf:Property ; rdfs:range xsd:boolean .
-:minus_constraint_references a rdf:Property ; rdfs:range xsd:integer .
-:minus_distinct_normalized_select_queries a rdf:Property ; rdfs:range xsd:integer .
-:minus_w3c_negative_test_occurrences a rdf:Property ; rdfs:range xsd:integer .
-:minus_w3c_negative_test_trees a rdf:Property ; rdfs:range xsd:integer .
-:custom_component_iris a rdf:Property ; rdfs:range xsd:integer .
-:custom_components_with_suitable_mandatory_paths a rdf:Property ; rdfs:range xsd:integer .
-:custom_components_with_all_mandatory_parameters_used a rdf:Property ; rdfs:range xsd:integer .
-:custom_components_with_multi_shape_matches a rdf:Property ; rdfs:range xsd:integer .
-:inconclusive_no_decision a rdf:Property ; rdfs:range xsd:integer .
-:inconclusive_timeout a rdf:Property ; rdfs:range xsd:integer .
-:inconclusive_uninterpretable_output a rdf:Property ; rdfs:range xsd:integer .
-:tool_errors_literal_path a rdf:Property ; rdfs:range xsd:integer .
-:tool_errors_other a rdf:Property ; rdfs:range xsd:integer .
-:unsatisfiable_custom_path_hasvalue a rdf:Property ; rdfs:range xsd:integer .
-:unsatisfiable_deactivated_treated_active a rdf:Property ; rdfs:range xsd:integer .
-:unsatisfiable_multiple_sh_in a rdf:Property ; rdfs:range xsd:integer .
+    rdfs:label "shapes evaluated"@en ;
+    rdfs:comment "Number of distinct constraint structures evaluated for satisfiability after deduplication."@en ;
+    rdfs:range xsd:integer .
+:subdocuments_classified a rdf:Property ;
+    rdfs:label "subdocuments classified"@en ;
+    rdfs:comment "Number of non-recursive SHACL subdocuments classified into decidable fragments."@en ;
+    rdfs:range xsd:integer .
+:discovery_date a rdf:Property ;
+    rdfs:label "discovery date"@en ;
+    rdfs:comment "Date on which candidate repositories were discovered through code and repository search."@en ;
+    rdfs:range xsd:date .
+:code_search_queries a rdf:Property ;
+    rdfs:label "code search queries"@en ;
+    rdfs:comment "Number of GitHub code search queries used during repository discovery."@en ;
+    rdfs:range xsd:integer .
+:explicitly_typed_shapes a rdf:Property ;
+    rdfs:label "explicitly typed shapes"@en ;
+    rdfs:comment "Number of shapes explicitly typed as sh:NodeShape or sh:PropertyShape."@en ;
+    rdfs:range xsd:integer .
+:recursive_subdocuments_excluded a rdf:Property ;
+    rdfs:label "recursive subdocuments excluded"@en ;
+    rdfs:comment "Number of recursive SHACL subdocuments excluded from fragment classification."@en ;
+    rdfs:range xsd:integer .
+:base_or_base_with_c_percent a rdf:Property ;
+    rdfs:label "base or base with C percent"@en ;
+    rdfs:comment "Share of classified subdocuments that use only the base language or the base language with feature C."@en ;
+    rdfs:range xsd:decimal .
+:outside_sza_only_additional_c_percent a rdf:Property ;
+    rdfs:label "outside SZA only additional C percent"@en ;
+    rdfs:comment "Share of subdocuments outside SZA that use feature C as their only additional feature."@en ;
+    rdfs:range xsd:decimal .
+:valid_min_count_values a rdf:Property ;
+    rdfs:label "valid minCount values"@en ;
+    rdfs:comment "Number of valid integer values observed for sh:minCount."@en ;
+    rdfs:range xsd:integer .
+:min_count_zero_percent a rdf:Property ;
+    rdfs:label "minCount zero percent"@en ;
+    rdfs:comment "Share of valid sh:minCount values equal to 0."@en ;
+    rdfs:range xsd:decimal .
+:min_count_one_percent a rdf:Property ;
+    rdfs:label "minCount one percent"@en ;
+    rdfs:comment "Share of valid sh:minCount values equal to 1."@en ;
+    rdfs:range xsd:decimal .
+:min_count_at_least_two_percent a rdf:Property ;
+    rdfs:label "minCount at least two percent"@en ;
+    rdfs:comment "Share of valid sh:minCount values greater than or equal to 2."@en ;
+    rdfs:range xsd:decimal .
+:min_count_at_least_two_occurrences a rdf:Property ;
+    rdfs:label "minCount at least two occurrences"@en ;
+    rdfs:comment "Number of occurrences of sh:minCount with a value greater than or equal to 2."@en ;
+    rdfs:range xsd:integer .
+:max_count_at_least_one_occurrences a rdf:Property ;
+    rdfs:label "maxCount at least one occurrences"@en ;
+    rdfs:comment "Number of occurrences of sh:maxCount with a value greater than or equal to 1."@en ;
+    rdfs:range xsd:integer .
+:vampire_version a rdf:Property ;
+    rdfs:label "Vampire version"@en ;
+    rdfs:comment "Vampire theorem prover version used for satisfiability checking."@en ;
+    rdfs:range xsd:string .
+:timeout_seconds a rdf:Property ;
+    rdfs:label "timeout seconds"@en ;
+    rdfs:comment "Time limit in seconds for each satisfiability check."@en ;
+    rdfs:range xsd:integer .
+:unique_name_assumption a rdf:Property ;
+    rdfs:label "unique name assumption"@en ;
+    rdfs:comment "True if satisfiability checking applied a unique name assumption."@en ;
+    rdfs:range xsd:boolean .
+:minus_constraint_references a rdf:Property ;
+    rdfs:label "MINUS constraint references"@en ;
+    rdfs:comment "Number of SHACL-SPARQL constraint references whose SELECT query contains MINUS."@en ;
+    rdfs:range xsd:integer .
+:minus_distinct_normalized_select_queries a rdf:Property ;
+    rdfs:label "MINUS distinct normalized SELECT queries"@en ;
+    rdfs:comment "Number of distinct normalized SELECT queries containing MINUS."@en ;
+    rdfs:range xsd:integer .
+:minus_w3c_negative_test_occurrences a rdf:Property ;
+    rdfs:label "MINUS W3C negative test occurrences"@en ;
+    rdfs:comment "Number of MINUS constraint references matching a W3C negative test query."@en ;
+    rdfs:range xsd:integer .
+:minus_w3c_negative_test_trees a rdf:Property ;
+    rdfs:label "MINUS W3C negative test trees"@en ;
+    rdfs:comment "Number of Git trees containing the W3C negative test MINUS query."@en ;
+    rdfs:range xsd:integer .
+:custom_component_iris a rdf:Property ;
+    rdfs:label "custom component IRIs"@en ;
+    rdfs:comment "Number of distinct custom SPARQL-based constraint component IRIs in the dataset."@en ;
+    rdfs:range xsd:integer .
+:custom_components_with_suitable_mandatory_paths a rdf:Property ;
+    rdfs:label "custom components with suitable mandatory paths"@en ;
+    rdfs:comment "Number of custom components with mandatory parameter paths suitable for usage assessment."@en ;
+    rdfs:range xsd:integer .
+:custom_components_with_all_mandatory_parameters_used a rdf:Property ;
+    rdfs:label "custom components with all mandatory parameters used"@en ;
+    rdfs:comment "Number of assessed custom components for which at least one shape used all the mandatory parameters used in the analysis."@en ;
+    rdfs:range xsd:integer .
+:custom_components_with_multi_shape_matches a rdf:Property ;
+    rdfs:label "custom components with matches in more than one shape"@en ;
+    rdfs:comment "Number of custom components matched on all mandatory parameters in more than one shape."@en ;
+    rdfs:range xsd:integer .
+:inconclusive_no_decision a rdf:Property ;
+    rdfs:label "inconclusive no decision"@en ;
+    rdfs:comment "Number of distinct constraint structures for which Vampire ended without a decision."@en ;
+    rdfs:range xsd:integer .
+:inconclusive_timeout a rdf:Property ;
+    rdfs:label "inconclusive timeout"@en ;
+    rdfs:comment "Number of distinct constraint structures for which satisfiability checking timed out."@en ;
+    rdfs:range xsd:integer .
+:inconclusive_uninterpretable_output a rdf:Property ;
+    rdfs:label "inconclusive uninterpretable output"@en ;
+    rdfs:comment "Number of distinct constraint structures whose prover output could not be interpreted."@en ;
+    rdfs:range xsd:integer .
+:tool_errors_literal_path a rdf:Property ;
+    rdfs:label "tool errors literal path"@en ;
+    rdfs:comment "Number of tool errors caused by an RDF literal where a property path was expected."@en ;
+    rdfs:range xsd:integer .
+:tool_errors_other a rdf:Property ;
+    rdfs:label "tool errors other"@en ;
+    rdfs:comment "Number of tool errors other than literal-as-path failures."@en ;
+    rdfs:range xsd:integer .
+:unsatisfiable_custom_path_hasvalue a rdf:Property ;
+    rdfs:label "unsatisfiable custom path hasValue"@en ;
+    rdfs:comment "Number of unsatisfiable outcomes caused by applying sh:hasValue after failing to recognize a custom path predicate."@en ;
+    rdfs:range xsd:integer .
+:unsatisfiable_deactivated_treated_active a rdf:Property ;
+    rdfs:label "unsatisfiable deactivated treated active"@en ;
+    rdfs:comment "Number of unsatisfiable outcomes for shapes marked sh:deactivated true but treated as active."@en ;
+    rdfs:range xsd:integer .
+:unsatisfiable_multiple_sh_in a rdf:Property ;
+    rdfs:label "unsatisfiable multiple sh:in"@en ;
+    rdfs:comment "Number of unsatisfiable outcomes for shapes with more than one sh:in value."@en ;
+    rdfs:range xsd:integer .
 
 
 #
