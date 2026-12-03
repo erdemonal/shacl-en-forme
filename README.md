@@ -2,6 +2,8 @@
 
 [![100.00 % FAIR](https://img.shields.io/badge/FAIR_assessment-100.00_%25-green)](https://w3id.org/fairchecker/assessment/6afdf0f106b01a7def4eed72)
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24444343.svg)](https://doi.org/10.5281/zenodo.24444343)
+[![SHACL validation](https://github.com/erdemonal/shacl-en-forme/actions/workflows/shacl-validation.yml/badge.svg)](https://github.com/erdemonal/shacl-en-forme/actions/workflows/shacl-validation.yml)
+[![SPARQL tests](https://github.com/erdemonal/shacl-en-forme/actions/workflows/sparql-tests.yml/badge.svg)](https://github.com/erdemonal/shacl-en-forme/actions/workflows/sparql-tests.yml)
 
 **SHACL Usage in the Wild**
 

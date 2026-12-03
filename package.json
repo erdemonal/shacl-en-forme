@@ -4,7 +4,8 @@
   "description": "SPARQL reproducibility helpers for SHACL en Forme",
   "license": "CC-BY-4.0",
   "scripts": {
-    "query": "node scripts/run-queries.mjs"
+    "query": "node scripts/run-queries.mjs",
+    "test": "node scripts/run-queries.mjs --strict"
   },
   "devDependencies": {
     "@comunica/query-sparql": "^5.4.1",

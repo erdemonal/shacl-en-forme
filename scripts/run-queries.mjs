@@ -21,8 +21,14 @@ function bindingToObject(binding) {
   return out;
 }
 
+function parseArgs(argv) {
+  const strict = argv.includes('--strict');
+  const only = argv.filter((arg) => arg !== '--strict');
+  return { strict, only };
+}
+
 async function main() {
-  const only = process.argv.slice(2);
+  const { strict, only } = parseArgs(process.argv.slice(2));
   const doc = JSON.parse(await readFile(statsPath, 'utf8'));
   const nquads = await jsonld.toRDF(doc, { format: 'application/n-quads' });
   const engine = new QueryEngine();
@@ -34,22 +40,44 @@ async function main() {
     files = files.filter((name) => only.includes(name) || only.includes(path.basename(name, '.rq')));
   }
 
+  let failed = 0;
+
   for (const name of files) {
     const query = await readFile(path.join(queriesDir, name), 'utf8');
     process.stdout.write(`\n===== ${name} =====\n`);
-    const result = await engine.queryBindings(query, {
-      sources: [{ type: 'serialized', value: nquads, mediaType: 'application/n-quads' }],
-    });
-    const rows = (await result.toArray()).map(bindingToObject);
-    if (!rows.length) {
-      process.stdout.write('(no results)\n');
-      continue;
+    try {
+      const result = await engine.queryBindings(query, {
+        sources: [{ type: 'serialized', value: nquads, mediaType: 'application/n-quads' }],
+      });
+      const rows = (await result.toArray()).map(bindingToObject);
+      if (!rows.length) {
+        if (strict) {
+          console.error(`${name}: unexpected empty result`);
+          failed += 1;
+          continue;
+        }
+        process.stdout.write('(no results)\n');
+        continue;
+      }
+      const keys = Object.keys(rows[0]);
+      process.stdout.write(keys.join('\t') + '\n');
+      for (const row of rows) {
+        process.stdout.write(keys.map((k) => row[k]).join('\t') + '\n');
+      }
+    } catch (err) {
+      if (strict) {
+        console.error(`${name}: query execution failed`);
+        console.error(err);
+        failed += 1;
+        continue;
+      }
+      throw err;
     }
-    const keys = Object.keys(rows[0]);
-    process.stdout.write(keys.join('\t') + '\n');
-    for (const row of rows) {
-      process.stdout.write(keys.map((k) => row[k]).join('\t') + '\n');
-    }
+  }
+
+  if (strict && failed > 0) {
+    console.error(`\nStrict SPARQL tests failed: ${failed}`);
+    process.exit(1);
   }
 }
 
