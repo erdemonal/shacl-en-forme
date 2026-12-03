@@ -153,15 +153,23 @@
 
 :SatisfiabilityResultCount a rdfs:Class ;
     rdfs:label "Satisfiability result count"@en ;
-    rdfs:comment "Number and share of shapes for one satisfiability outcome."@en .
+    rdfs:comment "Number and share of distinct constraint structures for one satisfiability outcome."@en .
 
 :ComplexityClassificationAnalysis a rdfs:Class ;
     rdfs:label "Complexity classification analysis"@en ;
-    rdfs:comment "Classification of non-recursive SHACL subdocuments into decidable fragments."@en .
+    rdfs:comment "Classification of non-recursive SHACL subdocuments into decidable fragments, including independent fragment coverage."@en .
 
 :FragmentClassificationCount a rdfs:Class ;
     rdfs:label "Fragment classification count"@en ;
-    rdfs:comment "Number and share of subdocuments assigned to one fragment category."@en .
+    rdfs:comment "Number and share of subdocuments assigned to one exclusive fragment category."@en .
+
+:CardinalityValueAnalysis a rdfs:Class ;
+    rdfs:label "Cardinality value analysis"@en ;
+    rdfs:comment "Distribution of valid sh:minCount and sh:maxCount values relevant to counting feature C."@en .
+
+:IndependentFragmentCoverage a rdfs:Class ;
+    rdfs:label "Independent fragment coverage"@en ;
+    rdfs:comment "Share of classified subdocuments that belong to a fragment when membership is counted independently of exclusive assignment."@en .
 
 
 #
@@ -190,11 +198,13 @@
 :has_document_declaration_analysis a rdf:Property ; rdfs:range :DocumentDeclarationAnalysis .
 :has_satisfiability_analysis a rdf:Property ; rdfs:range :SatisfiabilityAnalysis .
 :has_complexity_classification a rdf:Property ; rdfs:range :ComplexityClassificationAnalysis .
+:has_cardinality_value_analysis a rdf:Property ; rdfs:range :CardinalityValueAnalysis .
 
 :declaration_source_count a rdf:Property ; rdfs:range :DeclarationSourceCount .
 :constraint_comparison a rdf:Property ; rdfs:range :ConstraintComparisonRate .
 :result_count a rdf:Property ; rdfs:range :SatisfiabilityResultCount .
 :fragment_count a rdf:Property ; rdfs:range :FragmentClassificationCount .
+:independent_fragment_coverage a rdf:Property ; rdfs:range :IndependentFragmentCoverage .
 
 :declaration_source a rdf:Property ;
     rdfs:label "declaration source"@en ;
@@ -551,7 +561,9 @@
 :comparisons a rdf:Property ; rdfs:range xsd:integer .
 :matches a rdf:Property ; rdfs:range xsd:integer .
 :match_rate_percent a rdf:Property ; rdfs:range xsd:decimal .
-:shapes a rdf:Property ; rdfs:range xsd:integer .
+:shapes a rdf:Property ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Count of distinct constraint structures for a satisfiability outcome."@en .
 :share_percent a rdf:Property ; rdfs:range xsd:decimal .
 :subdocuments a rdf:Property ; rdfs:range xsd:integer .
 :satisfiability_complexity a rdf:Property ; rdfs:range xsd:string .
@@ -572,8 +584,33 @@
 :single_value_differences a rdf:Property ; rdfs:range xsd:integer .
 :exact_cardinality_pair_missing a rdf:Property ; rdfs:range xsd:integer .
 :different_min_cardinality_comparisons a rdf:Property ; rdfs:range xsd:integer .
-:shapes_evaluated a rdf:Property ; rdfs:range xsd:integer .
+:shapes_evaluated a rdf:Property ;
+    rdfs:range xsd:integer ;
+    rdfs:comment "Number of distinct constraint structures evaluated for satisfiability after deduplication."@en .
 :subdocuments_classified a rdf:Property ; rdfs:range xsd:integer .
+:discovery_date a rdf:Property ; rdfs:range xsd:date .
+:code_search_queries a rdf:Property ; rdfs:range xsd:integer .
+:explicitly_typed_shapes a rdf:Property ; rdfs:range xsd:integer .
+:recursive_subdocuments_excluded a rdf:Property ; rdfs:range xsd:integer .
+:base_or_base_with_c_percent a rdf:Property ; rdfs:range xsd:decimal .
+:outside_sza_only_additional_c_percent a rdf:Property ; rdfs:range xsd:decimal .
+:valid_min_count_values a rdf:Property ; rdfs:range xsd:integer .
+:min_count_zero_percent a rdf:Property ; rdfs:range xsd:decimal .
+:min_count_one_percent a rdf:Property ; rdfs:range xsd:decimal .
+:min_count_at_least_two_percent a rdf:Property ; rdfs:range xsd:decimal .
+:min_count_at_least_two_occurrences a rdf:Property ; rdfs:range xsd:integer .
+:max_count_at_least_one_occurrences a rdf:Property ; rdfs:range xsd:integer .
+:vampire_version a rdf:Property ; rdfs:range xsd:string .
+:timeout_seconds a rdf:Property ; rdfs:range xsd:integer .
+:unique_name_assumption a rdf:Property ; rdfs:range xsd:boolean .
+:minus_constraint_references a rdf:Property ; rdfs:range xsd:integer .
+:minus_distinct_normalized_select_queries a rdf:Property ; rdfs:range xsd:integer .
+:minus_w3c_negative_test_occurrences a rdf:Property ; rdfs:range xsd:integer .
+:minus_w3c_negative_test_trees a rdf:Property ; rdfs:range xsd:integer .
+:custom_component_iris a rdf:Property ; rdfs:range xsd:integer .
+:custom_components_with_suitable_mandatory_paths a rdf:Property ; rdfs:range xsd:integer .
+:custom_components_with_all_mandatory_parameters_used a rdf:Property ; rdfs:range xsd:integer .
+:custom_components_with_multi_shape_matches a rdf:Property ; rdfs:range xsd:integer .
 :inconclusive_no_decision a rdf:Property ; rdfs:range xsd:integer .
 :inconclusive_timeout a rdf:Property ; rdfs:range xsd:integer .
 :inconclusive_uninterpretable_output a rdf:Property ; rdfs:range xsd:integer .

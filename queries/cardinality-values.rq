@@ -1,0 +1,13 @@
+PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>
+
+SELECT ?valid_min_count_values ?min_count_zero_percent ?min_count_one_percent ?min_count_at_least_two_percent ?min_count_at_least_two_occurrences ?max_count_at_least_one_occurrences
+WHERE {
+  ?dataset a sef:AnalysisResults ;
+           sef:has_cardinality_value_analysis ?analysis .
+  ?analysis sef:valid_min_count_values ?valid_min_count_values ;
+            sef:min_count_zero_percent ?min_count_zero_percent ;
+            sef:min_count_one_percent ?min_count_one_percent ;
+            sef:min_count_at_least_two_percent ?min_count_at_least_two_percent ;
+            sef:min_count_at_least_two_occurrences ?min_count_at_least_two_occurrences ;
+            sef:max_count_at_least_one_occurrences ?max_count_at_least_one_occurrences .
+}

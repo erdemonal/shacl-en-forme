@@ -39,6 +39,21 @@ sef:AnalysisResultsShape
         sh:path sef:has_shape_characteristics ;
         sh:class sef:ShapeCharacteristicsAnalysis ;
         sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_cardinality_value_analysis ;
+        sh:class sef:CardinalityValueAnalysis ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_complexity_classification ;
+        sh:class sef:ComplexityClassificationAnalysis ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:has_satisfiability_analysis ;
+        sh:class sef:SatisfiabilityAnalysis ;
+        sh:maxCount 1 ;
     ] .
 
 sef:ShapeCharacteristicsAnalysisShape
@@ -278,6 +293,16 @@ sef:SparqlAnalysisShape
         sh:path sef:trees_with_select_based_validators ;
         sh:datatype xsd:integer ;
         sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:minus_constraint_references ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:custom_component_iris ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
     ] .
 
 sef:SparqlConstructFrequencyShape
@@ -315,5 +340,66 @@ sef:DocumentCharacteristicsAnalysisShape
     sh:property [
         sh:path sef:ontology_or_profile_indicator_documents ;
         sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+sef:CardinalityValueAnalysisShape
+    a sh:NodeShape ;
+    sh:targetClass sef:CardinalityValueAnalysis ;
+    sh:property [
+        sh:path sef:valid_min_count_values ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:min_count_at_least_two_occurrences ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:max_count_at_least_one_occurrences ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+sef:ComplexityClassificationAnalysisShape
+    a sh:NodeShape ;
+    sh:targetClass sef:ComplexityClassificationAnalysis ;
+    sh:property [
+        sh:path sef:subdocuments_classified ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:recursive_subdocuments_excluded ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:base_or_base_with_c_percent ;
+        sh:datatype xsd:decimal ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:outside_sza_only_additional_c_percent ;
+        sh:datatype xsd:decimal ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:independent_fragment_coverage ;
+        sh:class sef:IndependentFragmentCoverage ;
+        sh:maxCount 2 ;
+    ] .
+
+sef:IndependentFragmentCoverageShape
+    a sh:NodeShape ;
+    sh:targetClass sef:IndependentFragmentCoverage ;
+    sh:property [
+        sh:path sef:fragment ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:share_percent ;
+        sh:datatype xsd:decimal ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .

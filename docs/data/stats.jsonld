@@ -778,6 +778,106 @@
     "percent_of_property_shapes": {
       "@id": "sef:percent_of_property_shapes",
       "@type": "xsd:decimal"
+    },
+    "CardinalityValueAnalysis": "sef:CardinalityValueAnalysis",
+    "IndependentFragmentCoverage": "sef:IndependentFragmentCoverage",
+    "has_cardinality_value_analysis": {
+      "@id": "sef:has_cardinality_value_analysis"
+    },
+    "independent_fragment_coverage": {
+      "@id": "sef:independent_fragment_coverage",
+      "@container": "@set"
+    },
+    "valid_min_count_values": {
+      "@id": "sef:valid_min_count_values",
+      "@type": "xsd:integer"
+    },
+    "min_count_zero_percent": {
+      "@id": "sef:min_count_zero_percent",
+      "@type": "xsd:decimal"
+    },
+    "min_count_one_percent": {
+      "@id": "sef:min_count_one_percent",
+      "@type": "xsd:decimal"
+    },
+    "min_count_at_least_two_percent": {
+      "@id": "sef:min_count_at_least_two_percent",
+      "@type": "xsd:decimal"
+    },
+    "min_count_at_least_two_occurrences": {
+      "@id": "sef:min_count_at_least_two_occurrences",
+      "@type": "xsd:integer"
+    },
+    "max_count_at_least_one_occurrences": {
+      "@id": "sef:max_count_at_least_one_occurrences",
+      "@type": "xsd:integer"
+    },
+    "recursive_subdocuments_excluded": {
+      "@id": "sef:recursive_subdocuments_excluded",
+      "@type": "xsd:integer"
+    },
+    "base_or_base_with_c_percent": {
+      "@id": "sef:base_or_base_with_c_percent",
+      "@type": "xsd:decimal"
+    },
+    "outside_sza_only_additional_c_percent": {
+      "@id": "sef:outside_sza_only_additional_c_percent",
+      "@type": "xsd:decimal"
+    },
+    "minus_constraint_references": {
+      "@id": "sef:minus_constraint_references",
+      "@type": "xsd:integer"
+    },
+    "minus_distinct_normalized_select_queries": {
+      "@id": "sef:minus_distinct_normalized_select_queries",
+      "@type": "xsd:integer"
+    },
+    "minus_w3c_negative_test_occurrences": {
+      "@id": "sef:minus_w3c_negative_test_occurrences",
+      "@type": "xsd:integer"
+    },
+    "minus_w3c_negative_test_trees": {
+      "@id": "sef:minus_w3c_negative_test_trees",
+      "@type": "xsd:integer"
+    },
+    "custom_component_iris": {
+      "@id": "sef:custom_component_iris",
+      "@type": "xsd:integer"
+    },
+    "custom_components_with_suitable_mandatory_paths": {
+      "@id": "sef:custom_components_with_suitable_mandatory_paths",
+      "@type": "xsd:integer"
+    },
+    "custom_components_with_all_mandatory_parameters_used": {
+      "@id": "sef:custom_components_with_all_mandatory_parameters_used",
+      "@type": "xsd:integer"
+    },
+    "custom_components_with_multi_shape_matches": {
+      "@id": "sef:custom_components_with_multi_shape_matches",
+      "@type": "xsd:integer"
+    },
+    "discovery_date": {
+      "@id": "sef:discovery_date",
+      "@type": "xsd:date"
+    },
+    "code_search_queries": {
+      "@id": "sef:code_search_queries",
+      "@type": "xsd:integer"
+    },
+    "vampire_version": {
+      "@id": "sef:vampire_version"
+    },
+    "timeout_seconds": {
+      "@id": "sef:timeout_seconds",
+      "@type": "xsd:integer"
+    },
+    "unique_name_assumption": {
+      "@id": "sef:unique_name_assumption",
+      "@type": "xsd:boolean"
+    },
+    "explicitly_typed_shapes": {
+      "@id": "sef:explicitly_typed_shapes",
+      "@type": "xsd:integer"
     }
   },
   "@graph": [
@@ -817,7 +917,12 @@
         "parsed_shape_rows": 4019975,
         "parsed_constraint_rows": 14599701,
         "parsed_ontology_term_rows": 3905456,
-        "parsed_path_declaration_rows": 2212575
+        "parsed_path_declaration_rows": 2212575,
+        "discovery_date": {
+          "@value": "2026-10-07",
+          "@type": "xsd:date"
+        },
+        "code_search_queries": 210
       },
       "has_shape_inventory": {
         "@type": "ShapeInventory",
@@ -1646,7 +1751,15 @@
         ],
         "trees_with_custom_constraint_components": 102,
         "trees_with_ask_based_validators": 91,
-        "trees_with_select_based_validators": 94
+        "trees_with_select_based_validators": 94,
+        "minus_constraint_references": 61,
+        "minus_distinct_normalized_select_queries": 3,
+        "minus_w3c_negative_test_occurrences": 59,
+        "minus_w3c_negative_test_trees": 46,
+        "custom_component_iris": 115,
+        "custom_components_with_suitable_mandatory_paths": 106,
+        "custom_components_with_all_mandatory_parameters_used": 31,
+        "custom_components_with_multi_shape_matches": 20
       },
       "has_property_path_analysis": {
         "@type": "PropertyPathAnalysis",
@@ -2665,7 +2778,8 @@
               "@type": "xsd:decimal"
             }
           }
-        ]
+        ],
+        "explicitly_typed_shapes": 1183518
       },
       "has_term_declaration_analysis": {
         "@type": "TermDeclarationAnalysis",
@@ -2825,7 +2939,10 @@
         "tool_errors_other": 364,
         "unsatisfiable_custom_path_hasvalue": 110,
         "unsatisfiable_deactivated_treated_active": 5,
-        "unsatisfiable_multiple_sh_in": 3
+        "unsatisfiable_multiple_sh_in": 3,
+        "vampire_version": "4.9",
+        "timeout_seconds": 90,
+        "unique_name_assumption": true
       },
       "has_complexity_classification": {
         "@type": "ComplexityClassificationAnalysis",
@@ -2864,14 +2981,59 @@
           {
             "@type": "FragmentClassificationCount",
             "fragment": "sef:fragment_outside_selected",
-            "satisfiability_complexity": "Unknown",
+            "satisfiability_complexity": "Not classified",
             "subdocuments": 2914,
             "share_percent": {
               "@value": "0.94",
               "@type": "xsd:decimal"
             }
           }
+        ],
+        "recursive_subdocuments_excluded": 286,
+        "base_or_base_with_c_percent": {
+          "@value": "90.89",
+          "@type": "xsd:decimal"
+        },
+        "outside_sza_only_additional_c_percent": {
+          "@value": "88.37",
+          "@type": "xsd:decimal"
+        },
+        "independent_fragment_coverage": [
+          {
+            "@type": "IndependentFragmentCoverage",
+            "fragment": "sef:fragment_SZA",
+            "share_percent": {
+              "@value": "75.56",
+              "@type": "xsd:decimal"
+            }
+          },
+          {
+            "@type": "IndependentFragmentCoverage",
+            "fragment": "sef:fragment_ZADEC",
+            "share_percent": {
+              "@value": "92.92",
+              "@type": "xsd:decimal"
+            }
+          }
         ]
+      },
+      "has_cardinality_value_analysis": {
+        "@type": "CardinalityValueAnalysis",
+        "valid_min_count_values": 530991,
+        "min_count_zero_percent": {
+          "@value": "12.65",
+          "@type": "xsd:decimal"
+        },
+        "min_count_one_percent": {
+          "@value": "86.31",
+          "@type": "xsd:decimal"
+        },
+        "min_count_at_least_two_percent": {
+          "@value": "1.04",
+          "@type": "xsd:decimal"
+        },
+        "min_count_at_least_two_occurrences": 5532,
+        "max_count_at_least_one_occurrences": 622859
       }
     },
     {

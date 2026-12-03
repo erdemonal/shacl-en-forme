@@ -288,6 +288,9 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
       },
       "prov:wasDerivedFrom": {
         "@id": "https://www.w3.org/TR/shacl/"
+      },
+      "dct:isVersionOf": {
+        "@id": "https://doi.org/10.5281/zenodo.24444343"
       }
     }
     </script>
@@ -302,6 +305,7 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
         <h2 id="subtitle">SHACL Usage in the Wild</h2>
         <p>
             <a href="https://w3id.org/fairchecker/assessment/6afdf0f106b01a7def4eed72" target="_blank" rel="noopener"><img src="https://img.shields.io/badge/FAIR_assessment-100.00_%25-green" alt="100.00 % FAIR"></a>
+            <a href="https://doi.org/10.5281/zenodo.24444343" target="_blank" rel="noopener"><img src="https://zenodo.org/badge/DOI/10.5281/zenodo.24444343.svg" alt="DOI 10.5281/zenodo.24444343"></a>
         </p>
         <dl>
             <dt>Author:</dt>
@@ -314,6 +318,8 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
             <dd><a href="https://w3id.org/shacl-en-forme/data/stats.jsonld">Statistics (JSON-LD)</a></dd>
             <dt>Vocabulary:</dt>
             <dd><a href="https://w3id.org/shacl-en-forme/vocab/index.ttl">RDF Vocabulary (Turtle)</a></dd>
+            <dt>Zenodo:</dt>
+            <dd><a href="https://doi.org/10.5281/zenodo.24444343">10.5281/zenodo.24444343</a></dd>
         </dl>
         <hr title="Separator for header">
     </div>
@@ -391,7 +397,7 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
                 A Git tree represents a snapshot of repository contents. Multiple GitHub repositories may reference the same tree. The analysis uses distinct Git trees to avoid counting identical repository snapshots more than once.
             </p>
             <p>
-                Repository verification used parsed Resource Description Framework (RDF) graphs. A repository qualified if a graph contained a SHACL shape declaration, a Core target or constraint predicate, or a constraint written in the SPARQL Protocol and RDF Query Language (SPARQL) and attached to a shape through <code>sh:sparql</code>. After excluding forks and Git trees without extracted SHACL shape documents, the final dataset contains 3,675 repositories representing 3,657 distinct Git trees.
+                Repositories were discovered on 7&nbsp;October&nbsp;2026 using 210 code search queries, together with repository search. Repository verification used parsed Resource Description Framework (RDF) graphs. A repository qualified if a graph contained a SHACL shape declaration, a Core target or constraint predicate, or a constraint written in the SPARQL Protocol and RDF Query Language (SPARQL) and attached to a shape through <code>sh:sparql</code>. After excluding forks and Git trees without extracted SHACL shape documents, the final dataset contains 3,675 repositories representing 3,657 distinct Git trees.
             </p>
             <p>
                 Among 550,508 files identified for RDF processing, 548,135 were successfully parsed.
@@ -432,7 +438,7 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
             </h3>
             <h4 class="research-question">How are SHACL shapes distributed across Git trees?</h4>
             <p>
-                The dataset contains 3,062,787 distinct shapes. Some were explicitly typed as <code>sh:NodeShape</code> or <code>sh:PropertyShape</code>. Others were identified from SHACL targets, constraints, or references from other shapes. Each shape with an Internationalized Resource Identifier (IRI) was counted once per Git tree. Each blank node was counted once per file.
+                The resulting dataset comprises 50,625 SHACL shape documents and 3,062,787 distinct shapes across 3,657 Git trees. Of these shapes, 1,183,518 were explicitly typed as <code>sh:NodeShape</code> or <code>sh:PropertyShape</code>. Others were identified from SHACL targets, constraints, or references from other shapes. Each shape with an Internationalized Resource Identifier (IRI) was counted once per Git tree. Each blank node was counted once per file.
             </p>
             <table class="data">
                 <thead>
@@ -465,7 +471,10 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
                 </tbody>
             </table>
             <p>
-                The 37 Git trees with the most shapes contain 54.59% of all shapes in the dataset.
+                The 37 Git trees with the most shapes contain 54.59% of all shapes in the dataset. Several of these trees contained large collections of shapes generated from RDF instance data using Quality Shapes Extraction (QSE) and sheXer, from ontologies using Astrea, and from JSON Schema using JSON Schema for Linked Data (JSC-LD). DBpedia shapes generated using QSE were also reused in three Git trees for research experiments.
+            </p>
+            <p>
+                Because a few large collections can dominate occurrence counts, later sections report Git tree prevalence alongside occurrences.
             </p>
         </section>
 
@@ -576,7 +585,7 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
                     Section&nbsp;1.3.2 identified SHACL documents that used terms declared in other RDF documents. The comparison covered these document pairs as well as files containing both ontology statements and SHACL shapes. For each Web Ontology Language (OWL) restriction or RDF Schema (RDFS) range declaration, the analysis used the mappings in <a href="https://zenodo.org/records/3626676">Astrea-KG</a> to identify the corresponding SHACL constraint.
                 </p>
                 <p>
-                    For an OWL restriction on a class, the SHACL shape had to target that class and use the property from the restriction as its path. For an <code>rdfs:range</code> declaration, the comparison used the property path regardless of the target class. A match required the corresponding SHACL constraint to contain every value derived for that comparison. For exact cardinality, a derived value counted as present only if the same property shape specified it as both <code>sh:minCount</code> and <code>sh:maxCount</code>.
+                    For an OWL restriction on a class, the SHACL shape had to target that class and use the property from the restriction as its path. For an <code>rdfs:range</code> declaration, the comparison used the property path regardless of the target class. Comparisons were grouped by target class, property path, and constraint parameter, so one comparison may cover more than one derived value from the ontology side. A match required the corresponding SHACL constraint to contain every value derived for that comparison. For exact cardinality, a derived value counted as present only if the same property shape specified it as both <code>sh:minCount</code> and <code>sh:maxCount</code>.
                 </p>
                 <pre class="example-other">
 # OWL restriction
@@ -595,9 +604,6 @@ ex:SeminarShape a sh:NodeShape ;
         sh:maxCount 1
     ] .
                 </pre>
-                <p>
-                    Each comparison pairs one constraint derived from an ontology with one SHACL document.
-                </p>
                 <table class="data">
                     <thead>
                         <tr>
@@ -666,6 +672,9 @@ ex:SeminarShape a sh:NodeShape ;
                 <p>
                     Most nonmatches resulted from a missing SHACL parameter rather than a different value. Among the 46,692 value differences, 44,706 compared two different single values. Most were found in the <code>rdfs:range</code> comparisons for <code>sh:datatype</code> and <code>sh:class</code>. In 6,324 exact cardinality comparisons, the required <code>sh:minCount</code> and <code>sh:maxCount</code> values were not found together on the same property shape. Another 80 comparisons had different minimum cardinalities. For example, <code>owl:minCardinality 1</code> corresponded to <code>sh:minCount 2</code>. In another case, <code>rdfs:range</code> specified <code>xsd:decimal</code>, but <code>sh:datatype</code> specified <code>xsd:double</code>.
                 </p>
+                <p>
+                    The comparison measures structural correspondence rather than logical equivalence between OWL and SHACL.
+                </p>
             </section>
         </section>
 
@@ -701,13 +710,16 @@ ex:BuildingShape a sh:NodeShape ;
                 ∃<i>x</i>&nbsp;<i>S</i>(<i>x</i>)
             </p>
             <p>
-                <a href="https://vprover.github.io/">Vampire</a>, a theorem prover supported by SHACL2FOL, was used to check the resulting theories for satisfiability. The table gives the results for 302,669 shapes.
+                <a href="https://vprover.github.io/">Vampire</a>&nbsp;4.9, a theorem prover supported by SHACL2FOL, was used to check the resulting theories for satisfiability under a unique name assumption, with a 90-second time limit per run. The table gives the results for 302,669 distinct constraint structures.
+            </p>
+            <p>
+                The outcomes refer to the resulting first-order logic theories. A satisfiable outcome does not by itself guarantee the existence of a finite RDF graph.
             </p>
             <table class="data">
                 <thead>
                     <tr>
                         <th>Result</th>
-                        <th>Shapes</th>
+                        <th>Structures</th>
                         <th>Share</th>
                     </tr>
                 </thead>
@@ -740,10 +752,10 @@ ex:BuildingShape a sh:NodeShape ;
                 </tbody>
             </table>
             <p>
-                Some of the 226 shapes classified as unsatisfiable were deliberately written with conflicting constraints to test conflict detection. In 110 cases, the translation did not recognize a custom path predicate and applied <code>sh:hasValue</code> directly to the focus node, requiring it to match multiple distinct values at once. The analysis also treated five shapes marked <code>sh:deactivated true</code> as active and classified them as unsatisfiable. Three shapes had two <code>sh:in</code> values each. The <a href="https://www.w3.org/TR/shacl/#syntax-rule-in-maxCount">SHACL&nbsp;1.0 syntax rules</a> allow at most one <code>sh:in</code> value per shape.
+                Some of the 226 structures classified as unsatisfiable were deliberately written with conflicting constraints to test conflict detection. In 110 cases, the translation did not recognize a custom path predicate and applied <code>sh:hasValue</code> directly to the focus node, requiring it to match multiple distinct values at once. The analysis also treated five shapes marked <code>sh:deactivated true</code> as active and classified them as unsatisfiable. Three shapes had two <code>sh:in</code> values each. The <a href="https://www.w3.org/TR/shacl/#syntax-rule-in-maxCount">SHACL&nbsp;1.0 syntax rules</a> allow at most one <code>sh:in</code> value per shape.
             </p>
             <p>
-                For the remaining 8,595 shapes, the analysis gave no definite answer. Among the 1,374 inconclusive runs, 285 ended without a decision, 294 timed out, and 795 produced output the software could not interpret. Unsupported input refers to shapes the software could not process, for example because it could not find a referenced shape or encountered a malformed RDF list.                 In 579 cases, an error interrupted execution. In 215 of those cases, the software encountered an RDF literal where it expected a property path. The remaining 364 errors involved numerical parsing and complex property path encoding.
+                For the remaining 8,595 structures, the analysis gave no definite answer. Among the 1,374 inconclusive runs, 285 ended without a decision, 294 timed out, and 795 produced output the software could not interpret. Unsupported input refers to shapes the software could not process, for example because it could not find a referenced shape or encountered a malformed RDF list. In 579 cases, an error interrupted execution. In 215 of those cases, the software encountered an RDF literal where it expected a property path. The remaining 364 errors involved numerical parsing and complex property path encoding.
             </p>
         </section>
 
@@ -759,7 +771,7 @@ ex:BuildingShape a sh:NodeShape ;
                     <tr>
                         <th>Abbr.</th>
                         <th>Name</th>
-                        <th>SHACL component</th>
+                        <th>SHACL construct</th>
                     </tr>
                 </thead>
                 <tbody>
@@ -781,7 +793,7 @@ ex:BuildingShape a sh:NodeShape ;
                     <tr>
                         <th scope="row">C</th>
                         <td>Cardinality constraints</td>
-                        <td><code>sh:qualifiedValueShape</code>, <code>sh:qualifiedMinCount</code>, <code>sh:qualifiedMaxCount</code></td>
+                        <td><code>sh:minCount</code>, <code>sh:maxCount</code>, <code>sh:qualifiedMinCount</code>, <code>sh:qualifiedMaxCount</code>, <code>sh:uniqueLang</code></td>
                     </tr>
                     <tr>
                         <th scope="row">S</th>
@@ -806,6 +818,9 @@ ex:BuildingShape a sh:NodeShape ;
                 </tbody>
             </table>
             <p>
+                Feature C represents counting beyond the existential quantification available in the base language. It is required by minimum cardinality constraints with a value of at least two and maximum cardinality constraints with a value of at least one, including qualified counts. It is also required by <code>sh:uniqueLang</code> when set to true.
+            </p>
+            <p>
                 For example, the SZA fragment allows the base language together with sequence, zero-or-one, and alternative paths.
             </p>
             <pre class="example-other">
@@ -820,10 +835,10 @@ ex:ErdosConnectionShape a sh:NodeShape ;
                 This shape requires Antoine Zimmermann to be connected to Paul Erdős through three consecutive coauthorship relations. The sequence path corresponds to the S feature of the SZA fragment.
             </p>
             <p>
-                Related shapes were grouped into subdocuments to avoid excluding entire SHACL documents when some shapes could not be classified. Shape dependencies were preserved, and only subdocuments with complete references and supported constraints were considered. Recursive shapes were excluded because <a href="https://www.w3.org/TR/shacl/#shapes-recursion">SHACL&nbsp;1.0</a> leaves their validation semantics undefined. In total, 310,247 subdocuments were classified.
+                Related shapes were grouped into subdocuments to avoid excluding entire SHACL documents when some shapes could not be classified. Shape dependencies were preserved, and only subdocuments with complete references and supported constraints were considered. Recursive shapes were excluded because <a href="https://www.w3.org/TR/shacl/#shapes-recursion">SHACL&nbsp;1.0</a> leaves their validation semantics undefined. The analysis excluded 286 recursive subdocuments. In total, 310,247 non-recursive subdocuments were classified.
             </p>
             <p>
-                Decidability means that an algorithm can always determine if SHACL constraints are satisfiable. Complexity describes how the computational resources needed to make this decision grow with the input size. The classification uses ZADEC and SZATD, the two largest decidable fragments, together with SZA. Their satisfiability complexity results are given in Theorems 9, 11, and 12. When a subdocument matched multiple fragments, the tighter complexity bound was used.
+                Decidability means that an algorithm can always determine if SHACL constraints are satisfiable. Complexity describes how the computational resources needed to make this decision grow with the input size. The classification uses ZADEC and SZATD, the two largest decidable fragments identified in that work, together with SZA. SZA was selected because it covers sequence, zero-or-one, and alternative paths under an ExpTime-complete satisfiability bound. Their satisfiability complexity results are given in Theorems 9, 11, and 12. When a subdocument matched multiple fragments, the tighter complexity bound was used.
             </p>
             <table class="data">
                 <thead>
@@ -855,14 +870,17 @@ ex:ErdosConnectionShape a sh:NodeShape ;
                     </tr>
                     <tr>
                         <th scope="row">Outside these fragments</th>
-                        <td>Unknown</td>
+                        <td>Not classified</td>
                         <td>2,914</td>
                         <td>0.94%</td>
                     </tr>
                 </tbody>
             </table>
             <p>
-                Most subdocuments fall under SZA, followed by ZADEC. The complexity results concern the satisfiability problems of the fragments, not the running time of individual subdocuments. The remaining 2,914 subdocuments fall outside the three selected fragments, but this does not mean they are undecidable. The results describe connected groups of shapes rather than entire SHACL documents.
+                Most subdocuments fall under SZA, followed by ZADEC. The complexity results concern the satisfiability problems of the fragments, not the running time of individual subdocuments. Falling outside the three selected fragments does not mean that a subdocument is undecidable. The results describe connected groups of shapes rather than entire SHACL documents.
+            </p>
+            <p>
+                Independently of exclusive assignment, 75.56% of the classified subdocuments belong to SZA and 92.92% belong to ZADEC. Overall, 90.89% of the subdocuments use only the base language or the base language with feature&nbsp;C. Among the subdocuments outside SZA, 88.37% use C as their only additional feature.
             </p>
         </section>
 
@@ -884,7 +902,7 @@ ex:ErdosConnectionShape a sh:NodeShape ;
                 Across 3,225 Git trees, 1,008,575 subjects had a <code>sh:path</code> but no <code>sh:NodeShape</code> or <code>sh:PropertyShape</code> declaration in the same file. Most appeared as the object of <code>sh:property</code>. Not every such subject satisfies the SHACL&nbsp;1.0 shape conditions; those that do were treated as implicit property shapes and included in the analyses of Core constraints, property paths, and SHACL-SPARQL, as well as the comparison between ontology and SHACL constraints.
             </p>
             <p>
-                The node shape and property shape columns give the percentage of explicitly and implicitly identified shapes of each kind that use the property listed in the row. Git tree counts also include uses on subjects without an explicit shape type.
+                Including these implicit shapes, the analyses use 1,382,895 node shapes and 1,668,131 property shapes as denominators for prevalence. The node shape and property shape columns give the percentage of explicitly and implicitly identified shapes of each kind that use the property listed in the row. Git tree counts also include uses on subjects without an explicit shape type.
             </p>
             <div id="constraints"></div>
             <div id="focusNodes"></div>
@@ -1290,7 +1308,7 @@ ex:ErdosConnectionShape a sh:NodeShape ;
                             <td>87.67%</td>
                             <td>537,481</td>
                         </tr>
-                    <tr>
+                        <tr>
                         <th scope="row"><code>sh:maxCount</code></th>
                         <td>2,862 / 3,657</td>
                         <td>78.26%</td>
@@ -1298,6 +1316,9 @@ ex:ErdosConnectionShape a sh:NodeShape ;
                         </tr>
                     </tbody>
                 </table>
+            <p>
+                Among 530,991 valid integer values for <code>sh:minCount</code>, 12.65% were 0, 86.31% were 1, and 1.04% were at least 2. The values that require feature&nbsp;C are rare for minima but common for maxima: <code>sh:minCount</code>&nbsp;≥&nbsp;2 occurred 5,532 times, while <code>sh:maxCount</code>&nbsp;≥&nbsp;1 occurred 622,859 times.
+            </p>
 </section>
 
         <section id="core-components-range">
@@ -1609,14 +1630,14 @@ ex:ErdosConnectionShape a sh:NodeShape ;
                 SPARQL-based constraints occur in 1,065 of the 3,657 Git trees, or 29.12%. The RDF files contain 85,496 <code>sh:sparql</code> triples and 25,073 typed SPARQL constraint nodes.
             </p>
             <p>
-                In 1,040 Git trees, 84,467 of these triples referenced a SELECT query that could be parsed.
+                In 1,040 Git trees, 84,467 of these triples referenced a SELECT query that could be parsed. Eligible SELECT queries were identified structurally and analyzed with RDFLib’s SPARQL algebra.
             </p>
             <figure id="fig-sparql-constructs">
                 <img src="images/sparql-constructs.svg" alt="Prevalence of SPARQL constructs in Git trees with parsed SELECT queries">
                 <figcaption>Figure 2. Prevalence of SPARQL constructs in Git trees with parsed SELECT queries.</figcaption>
             </figure>
             <p>
-                <code>FILTER</code> was the most widespread construct, appearing in 965 trees, followed by <code>NOT EXISTS</code> in 692. Queries in 47 trees used <code>MINUS</code>, which SHACL&nbsp;1.0 <a href="https://www.w3.org/TR/shacl/#pre-binding">prohibits</a> in SPARQL-based constraints.
+                <code>FILTER</code> was the most widespread construct, appearing in 965 trees, followed by <code>NOT EXISTS</code> in 692. Queries in 47 trees used <code>MINUS</code>, which SHACL&nbsp;1.0 <a href="https://www.w3.org/TR/shacl/#pre-binding">prohibits</a> in SPARQL-based constraints. The 61 constraint references containing <code>MINUS</code> corresponded to only three distinct normalized SELECT queries. One of these was a W3C negative test query that appeared 59 times across 46 Git trees.
             </p>
             <pre class="example-other">
 ex:SeminarShape a sh:NodeShape ;
@@ -1673,10 +1694,10 @@ ex:SeminarShape a sh:NodeShape ;
                 </tbody>
             </table>
             <p>
-                The dataset contains 115 distinct custom component IRIs. For 106 components, the analysis looked for shapes in the same Git tree that used a mandatory parameter from the component definition. The remaining nine had no mandatory parameter suitable for this check.
+                The dataset contains 115 distinct custom component IRIs. Usage could be assessed for 106 components with suitable mandatory parameter paths.
             </p>
             <p>
-                For 31 of the 106 components, at least one shape used a mandatory parameter from the component definition. For 20 of those 31 components, matches occurred in more than one shape.
+                For 31 of these components, at least one shape used all the mandatory parameters considered in the analysis. For 20 of those 31 components, matches occurred in more than one shape. Parameter matching was performed within the same RDF graph; validator execution was not evaluated.
             </p>
         </section>
     </section>
