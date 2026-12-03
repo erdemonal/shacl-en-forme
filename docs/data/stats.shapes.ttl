@@ -627,7 +627,7 @@ sef:VocabularyUsageAnalysisShape
     sh:property [
         sh:path sef:vocabulary_frequency ;
         sh:node sef:VocabularyFrequencyShape ;
-        sh:minCount 1 ;
+        sh:minCount 14 ; sh:maxCount 14 ;
     ] .
 
 sef:VocabularyFrequencyShape

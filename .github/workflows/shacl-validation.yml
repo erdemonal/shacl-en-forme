@@ -1,0 +1,31 @@
+name: SHACL validation
+
+on:
+  push:
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate:
+    name: Validate published statistics
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install pySHACL
+        run: pip install "pyshacl==0.40.2"
+
+      - name: Validate stats.jsonld
+        run: >
+          pyshacl
+          -s docs/data/stats.shapes.ttl
+          -df json-ld
+          -e docs/vocab/index.ttl
+          -i none
+          docs/data/stats.jsonld
