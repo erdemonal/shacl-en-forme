@@ -1,0 +1,87 @@
+code_search:
+  content_qualifier: "in:file"
+  fork_streams:
+    - id: primary
+      qualifier: ""
+    - id: fork_only
+      qualifier: "fork:only"
+  extensions:
+    - ttl
+    - trig
+    - nt
+    - rdf
+    - xml
+    - owl
+    - jsonld
+    - nq
+  queries:
+    - id: canonical_namespace
+      family: canonical_namespace
+      term: '"http://www.w3.org/ns/shacl#"'
+      partition_by_extension: true
+    - id: class_node_shape
+      family: shacl_class_name
+      term: '"sh:NodeShape"'
+      partition_by_extension: true
+    - id: class_property_shape
+      family: shacl_class_name
+      term: '"sh:PropertyShape"'
+      partition_by_extension: true
+    - id: term_target_class
+      family: shacl_term
+      term: '"sh:targetClass"'
+      partition_by_extension: true
+    - id: term_path
+      family: shacl_term
+      term: '"sh:path"'
+      partition_by_extension: true
+    - id: term_min_count
+      family: shacl_term
+      term: '"sh:minCount"'
+      partition_by_extension: true
+    - id: term_max_count
+      family: shacl_term
+      term: '"sh:maxCount"'
+      partition_by_extension: true
+    - id: term_class
+      family: shacl_term
+      term: '"sh:class"'
+      partition_by_extension: true
+    - id: term_datatype
+      family: shacl_term
+      term: '"sh:datatype"'
+      partition_by_extension: true
+    - id: term_or
+      family: shacl_term
+      term: '"sh:or"'
+      partition_by_extension: true
+    - id: term_and
+      family: shacl_term
+      term: '"sh:and"'
+      partition_by_extension: true
+    - id: iri_node_shape
+      family: shacl_full_iri
+      term: '"http://www.w3.org/ns/shacl#NodeShape"'
+      partition_by_extension: true
+    - id: iri_property_shape
+      family: shacl_full_iri
+      term: '"http://www.w3.org/ns/shacl#PropertyShape"'
+      partition_by_extension: true
+    - id: broad_shacl
+      family: broad_text
+      term: "SHACL"
+      partition_by_extension: false
+
+repository_search:
+  public_qualifier: "is:public"
+  fork_qualifier: "fork:true"
+  date_partition_start: "2007-01-01"
+  queries:
+    - id: topic_shacl
+      family: repository_topic
+      term: "topic:shacl"
+      date_partition: true
+    - id: broad_shacl
+      family: broad_text
+      term: "SHACL in:name,description,readme,topics"
+      date_partition: true
