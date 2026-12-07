@@ -56,7 +56,7 @@
 
 :FeatureFrequencyAnalysis a rdfs:Class ;
     rdfs:label "Feature frequency analysis"@en ;
-    s:comment "Frequency of SHACL features."@en .
+    rdfs:comment "Frequency of SHACL features."@en .
 
 :FeatureFrequency a rdfs:Class ;
     rdfs:label "Feature frequency"@en ;
@@ -396,7 +396,7 @@
     rdfs:comment "Exclusive fragment classification of dated subdocuments by calendar year."@en ;
     rdfs:range :TemporalFragmentAnalysis .
 :yearly_fragment_count a rdf:Property ;
-    rdfrdfs:label "yearly fragment count"@en ;
+    rdfs:label "yearly fragment count"@en ;
     rdfs:comment "Exclusive fragment classification counts for one calendar year."@en ;
     rdfs:range :YearlyFragmentCount .
 :dated_subdocuments a rdf:Property ;

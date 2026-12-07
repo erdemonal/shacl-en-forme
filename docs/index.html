@@ -415,8 +415,8 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
                 The analysis successfully parsed 548,135 of the 550,508 files identified for RDF processing. A total of 50,625 parsed files contained at least one SHACL shape and were counted as SHACL shape documents. Files containing only annotations or validation reports were not counted.
             </p>
             <figure id="fig-dataset-construction">
-                <img src="images/dataset-construction.svg" alt="Dataset construction stages (logarithmic scale)">
-                <figcaption>Figure 1. Dataset construction stages (logarithmic scale).</figcaption>
+                <img src="images/dataset-construction.svg" alt="Dataset construction stages with bar widths on a logarithmic scale">
+                <figcaption>Figure 1. Dataset construction stages with bar widths on a logarithmic scale.</figcaption>
             </figure>
         </section>
 
@@ -466,12 +466,16 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
                 </h4>
                 <h5 class="research-question">How does automatic shape generation influence the distribution of SHACL shapes?</h5>
                 <p>
-                    Automatic shape generation helps explain why shapes are concentrated in a small number of Git trees. The analysis identified 1,138,750 shapes attributed to six generators, representing 37.18% of all distinct shapes. Almost all of these shapes were found in the 37 Git trees with the largest collections, where they represented 66.65% of the shapes. Shapes that could not be attributed to any of the generators were not assumed to have been written manually.
+                    SHACL shapes can be written manually or generated automatically from sources such as RDF data, ontologies, and JSON Schema. A single generator can produce thousands of shapes, which helps explain why shapes are concentrated in a small number of Git trees.
+                </p>
+                <p>
+                    Automatically generated shapes were identified using recurring patterns in shape identifiers and RDF structures, together with information about their source documents and repositories. The analysis attributed 1,138,750 shapes to six generators, representing 37.18% of all distinct shapes. Almost all of these shapes were found in the 37 Git trees with the largest shape collections, where they represented 66.65% of the shapes. The remaining shapes were not necessarily written manually.
                 </p>
                 <table class="data">
                     <thead>
                         <tr>
                             <th>Generator</th>
+                            <th>Description</th>
                             <th>Attributed shapes</th>
                             <th>Share of attributed shapes</th>
                         </tr>
@@ -479,48 +483,54 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
                     <tbody>
                         <tr>
                             <th scope="row">QSE</th>
+                            <td>Shape extraction from large knowledge graphs</td>
                             <td>617,963</td>
                             <td>54.27%</td>
                         </tr>
                         <tr>
                             <th scope="row">Riskman</th>
+                            <td>Constraint generation for medical device risk management</td>
                             <td>281,122</td>
                             <td>24.69%</td>
                         </tr>
                         <tr>
                             <th scope="row">Astrea</th>
+                            <td>Shape generation from ontologies</td>
                             <td>158,857</td>
                             <td>13.95%</td>
                         </tr>
                         <tr>
                             <th scope="row">JSC-LD</th>
+                            <td>Shape generation from JSON Schema</td>
                             <td>57,502</td>
                             <td>5.05%</td>
                         </tr>
                         <tr>
                             <th scope="row">SHACL Play</th>
+                            <td>Shape generation from RDF data</td>
                             <td>12,782</td>
                             <td>1.12%</td>
                         </tr>
                         <tr>
                             <th scope="row">sheXer</th>
+                            <td>Shape extraction from RDF data</td>
                             <td>10,524</td>
                             <td>0.92%</td>
                         </tr>
                     </tbody>
                 </table>
                 <p>
-                    QSE and Riskman together represent nearly four fifths of the shapes in the table. Their predominance partly reflects the reuse of large shape collections across Git trees. DBpedia shapes generated using QSE were found in three Git trees used for research experiments. Similarly, two Git trees contained largely identical collections of Riskman constraints.
+                    QSE and Riskman together represent nearly 79% of all shapes attributed to generators. This is partly explained by the reuse of generated shapes across Git trees. For example, DBpedia shapes generated using QSE were found in three Git trees used for research experiments. Two other Git trees contained largely identical collections of Riskman constraints.
                 </p>
                 <p>
-                    Git commit histories were used to determine when the current contents of shape documents first appeared in their repositories. Dates were obtained for 98.88% of all distinct shapes. These dates do not correspond to the dates of shape generation. To assess the effect of document reuse, the annual proportions were also calculated using the earliest dated copy of each distinct document content.
+                    Document reuse can also affect the distribution of shapes over time. Git commit histories were used to determine when the current contents of each shape document first appeared in its repository. Dates could be assigned to 98.88% of all distinct shapes, but these dates do not indicate when the shapes were originally generated. To understand the effect of document reuse, the annual proportions were recalculated using only the earliest dated copy of each distinct document content.
                 </p>
                 <figure id="fig-temporal-generator-attribution">
                     <img src="images/temporal-generator-attribution.svg" alt="Annual distribution of shapes by generator and their share among dated shapes before and after document deduplication">
                     <figcaption>Figure 2. Annual distribution of shapes by generator and their share among dated shapes before and after document deduplication.</figcaption>
                 </figure>
                 <p>
-                    Most of the shapes attributed to generators in 2023 and 2024 came from QSE, while Riskman was the main contributor in 2025. The proportion of shapes attributed to generators varied across years without a steady increase. After controlling for repeated document contents, this proportion decreased from 50.5% to 26.2% in 2024 and from 51.0% to 36.9% in 2025.
+                    Most of the shapes attributed to generators in 2023 and 2024 came from QSE, while Riskman was the main contributor in 2025. The share of attributed shapes varied across years without a steady increase. After document deduplication, this share decreased from 50.5% to 26.2% in 2024 and from 51.0% to 36.9% in 2025. These differences show how the reuse of existing shape collections can affect the observed annual share of automatically generated shapes.
                 </p>
             </section>
         </section>
@@ -583,7 +593,7 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
                 </h4>
                 <h5 class="research-question">How many SHACL documents use at least one term declared in another RDF document?</h5>
                 <p>
-                    Across the dataset, 44,748 SHACL documents contained shapes that referred to at least one class or property by its IRI. For each document, the search looked for matching declarations in other files in the same Git tree and in RDF documents retrieved from the web. A document appears in the Both row when each source declares at least one of its terms. The two sources can declare different terms.
+                    Across the dataset, 44,748 SHACL documents contained shapes that referred to at least one class or property by its IRI. For each document, matching declarations were searched for in other files in the same Git tree and in RDF documents retrieved from the web. A document appears in the Both row when each source declares at least one of its terms. The two sources can declare different terms.
                 </p>
                 <table class="data">
                     <thead>
@@ -717,7 +727,7 @@ ex:SeminarShape a sh:NodeShape ;
                     The derived constraints matched the SHACL constraints in 371,417 of the 523,607 comparisons, or 70.9%. In 46,692 comparisons, the corresponding SHACL parameter had at least one value, but the derived value was not fully matched. In the remaining 105,498 comparisons, the relevant property was found, but the expected SHACL parameter had no value.
                 </p>
                 <p>
-                    Most nonmatches resulted from a missing SHACL parameter rather than a different value. Among the 46,692 value differences, 44,706 compared two different single values. Most were found in the <code>rdfs:range</code> comparisons for <code>sh:datatype</code> and <code>sh:class</code>. In 6,324 exact cardinality comparisons, the required <code>sh:minCount</code> and <code>sh:maxCount</code> values were not found together on the same property shape. Another 80 comparisons had different minimum cardinalities. For example, <code>owl:minCardinality 1</code> corresponded to <code>sh:minCount 2</code>. In another case, <code>rdfs:range</code> specified <code>xsd:decimal</code>, but <code>sh:datatype</code> specified <code>xsd:double</code>.
+                    Most nonmatches resulted from a missing SHACL parameter rather than a different value. The analysis found 44,706 cases in which two different single values were compared. Most were found in the <code>rdfs:range</code> comparisons for <code>sh:datatype</code> and <code>sh:class</code>. In 6,324 exact cardinality comparisons, the required <code>sh:minCount</code> and <code>sh:maxCount</code> values were not found together on the same property shape. Another 80 comparisons had different minimum cardinalities. For example, <code>owl:minCardinality 1</code> corresponded to <code>sh:minCount 2</code>. In another case, <code>rdfs:range</code> specified <code>xsd:decimal</code>, but <code>sh:datatype</code> specified <code>xsd:double</code>.
                 </p>
                 <p>
                     The comparison measures structural correspondence rather than logical equivalence between OWL and SHACL.
