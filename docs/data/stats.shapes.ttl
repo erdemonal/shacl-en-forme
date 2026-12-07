@@ -252,6 +252,15 @@ sef:DatasetCoverageShape
         sh:maxCount 1 ;
     ] ;
     sh:property [
+        sh:path sef:repository_search_executions_at_result_limit ;
+        sh:datatype xsd:integer ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:discovery_query_execution ;
+        sh:node sef:DiscoveryQueryExecutionShape ;
+    ] ;
+    sh:property [
         sh:path sef:candidate_repositories ;
         sh:datatype xsd:integer ;
         sh:maxCount 1 ;
@@ -1801,5 +1810,69 @@ sef:FeatureUsageCountShape
     sh:property [
         sh:path sef:shapes ;
         sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] .
+
+sef:DiscoveryQueryExecutionShape
+    a sh:NodeShape ;
+    sh:targetClass sef:DiscoveryQueryExecution ;
+    sh:property [
+        sh:path sef:query_id ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:query_text ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:query_family ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:endpoint ;
+        sh:nodeKind sh:IRI ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:partition ;
+        sh:datatype xsd:string ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:executed_at ;
+        sh:datatype xsd:dateTime ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:result_count_reported ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:pages_retrieved ;
+        sh:datatype xsd:integer ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:incomplete_results ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:potentially_truncated ;
+        sh:datatype xsd:boolean ;
+        sh:minCount 1 ; sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:truncation_reason ;
+        sh:nodeKind sh:IRI ;
+        sh:maxCount 1 ;
+    ] ;
+    sh:property [
+        sh:path sef:api_status ;
+        sh:nodeKind sh:IRI ;
         sh:minCount 1 ; sh:maxCount 1 ;
     ] .

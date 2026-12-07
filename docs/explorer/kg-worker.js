@@ -50,7 +50,7 @@ export async function loadStore(
   say("engine");
   await init();
   say("download", { received: 0 });
-  const res = await fetch(url);
+  const res = await fetch(url, { cache: "no-store" });
   if (!res.ok) throw new Error(`${url}: HTTP ${res.status}`);
   const total = Number(res.headers.get("content-length")) || 0;
   const reader = res.body.getReader();

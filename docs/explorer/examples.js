@@ -15,6 +15,12 @@ export const EXAMPLES = [
     "query": "PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>\n\nSELECT ?stage_order ?stage ?count\nWHERE {\n  ?dataset a sef:AnalysisResults ;\n           sef:has_coverage ?coverage .\n  {\n    ?coverage sef:candidate_repositories ?count .\n    BIND (1 AS ?stage_order)\n    BIND (\"Candidate repositories\" AS ?stage)\n  } UNION {\n    ?coverage sef:verified_repositories_before_fork_exclusion ?count .\n    BIND (2 AS ?stage_order)\n    BIND (\"Verified repositories before fork exclusion\" AS ?stage)\n  } UNION {\n    ?coverage sef:non_fork_repositories_before_extraction_exclusions ?count .\n    BIND (3 AS ?stage_order)\n    BIND (\"Non-fork repositories before extraction exclusions\" AS ?stage)\n  } UNION {\n    ?coverage sef:distinct_git_trees_before_extraction_exclusions ?count .\n    BIND (4 AS ?stage_order)\n    BIND (\"Distinct Git trees before extraction exclusions\" AS ?stage)\n  } UNION {\n    ?coverage sef:verified_repositories ?count .\n    BIND (5 AS ?stage_order)\n    BIND (\"Final repositories\" AS ?stage)\n  } UNION {\n    ?coverage sef:extracted_unique_trees ?count .\n    BIND (6 AS ?stage_order)\n    BIND (\"Retained Git trees\" AS ?stage)\n  } UNION {\n    ?coverage sef:inventory_files ?count .\n    BIND (7 AS ?stage_order)\n    BIND (\"Candidate RDF files\" AS ?stage)\n  } UNION {\n    ?coverage sef:parsed_files ?count .\n    BIND (8 AS ?stage_order)\n    BIND (\"Parsed RDF files\" AS ?stage)\n  } UNION {\n    ?coverage sef:shape_documents ?count .\n    BIND (9 AS ?stage_order)\n    BIND (\"Shape documents\" AS ?stage)\n  }\n}\nORDER BY ?stage_order\n"
   },
   {
+    "id": "discovery-queries",
+    "title": "GitHub search queries",
+    "file": "queries/discovery-queries.rq",
+    "query": "PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?query_id ?query_text ?family_label ?endpoint_label ?partition ?executed_at ?result_count_reported ?pages_retrieved ?incomplete_results ?potentially_truncated ?truncation_label ?api_status_label\nWHERE {\n  ?dataset a sef:AnalysisResults ;\n           sef:has_coverage ?coverage .\n  ?coverage sef:discovery_query_execution ?exec .\n  ?exec sef:query_id ?query_id ;\n        sef:query_text ?query_text ;\n        sef:query_family ?family ;\n        sef:endpoint ?endpoint ;\n        sef:partition ?partition ;\n        sef:executed_at ?executed_at ;\n        sef:result_count_reported ?result_count_reported ;\n        sef:pages_retrieved ?pages_retrieved ;\n        sef:incomplete_results ?incomplete_results ;\n        sef:potentially_truncated ?potentially_truncated ;\n        sef:api_status ?api_status .\n  ?family skos:prefLabel ?family_label .\n  FILTER (lang(?family_label) = \"en\" || lang(?family_label) = \"\")\n  ?endpoint skos:prefLabel ?endpoint_label .\n  FILTER (lang(?endpoint_label) = \"en\" || lang(?endpoint_label) = \"\")\n  ?api_status skos:prefLabel ?api_status_label .\n  FILTER (lang(?api_status_label) = \"en\" || lang(?api_status_label) = \"\")\n  OPTIONAL {\n    ?exec sef:truncation_reason ?truncation .\n    ?truncation skos:prefLabel ?truncation_label .\n    FILTER (lang(?truncation_label) = \"en\" || lang(?truncation_label) = \"\")\n  }\n}\nORDER BY ?executed_at ?query_id\n"
+  },
+  {
     "id": "shape-distribution",
     "title": "Shape distribution",
     "file": "queries/shape-distribution.rq",
@@ -28,25 +34,25 @@ export const EXAMPLES = [
   },
   {
     "id": "temporal-generator-analysis",
-    "title": "Temporal generator analysis",
+    "title": "Annual generator share",
     "file": "queries/temporal-generator-analysis.rq",
     "query": "PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?population_label ?year ?shapes ?attributed_shapes ?attributed_share_percent ?dated_shapes ?population_attributed_shapes ?dated_shape_documents ?shape_documents ?distinct_shape_total\nWHERE {\n  ?dataset a sef:AnalysisResults ;\n           sef:has_generator_attribution ?ga .\n  ?ga sef:temporal_analysis ?analysis .\n  ?analysis sef:dated_shape_documents ?dated_shape_documents ;\n            sef:shape_documents ?shape_documents ;\n            sef:distinct_shape_total ?distinct_shape_total ;\n            sef:temporal_population ?population .\n  ?population sef:population_kind ?kind ;\n              sef:dated_shapes ?dated_shapes ;\n              sef:attributed_shapes ?population_attributed_shapes ;\n              sef:yearly_shape_count ?row .\n  ?kind skos:prefLabel ?population_label .\n  FILTER (lang(?population_label) = \"en\" || lang(?population_label) = \"\")\n  ?row sef:year ?year ;\n       sef:shapes ?shapes ;\n       sef:attributed_shapes ?attributed_shapes .\n  BIND ( (?attributed_shapes * 100.0) / ?shapes AS ?attributed_share_percent )\n}\nORDER BY ?population_label ?year\n"
   },
   {
     "id": "temporal-generator-by-generator",
-    "title": "Temporal generator by generator",
+    "title": "Annual shape counts by generator",
     "file": "queries/temporal-generator-by-generator.rq",
     "query": "PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?population_label ?year ?generator_label ?shapes ?year_shapes ?year_attributed_shapes\nWHERE {\n  ?dataset a sef:AnalysisResults ;\n           sef:has_generator_attribution ?ga .\n  ?ga sef:temporal_analysis ?analysis .\n  ?analysis sef:temporal_population ?population .\n  ?population sef:population_kind ?kind ;\n              sef:yearly_shape_count ?row .\n  ?kind skos:prefLabel ?population_label .\n  FILTER (lang(?population_label) = \"en\" || lang(?population_label) = \"\")\n  ?row sef:year ?year ;\n       sef:shapes ?year_shapes ;\n       sef:attributed_shapes ?year_attributed_shapes ;\n       sef:yearly_generator_attribution ?grow .\n  ?grow sef:generator ?generator ;\n        sef:shapes ?shapes .\n  ?generator skos:prefLabel ?generator_label .\n  FILTER (lang(?generator_label) = \"en\" || lang(?generator_label) = \"\")\n}\nORDER BY ?population_label ?year DESC(?shapes) ?generator_label\n"
   },
   {
     "id": "term-declarations",
-    "title": "Term declarations",
+    "title": "Class and property declarations",
     "file": "queries/term-declarations.rq",
     "query": "PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?label ?item_count ?share_of_total_percent ?total_iris ?iris_with_matching_declaration ?percent_with_matching_declaration\nWHERE {\n  ?dataset a sef:AnalysisResults ;\n           sef:has_term_declaration_analysis ?analysis .\n  ?analysis sef:total_iris ?total_iris ;\n            sef:iris_with_matching_declaration ?iris_with_matching_declaration ;\n            sef:percent_with_matching_declaration ?percent_with_matching_declaration ;\n            sef:declaration_source_count ?row .\n  ?row sef:declaration_source ?source ;\n       sef:item_count ?item_count ;\n       sef:share_of_total_percent ?share_of_total_percent .\n  ?source skos:prefLabel ?label .\n}\nORDER BY DESC(?item_count)\n"
   },
   {
     "id": "document-declarations",
-    "title": "Document declarations",
+    "title": "Declarations across documents",
     "file": "queries/document-declarations.rq",
     "query": "PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?label ?item_count ?share_of_total_percent ?total_documents ?documents_with_matching_declaration ?percent_with_matching_declaration ?median_maximum_declaration_coverage_percent\nWHERE {\n  ?dataset a sef:AnalysisResults ;\n           sef:has_document_declaration_analysis ?analysis .\n  ?analysis sef:total_documents ?total_documents ;\n            sef:documents_with_matching_declaration ?documents_with_matching_declaration ;\n            sef:percent_with_matching_declaration ?percent_with_matching_declaration ;\n            sef:median_maximum_declaration_coverage_percent ?median_maximum_declaration_coverage_percent ;\n            sef:declaration_source_count ?row .\n  ?row sef:declaration_source ?source ;\n       sef:item_count ?item_count ;\n       sef:share_of_total_percent ?share_of_total_percent .\n  ?source skos:prefLabel ?label .\n}\nORDER BY DESC(?item_count)\n"
   },
@@ -64,13 +70,13 @@ export const EXAMPLES = [
   },
   {
     "id": "complexity-fragments",
-    "title": "Complexity fragments",
+    "title": "Exclusive fragment classification",
     "file": "queries/complexity-fragments.rq",
     "query": "PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?label ?satisfiability_complexity ?subdocuments ?share_percent ?subdocuments_classified\nWHERE {\n  ?dataset a sef:AnalysisResults ;\n           sef:has_complexity_classification ?analysis .\n  ?analysis sef:subdocuments_classified ?subdocuments_classified ;\n            sef:fragment_count ?row .\n  ?row sef:fragment ?fragment ;\n       sef:satisfiability_complexity ?satisfiability_complexity ;\n       sef:subdocuments ?subdocuments ;\n       sef:share_percent ?share_percent .\n  ?fragment skos:prefLabel ?label .\n}\nORDER BY DESC(?subdocuments)\n"
   },
   {
     "id": "independent-fragments",
-    "title": "Independent fragments",
+    "title": "Independent fragment membership",
     "file": "queries/independent-fragments.rq",
     "query": "PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?label ?subdocuments ?share_percent ?base_or_base_with_c_percent ?outside_sza_only_additional_c_percent ?recursive_subdocuments_excluded ?subdocuments_classified\nWHERE {\n  ?dataset a sef:AnalysisResults ;\n           sef:has_complexity_classification ?analysis .\n  ?analysis sef:subdocuments_classified ?subdocuments_classified ;\n            sef:recursive_subdocuments_excluded ?recursive_subdocuments_excluded ;\n            sef:base_or_base_with_c_percent ?base_or_base_with_c_percent ;\n            sef:outside_sza_only_additional_c_percent ?outside_sza_only_additional_c_percent ;\n            sef:independent_fragment_coverage ?row .\n  ?row sef:fragment ?fragment ;\n       sef:subdocuments ?subdocuments .\n  ?fragment skos:prefLabel ?label .\n  FILTER (lang(?label) = \"en\" || lang(?label) = \"\")\n  BIND ( (?subdocuments * 100.0) / ?subdocuments_classified AS ?share_percent )\n}\nORDER BY DESC(?subdocuments)\n"
   },
@@ -82,25 +88,25 @@ export const EXAMPLES = [
   },
   {
     "id": "fragment-attribution",
-    "title": "Fragment attribution",
+    "title": "Exclusive fragments by generator",
     "file": "queries/fragment-attribution.rq",
     "query": "PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?population_label ?group_label ?fragment_label ?subdocuments ?group_subdocuments ?share_percent ?population_subdocuments\nWHERE {\n  ?dataset a sef:AnalysisResults ;\n           sef:has_complexity_classification ?analysis .\n  ?analysis sef:fragment_attribution_analysis ?fa .\n  ?fa sef:fragment_population ?population .\n  ?population sef:population_kind ?kind ;\n              sef:subdocuments ?population_subdocuments ;\n              sef:fragment_attribution_group ?group .\n  ?kind skos:prefLabel ?population_label .\n  FILTER (lang(?population_label) = \"en\" || lang(?population_label) = \"\")\n  ?group sef:attribution_group ?ag ;\n         sef:subdocuments ?group_subdocuments ;\n         sef:fragment_count ?row .\n  ?ag skos:prefLabel ?group_label .\n  FILTER (lang(?group_label) = \"en\" || lang(?group_label) = \"\")\n  ?row sef:fragment ?fragment ;\n       sef:subdocuments ?subdocuments .\n  ?fragment skos:prefLabel ?fragment_label .\n  FILTER (lang(?fragment_label) = \"en\" || lang(?fragment_label) = \"\")\n  BIND ( (?subdocuments * 100.0) / ?group_subdocuments AS ?share_percent )\n}\nORDER BY ?population_label ?group_label DESC(?subdocuments)\n"
   },
   {
     "id": "fragment-attribution-independent",
-    "title": "Fragment attribution (independent)",
+    "title": "Independent fragments by generator",
     "file": "queries/fragment-attribution-independent.rq",
     "query": "PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?population_label ?group_label ?fragment_label ?subdocuments ?group_subdocuments ?share_percent\nWHERE {\n  ?dataset a sef:AnalysisResults ;\n           sef:has_complexity_classification ?analysis .\n  ?analysis sef:fragment_attribution_analysis ?fa .\n  ?fa sef:fragment_population ?population .\n  ?population sef:population_kind ?kind ;\n              sef:fragment_attribution_group ?group .\n  ?kind skos:prefLabel ?population_label .\n  FILTER (lang(?population_label) = \"en\" || lang(?population_label) = \"\")\n  ?group sef:attribution_group ?ag ;\n         sef:subdocuments ?group_subdocuments ;\n         sef:independent_fragment_coverage ?row .\n  ?ag skos:prefLabel ?group_label .\n  FILTER (lang(?group_label) = \"en\" || lang(?group_label) = \"\")\n  ?row sef:fragment ?fragment ;\n       sef:subdocuments ?subdocuments .\n  ?fragment skos:prefLabel ?fragment_label .\n  FILTER (lang(?fragment_label) = \"en\" || lang(?fragment_label) = \"\")\n  BIND ( (?subdocuments * 100.0) / ?group_subdocuments AS ?share_percent )\n}\nORDER BY ?population_label ?group_label DESC(?subdocuments)\n"
   },
   {
     "id": "fragment-attribution-totals",
-    "title": "Fragment attribution totals",
+    "title": "Fragment coverage by population",
     "file": "queries/fragment-attribution-totals.rq",
     "query": "PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?population_label ?fragment_label ?subdocuments ?population_subdocuments ?share_percent\nWHERE {\n  {\n    SELECT ?population ?fragment (SUM(?group_subdocuments) AS ?subdocuments)\n    WHERE {\n      ?dataset a sef:AnalysisResults ;\n               sef:has_complexity_classification ?analysis .\n      ?analysis sef:fragment_attribution_analysis ?fa .\n      ?fa sef:fragment_population ?population .\n      ?population sef:fragment_attribution_group ?group .\n      ?group sef:fragment_count ?row .\n      ?row sef:fragment ?fragment ;\n           sef:subdocuments ?group_subdocuments .\n    }\n    GROUP BY ?population ?fragment\n  }\n  ?population sef:population_kind ?kind ;\n              sef:subdocuments ?population_subdocuments .\n  ?kind skos:prefLabel ?population_label .\n  FILTER (lang(?population_label) = \"en\" || lang(?population_label) = \"\")\n  ?fragment skos:prefLabel ?fragment_label .\n  FILTER (lang(?fragment_label) = \"en\" || lang(?fragment_label) = \"\")\n  BIND ( (?subdocuments * 100.0) / ?population_subdocuments AS ?share_percent )\n}\nORDER BY ?population_label DESC(?subdocuments)\n"
   },
   {
     "id": "temporal-fragments",
-    "title": "Temporal fragments",
+    "title": "Annual fragment distribution",
     "file": "queries/temporal-fragments.rq",
     "query": "PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?year ?fragment_label ?subdocuments ?year_subdocuments ?share_percent ?dated_subdocuments ?undated_subdocuments\nWHERE {\n  ?dataset a sef:AnalysisResults ;\n           sef:has_complexity_classification ?analysis .\n  ?analysis sef:temporal_fragment_analysis ?ta .\n  ?ta sef:dated_subdocuments ?dated_subdocuments ;\n      sef:undated_subdocuments ?undated_subdocuments ;\n      sef:yearly_fragment_count ?row .\n  ?row sef:year ?year ;\n       sef:subdocuments ?year_subdocuments ;\n       sef:fragment_count ?fc .\n  ?fc sef:fragment ?fragment ;\n      sef:subdocuments ?subdocuments .\n  ?fragment skos:prefLabel ?fragment_label .\n  FILTER (lang(?fragment_label) = \"en\" || lang(?fragment_label) = \"\")\n  BIND ( (?subdocuments * 100.0) / ?year_subdocuments AS ?share_percent )\n}\nORDER BY ?year DESC(?subdocuments)\n"
   },
@@ -124,13 +130,13 @@ export const EXAMPLES = [
   },
   {
     "id": "generator-feature-usage",
-    "title": "Generator feature usage",
+    "title": "Feature usage by attribution group",
     "file": "queries/generator-feature-usage.rq",
     "query": "PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?population_label ?group_label ?feature ?shapes ?group_shapes ?feature_share_percent\nWHERE {\n  ?dataset a sef:AnalysisResults ;\n           sef:has_generator_attribution ?ga .\n  ?ga sef:feature_usage_analysis ?analysis .\n  ?analysis sef:feature_usage_population ?population .\n  ?population sef:population_kind ?kind ;\n              sef:feature_usage_group ?group .\n  ?kind skos:prefLabel ?population_label .\n  FILTER (lang(?population_label) = \"en\" || lang(?population_label) = \"\")\n  ?group sef:attribution_group ?ag ;\n         sef:shapes ?group_shapes ;\n         sef:feature_usage ?usage .\n  ?ag skos:prefLabel ?group_label .\n  FILTER (lang(?group_label) = \"en\" || lang(?group_label) = \"\")\n  ?usage sef:feature ?feature ;\n         sef:shapes ?shapes .\n  BIND ( (?shapes * 100.0) / ?group_shapes AS ?feature_share_percent )\n}\nORDER BY ?population_label ?group_label ?feature\n"
   },
   {
     "id": "generator-feature-usage-attributed",
-    "title": "Generator feature usage (attributed)",
+    "title": "Feature usage among attributed shapes",
     "file": "queries/generator-feature-usage-attributed.rq",
     "query": "PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>\nPREFIX skos: <http://www.w3.org/2004/02/skos/core#>\n\nSELECT ?population_label ?feature ?shapes ?attributed_shapes ?feature_share_percent\nWHERE {\n  {\n    SELECT ?population ?feature (SUM(?group_feature_shapes) AS ?shapes)\n    WHERE {\n      ?dataset a sef:AnalysisResults ;\n               sef:has_generator_attribution ?ga .\n      ?ga sef:feature_usage_analysis ?analysis .\n      ?analysis sef:feature_usage_population ?population .\n      ?population sef:feature_usage_group ?group .\n      ?group sef:attribution_group ?ag ;\n             sef:feature_usage ?usage .\n      ?ag skos:inScheme sef:ShapeGeneratorScheme .\n      ?usage sef:feature ?feature ;\n             sef:shapes ?group_feature_shapes .\n    }\n    GROUP BY ?population ?feature\n  }\n  ?population sef:population_kind ?kind .\n  ?kind skos:prefLabel ?population_label .\n  FILTER (lang(?population_label) = \"en\" || lang(?population_label) = \"\")\n  {\n    SELECT ?population (SUM(?group_shapes) AS ?attributed_shapes)\n    WHERE {\n      ?population sef:feature_usage_group ?group .\n      ?group sef:attribution_group ?ag ;\n             sef:shapes ?group_shapes .\n      ?ag skos:inScheme sef:ShapeGeneratorScheme .\n    }\n    GROUP BY ?population\n  }\n  BIND ( (?shapes * 100.0) / ?attributed_shapes AS ?feature_share_percent )\n}\nORDER BY ?population_label ?feature\n"
   },
@@ -151,12 +157,6 @@ export const EXAMPLES = [
     "title": "SPARQL components",
     "file": "queries/sparql-components.rq",
     "query": "PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>\n\nSELECT ?trees_with_custom_constraint_components ?trees_with_ask_based_validators ?trees_with_select_based_validators ?trees_with_structural_constraints\nWHERE {\n  ?dataset a sef:AnalysisResults ;\n           sef:has_sparql_analysis ?analysis .\n  ?analysis sef:trees_with_custom_constraint_components ?trees_with_custom_constraint_components ;\n            sef:trees_with_ask_based_validators ?trees_with_ask_based_validators ;\n            sef:trees_with_select_based_validators ?trees_with_select_based_validators ;\n            sef:trees_with_structural_constraints ?trees_with_structural_constraints .\n}\n"
-  },
-  {
-    "id": "readme-example",
-    "title": "README example",
-    "file": "queries/readme-example.rq",
-    "query": "PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>\nPREFIX sh: <http://www.w3.org/ns/shacl#>\n\nSELECT ?parameter ?occurrences ?trees ?prevalence\nWHERE {\n  ?record a sef:FeatureFrequency ;\n          sef:feature ?parameter ;\n          sef:occurrences ?occurrences ;\n          sef:unique_trees ?trees ;\n          sef:percent_of_extracted_trees ?prevalence .\n\n  VALUES ?parameter { sh:closed sh:maxExclusive }\n}\nORDER BY DESC(?occurrences)\n"
   }
 ];
 

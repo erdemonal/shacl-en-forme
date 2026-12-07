@@ -14,40 +14,47 @@ const outFile = path.join(root, "docs", "explorer", "examples.js");
 /** Optional display-name overrides; otherwise derived from the file stem. */
 const TITLES = {
   "cardinality-values": "Cardinality values",
-  "complexity-fragments": "Complexity fragments",
+  "complexity-fragments": "Exclusive fragment classification",
   "core-constraints": "Core constraints",
   coverage: "Dataset coverage",
   "dataset-construction": "Dataset construction",
-  "document-declarations": "Document declarations",
-  "fragment-attribution": "Fragment attribution",
-  "fragment-attribution-independent": "Fragment attribution (independent)",
-  "fragment-attribution-totals": "Fragment attribution totals",
+  "discovery-queries": "GitHub search queries",
+  "document-declarations": "Declarations across documents",
+  "fragment-attribution": "Exclusive fragments by generator",
+  "fragment-attribution-independent": "Independent fragments by generator",
+  "fragment-attribution-totals": "Fragment coverage by population",
   "generator-attribution": "Generator attribution",
-  "generator-feature-usage": "Generator feature usage",
-  "generator-feature-usage-attributed": "Generator feature usage (attributed)",
-  "independent-fragments": "Independent fragments",
+  "generator-feature-usage": "Feature usage by attribution group",
+  "generator-feature-usage-attributed": "Feature usage among attributed shapes",
+  "independent-fragments": "Independent fragment membership",
   "owl-shacl-comparisons": "OWL-SHACL comparisons",
   "property-paths": "Property paths",
-  "readme-example": "README example",
   satisfiability: "Satisfiability",
   "scl-feature-combinations": "SCL feature combinations",
   "shape-distribution": "Shape distribution",
   "sparql-components": "SPARQL components",
   "sparql-constructs": "SPARQL constructs",
   targets: "Targets",
-  "temporal-fragments": "Temporal fragments",
-  "temporal-generator-analysis": "Temporal generator analysis",
-  "temporal-generator-by-generator": "Temporal generator by generator",
-  "term-declarations": "Term declarations",
+  "temporal-fragments": "Annual fragment distribution",
+  "temporal-generator-analysis": "Annual generator share",
+  "temporal-generator-by-generator": "Annual shape counts by generator",
+  "term-declarations": "Class and property declarations",
 };
 
 /**
+ * Kept as canonical SPARQL for the README and CLI tests, but not listed in
+ * the public Explorer selector.
+ */
+const EXPLORER_EXCLUDE = new Set(["readme-example"]);
+
+/**
  * Documentation order (docs/index.html analysis structure).
- * Dataset coverage first; all 26 queries preserved.
+ * Dataset coverage first; Discovery queries follow Dataset construction.
  */
 const ORDER = [
   "coverage",
   "dataset-construction",
+  "discovery-queries",
   "shape-distribution",
   "generator-attribution",
   "temporal-generator-analysis",
@@ -71,7 +78,6 @@ const ORDER = [
   "cardinality-values",
   "sparql-constructs",
   "sparql-components",
-  "readme-example",
 ];
 
 function titleFor(stem) {
@@ -94,7 +100,9 @@ const byStem = new Map(
 );
 
 const missingOrder = ORDER.filter((stem) => !byStem.has(stem));
-const unordered = [...byStem.keys()].filter((stem) => !ORDER.includes(stem));
+const unordered = [...byStem.keys()].filter(
+  (stem) => !ORDER.includes(stem) && !EXPLORER_EXCLUDE.has(stem),
+);
 if (missingOrder.length || unordered.length) {
   console.error(
     "Example ORDER mismatch:",
@@ -133,7 +141,6 @@ export function getExample(id) {
 }
 `;
 
-// Prefer stable formatting: pretty JSON for the array is fine and deterministic.
 await writeFile(outFile, body, "utf8");
 console.log(
   `Wrote ${examples.length} examples to ${path.relative(root, outFile)}`,

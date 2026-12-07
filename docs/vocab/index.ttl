@@ -20,7 +20,7 @@
     dct:creator erdemonal:me ;
     dct:publisher erdemonal:me ;
     dct:created "2026-10-12"^^xsd:date ;
-    dct:modified "2026-12-03"^^xsd:date ;
+    dct:modified "2026-12-07"^^xsd:date ;
     dct:issued "2026-11-22"^^xsd:date ;
     dct:bibliographicCitation "Önal, E. (2026). SHACL en Forme vocabulary (Version 1.1.0). https://w3id.org/shacl-en-forme/vocab/1.1.0/index.ttl"@en ;
     dct:source <https://www.w3.org/TR/2017/REC-shacl-20170720/> ;
@@ -1807,3 +1807,139 @@
 :outside_contains_s_and_e_without_c_or_o a skos:Concept ;
     skos:inScheme :OutsideFragmentConditionScheme ;
     skos:prefLabel "Contains S and E, without C or O"@en .
+
+# Discovery query executions
+#
+:DiscoveryQueryExecution a rdfs:Class ;
+    rdfs:label "Discovery query execution"@en ;
+    rdfs:comment "One GitHub code or repository search execution recorded during dataset discovery, including the query text, reported result counts, pagination, and truncation status. Reported result counts are search-hit totals from the GitHub API, not counts of distinct repositories."@en .
+
+:discovery_query_execution a rdf:Property ;
+    rdfs:label "discovery query execution"@en ;
+    rdfs:comment "Links dataset coverage to one recorded GitHub discovery search execution."@en ;
+    rdfs:range :DiscoveryQueryExecution .
+
+:query_id a rdf:Property ;
+    rdfs:label "query id"@en ;
+    rdfs:comment "Stable identifier of a discovery search execution."@en ;
+    rdfs:range xsd:string .
+
+:query_text a rdf:Property ;
+    rdfs:label "query text"@en ;
+    rdfs:comment "Exact GitHub search query string that was executed."@en ;
+    rdfs:range xsd:string .
+
+:query_family a rdf:Property ;
+    rdfs:label "query family"@en ;
+    rdfs:comment "Discovery query family used to generate the search string."@en ;
+    rdfs:range skos:Concept .
+
+:endpoint a rdf:Property ;
+    rdfs:label "endpoint"@en ;
+    rdfs:comment "GitHub search endpoint used for the execution (code or repository). Repository search partitioning is recorded in partition and must not be confused with truncated code searches."@en ;
+    rdfs:range skos:Concept .
+
+:partition a rdf:Property ;
+    rdfs:label "partition"@en ;
+    rdfs:comment "Partition key applied to the search execution, such as stream or extension constraints."@en ;
+    rdfs:range xsd:string .
+
+:executed_at a rdf:Property ;
+    rdfs:label "executed at"@en ;
+    rdfs:comment "UTC timestamp when the discovery search execution finished."@en ;
+    rdfs:range xsd:dateTime .
+
+:result_count_reported a rdf:Property ;
+    rdfs:label "result count reported"@en ;
+    rdfs:comment "Result count reported by the GitHub search API for the execution. This is not a count of distinct repositories."@en ;
+    rdfs:range xsd:integer .
+
+:pages_retrieved a rdf:Property ;
+    rdfs:label "pages retrieved"@en ;
+    rdfs:comment "Number of result pages retrieved for the execution."@en ;
+    rdfs:range xsd:integer .
+
+:incomplete_results a rdf:Property ;
+    rdfs:label "incomplete results"@en ;
+    rdfs:comment "Whether GitHub marked the search response as having incomplete results."@en ;
+    rdfs:range xsd:boolean .
+
+:potentially_truncated a rdf:Property ;
+    rdfs:label "potentially truncated"@en ;
+    rdfs:comment "Whether the execution may be truncated relative to the full GitHub result set, for example by the code-search result ceiling or repository-search splitting."@en ;
+    rdfs:range xsd:boolean .
+
+:truncation_reason a rdf:Property ;
+    rdfs:label "truncation reason"@en ;
+    rdfs:comment "Reason a discovery search execution is marked as potentially truncated."@en ;
+    rdfs:range skos:Concept .
+
+:api_status a rdf:Property ;
+    rdfs:label "API status"@en ;
+    rdfs:comment "GitHub API status recorded for the discovery search execution (ok, truncated, or split)."@en ;
+    rdfs:range skos:Concept .
+
+:repository_search_executions_at_result_limit a rdf:Property ;
+    rdfs:label "repository search executions at result limit"@en ;
+    rdfs:comment "Number of repository search executions that were split or otherwise treated as potentially truncated during discovery. Distinct from code_search_executions_at_result_limit."@en ;
+    rdfs:range xsd:integer .
+
+:DiscoveryQueryFamilyScheme a skos:ConceptScheme ;
+    skos:prefLabel "Discovery query family scheme"@en .
+
+:discovery_family_broad_text a skos:Concept ;
+    skos:inScheme :DiscoveryQueryFamilyScheme ;
+    skos:prefLabel "Broad text"@en .
+
+:discovery_family_canonical_namespace a skos:Concept ;
+    skos:inScheme :DiscoveryQueryFamilyScheme ;
+    skos:prefLabel "Canonical namespace"@en .
+
+:discovery_family_repository_topic a skos:Concept ;
+    skos:inScheme :DiscoveryQueryFamilyScheme ;
+    skos:prefLabel "Repository topic"@en .
+
+:discovery_family_shacl_class_name a skos:Concept ;
+    skos:inScheme :DiscoveryQueryFamilyScheme ;
+    skos:prefLabel "SHACL class name"@en .
+
+:discovery_family_shacl_full_iri a skos:Concept ;
+    skos:inScheme :DiscoveryQueryFamilyScheme ;
+    skos:prefLabel "SHACL full IRI"@en .
+
+:discovery_family_shacl_term a skos:Concept ;
+    skos:inScheme :DiscoveryQueryFamilyScheme ;
+    skos:prefLabel "SHACL term"@en .
+
+:DiscoverySearchEndpointScheme a skos:ConceptScheme ;
+    skos:prefLabel "Discovery search endpoint scheme"@en .
+
+:discovery_endpoint_code a skos:Concept ;
+    skos:inScheme :DiscoverySearchEndpointScheme ;
+    skos:prefLabel "Code search"@en .
+
+:discovery_endpoint_repository a skos:Concept ;
+    skos:inScheme :DiscoverySearchEndpointScheme ;
+    skos:prefLabel "Repository search"@en .
+
+:DiscoveryApiStatusScheme a skos:ConceptScheme ;
+    skos:prefLabel "Discovery API status scheme"@en .
+
+:discovery_api_ok a skos:Concept ;
+    skos:inScheme :DiscoveryApiStatusScheme ;
+    skos:prefLabel "OK"@en .
+
+:discovery_api_truncated a skos:Concept ;
+    skos:inScheme :DiscoveryApiStatusScheme ;
+    skos:prefLabel "Truncated"@en .
+
+:discovery_api_split a skos:Concept ;
+    skos:inScheme :DiscoveryApiStatusScheme ;
+    skos:prefLabel "Split"@en .
+
+:DiscoveryTruncationReasonScheme a skos:ConceptScheme ;
+    skos:prefLabel "Discovery truncation reason scheme"@en .
+
+:discovery_truncation_result_ceiling a skos:Concept ;
+    skos:inScheme :DiscoveryTruncationReasonScheme ;
+    skos:prefLabel "Result ceiling"@en .

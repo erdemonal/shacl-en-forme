@@ -1,0 +1,32 @@
+PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?query_id ?query_text ?family_label ?endpoint_label ?partition ?executed_at ?result_count_reported ?pages_retrieved ?incomplete_results ?potentially_truncated ?truncation_label ?api_status_label
+WHERE {
+  ?dataset a sef:AnalysisResults ;
+           sef:has_coverage ?coverage .
+  ?coverage sef:discovery_query_execution ?exec .
+  ?exec sef:query_id ?query_id ;
+        sef:query_text ?query_text ;
+        sef:query_family ?family ;
+        sef:endpoint ?endpoint ;
+        sef:partition ?partition ;
+        sef:executed_at ?executed_at ;
+        sef:result_count_reported ?result_count_reported ;
+        sef:pages_retrieved ?pages_retrieved ;
+        sef:incomplete_results ?incomplete_results ;
+        sef:potentially_truncated ?potentially_truncated ;
+        sef:api_status ?api_status .
+  ?family skos:prefLabel ?family_label .
+  FILTER (lang(?family_label) = "en" || lang(?family_label) = "")
+  ?endpoint skos:prefLabel ?endpoint_label .
+  FILTER (lang(?endpoint_label) = "en" || lang(?endpoint_label) = "")
+  ?api_status skos:prefLabel ?api_status_label .
+  FILTER (lang(?api_status_label) = "en" || lang(?api_status_label) = "")
+  OPTIONAL {
+    ?exec sef:truncation_reason ?truncation .
+    ?truncation skos:prefLabel ?truncation_label .
+    FILTER (lang(?truncation_label) = "en" || lang(?truncation_label) = "")
+  }
+}
+ORDER BY ?executed_at ?query_id

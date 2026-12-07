@@ -7,21 +7,36 @@ import { loadStore, runQuery, queryForm, isUpdate } from "./kg-worker.js";
 
 const SCOPE = new URL(self.registration.scope);
 const ENDPOINT = new URL("sparql", SCOPE).pathname;
-const GRAPH = new URL("../data/stats.jsonld", SCOPE).href;
+/** Bump when stats.jsonld changes so the worker reloads the graph. */
+const GRAPH_VERSION = "20261207c";
+const GRAPH = new URL(
+  `../data/stats.jsonld?v=${GRAPH_VERSION}`,
+  SCOPE,
+).href;
 let loading = null;
+let loadedGraph = null;
 
 const store = () => {
-  if (!loading) {
+  if (!loading || loadedGraph !== GRAPH) {
+    loadedGraph = GRAPH;
     loading = loadStore(GRAPH, () => {}, "application/ld+json").catch((e) => {
       loading = null;
+      loadedGraph = null;
       throw e;
     });
   }
   return loading.then((r) => r.store);
 };
 
-self.addEventListener("install", () => self.skipWaiting());
-self.addEventListener("activate", (e) => e.waitUntil(self.clients.claim()));
+self.addEventListener("install", (e) => {
+  self.skipWaiting();
+  e.waitUntil(Promise.resolve());
+});
+self.addEventListener("activate", (e) => {
+  loading = null;
+  loadedGraph = null;
+  e.waitUntil(self.clients.claim());
+});
 
 self.addEventListener("message", (e) => {
   if (e.data && e.data.type === "warm") e.waitUntil(store().catch(() => {}));

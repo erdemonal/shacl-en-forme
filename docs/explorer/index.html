@@ -7,6 +7,25 @@
   <link rel="icon" href="../images/sef.svg" type="image/svg+xml">
   <link rel="stylesheet" href="../stylesheets/TR/2016/base.css">
   <link rel="stylesheet" href="../shacl.css">
+  <style>
+    /* Keep YASGUI editor and results in the centered page measure. */
+    #yasgui {
+      max-width: 100%;
+      overflow-x: auto;
+    }
+    #yasgui .yasr,
+    #yasgui .yasr_results,
+    #yasgui .dataTables_wrapper,
+    #yasgui table.dataTable {
+      max-width: 100%;
+    }
+    #yasgui .dataTables_wrapper {
+      overflow-x: auto;
+    }
+    #status[hidden] {
+      display: none;
+    }
+  </style>
 </head>
 <body>
   <p><a href="../">SHACL en Forme</a></p>
@@ -15,11 +34,12 @@
   <p>
     <label for="example-select">Example queries
       <select id="example-select" disabled>
-        <option value="">Select a query</option>
+        <option value="" disabled selected>Select a query</option>
       </select>
     </label>
   </p>
   <div id="yasgui"></div>
-  <script type="module" src="./app.js"></script>
+  <!-- Cache-bust when explorer assets change; keep in sync with ASSET_VERSION in app.js. -->
+  <script type="module" src="./app.js?v=20261207d"></script>
 </body>
 </html>

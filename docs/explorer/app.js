@@ -2,13 +2,15 @@ import {
   EXAMPLES,
   DEFAULT_EXAMPLE_ID,
   getExample,
-} from "./examples.js";
+} from "./examples.js?v=20261207d";
 
+/** Bump with index.html script query and examples.js import when explorer assets change. */
+const ASSET_VERSION = "20261207d";
 const YASGUI_VERSION = "4.2.28";
 const YASGUI_DOCS_URL =
   "https://github.com/TriplyDB/Yasgui/blob/master/docs/yasgui/index.md";
 
-export { EXAMPLES, DEFAULT_EXAMPLE_ID, getExample };
+export { EXAMPLES, DEFAULT_EXAMPLE_ID, getExample, ASSET_VERSION };
 
 let activeYasgui = null;
 
@@ -58,15 +60,23 @@ export async function endpointReady() {
   if (!("serviceWorker" in navigator)) {
     throw new Error("Service Workers are not supported in this browser.");
   }
-  const scriptUrl = new URL("./sw.js", import.meta.url);
+  const scriptUrl = new URL(`./sw.js?v=${ASSET_VERSION}`, import.meta.url);
   const scope = new URL("./", scriptUrl).href;
   const reg = await navigator.serviceWorker.register(scriptUrl, {
     type: "module",
     scope,
+    updateViaCache: "none",
   });
+  try {
+    await reg.update();
+  } catch {
+  }
   await navigator.serviceWorker.ready;
   if (navigator.serviceWorker.controller) {
-    navigator.serviceWorker.controller.postMessage({ type: "warm" });
+    navigator.serviceWorker.controller.postMessage({
+      type: "warm",
+      assetVersion: ASSET_VERSION,
+    });
     return reg;
   }
   await new Promise((resolve, reject) => {
@@ -84,7 +94,10 @@ export async function endpointReady() {
     );
   });
   if (navigator.serviceWorker.controller) {
-    navigator.serviceWorker.controller.postMessage({ type: "warm" });
+    navigator.serviceWorker.controller.postMessage({
+      type: "warm",
+      assetVersion: ASSET_VERSION,
+    });
   }
   return reg;
 }
@@ -129,6 +142,8 @@ function populateExampleSelect(yasgui) {
   const placeholder = document.createElement("option");
   placeholder.value = "";
   placeholder.textContent = "Select a query";
+  placeholder.disabled = true;
+  placeholder.selected = true;
   select.appendChild(placeholder);
   for (const example of EXAMPLES) {
     const opt = document.createElement("option");
@@ -156,6 +171,9 @@ function lockTab(tab, endpoint) {
 
 function shareableExplorerLink(tab) {
   const url = new URL(window.location.href);
+  url.searchParams.delete("restore");
+  url.searchParams.delete("fresh");
+  url.searchParams.delete("ui");
   const params = new URLSearchParams();
   const query =
     typeof tab.getQuery === "function"
@@ -174,8 +192,7 @@ function shareableExplorerLink(tab) {
 }
 
 function installShareLinkSanitizer(tab) {
-  if (!tab || tab.__sefShareWrapped) return;
-  tab.__sefShareWrapped = true;
+  if (!tab) return;
   if (typeof tab.getShareableLink === "function") {
     tab.getShareableLink = () => shareableExplorerLink(tab);
   }
@@ -188,16 +205,65 @@ function applyYasguiHelpLinks(yasgui) {
   const tab = yasgui.getTab();
   if (!tab || !tab.yasr) return;
   const yasr = tab.yasr;
-  if (yasr.documentationLink) {
-    yasr.documentationLink.href = YASGUI_DOCS_URL;
-  }
   for (const plugin of Object.values(yasr.plugins || {})) {
     if (plugin && Object.prototype.hasOwnProperty.call(plugin, "helpReference")) {
       plugin.helpReference = YASGUI_DOCS_URL;
     }
   }
+  if (yasr.documentationLink) {
+    yasr.documentationLink.href = YASGUI_DOCS_URL;
+    yasr.documentationLink.target = "_blank";
+    yasr.documentationLink.rel = "noopener noreferrer";
+  }
   if (typeof yasr.updateHelpButton === "function") {
     yasr.updateHelpButton();
+  }
+  if (yasr.documentationLink) {
+    yasr.documentationLink.href = YASGUI_DOCS_URL;
+  }
+  document.querySelectorAll("a.yasr_external_ref_btn").forEach((a) => {
+    a.href = YASGUI_DOCS_URL;
+    a.target = "_blank";
+    a.rel = "noopener noreferrer";
+  });
+}
+
+function wireYasguiPersistence(yasgui) {
+  const tab = yasgui.getTab();
+  if (!tab) return;
+  applyYasguiHelpLinks(yasgui);
+  installShareLinkSanitizer(tab);
+
+  if (tab.yasr && typeof tab.yasr.on === "function" && !tab.yasr.__sefHelpWired) {
+    tab.yasr.__sefHelpWired = true;
+    tab.yasr.on("drawn", () => {
+      applyYasguiHelpLinks(yasgui);
+      installShareLinkSanitizer(tab);
+    });
+  }
+  if (tab.yasqe && typeof tab.yasqe.on === "function" && !tab.yasqe.__sefHelpWired) {
+    tab.yasqe.__sefHelpWired = true;
+    tab.yasqe.on("queryResponse", () => {
+      setTimeout(() => {
+        applyYasguiHelpLinks(yasgui);
+        installShareLinkSanitizer(tab);
+      }, 0);
+    });
+  }
+}
+
+function enableCompactTable(tab) {
+  if (!tab?.yasr) return;
+  const yasr = tab.yasr;
+  const table = yasr.plugins?.table;
+  if (table?.persistentConfig) {
+    table.persistentConfig.compact = true;
+  }
+  if (typeof yasr.storePluginConfig === "function") {
+    yasr.storePluginConfig("table", {
+      ...(table?.persistentConfig || {}),
+      compact: true,
+    });
   }
 }
 
@@ -269,30 +335,36 @@ export async function initYasgui() {
     },
     yasr: {
       defaultPlugin: sharedOutput || "table",
+      pluginsConfig: {
+        table: {
+          compact: true,
+        },
+      },
     },
   });
 
   function prepareTab(tab) {
     lockTab(tab, endpoint);
-    installShareLinkSanitizer(tab);
+    enableCompactTable(tab);
+    wireYasguiPersistence(yasgui);
   }
 
   prepareTab(yasgui.getTab());
-  applyYasguiHelpLinks(yasgui);
   if (typeof yasgui.on === "function") {
-    yasgui.on("tabSelect", () => {
-      prepareTab(yasgui.getTab());
-      applyYasguiHelpLinks(yasgui);
-    });
-    yasgui.on("tabAdd", (_y, id) => {
-      prepareTab(yasgui.getTab(id));
-    });
+    yasgui.on("tabSelect", () => prepareTab(yasgui.getTab()));
+    yasgui.on("tabAdd", (_y, id) => prepareTab(yasgui.getTab(id)));
   }
 
   populateExampleSelect(yasgui);
   const select = document.getElementById("example-select");
   if (select) {
-    select.value = sharedQuery ? "" : defaultExample.id;
+    if (sharedQuery) {
+      select.value = "";
+      const placeholder = select.options[0];
+      if (placeholder) placeholder.selected = true;
+    } else {
+      select.value = defaultExample.id;
+    }
   }
 
   activeYasgui = yasgui;
@@ -304,7 +376,7 @@ async function main() {
   try {
     setStatus("Registering Service Worker…");
     await endpointReady();
-    setStatus("Service Worker controlling page. Initializing YASGUI…");
+    setStatus("Initializing YASGUI…");
     await initYasgui();
   } catch (err) {
     setStatus("Error: " + (err && err.message ? err.message : err));

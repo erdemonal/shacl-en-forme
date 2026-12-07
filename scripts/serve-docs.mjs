@@ -64,7 +64,17 @@ const server = http.createServer((req, res) => {
       return;
     }
     const ext = path.extname(filePath).toLowerCase();
-    res.writeHead(200, { "Content-Type": TYPES[ext] || "application/octet-stream" });
+    const headers = {
+      "Content-Type": TYPES[ext] || "application/octet-stream",
+    };
+    // Avoid stale explorer HTML/JS after local updates.
+    if (
+      filePath.startsWith(path.join(docsRoot, "explorer")) ||
+      filePath.endsWith(`${path.sep}stats.jsonld`)
+    ) {
+      headers["Cache-Control"] = "no-store";
+    }
+    res.writeHead(200, headers);
     fs.createReadStream(filePath).pipe(res);
   } catch (err) {
     res.writeHead(500).end(String(err.message || err));
