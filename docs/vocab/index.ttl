@@ -44,7 +44,7 @@
 
 :DatasetCoverage a rdfs:Class ;
     rdfs:label "Dataset coverage"@en ;
-    rdfs:comment "Dataset construction and coverage counts spanning discovery, verification, selection, and extraction. Final verified repository and retained Git tree counts must not be confused with earlier pre-exclusion stage counts. Candidate RDF files are inventory files identified for RDF processing."@en .
+    rdfs:comment "Dataset construction and coverage counts spanning discovery, verification, selection, and extraction. Final verified repository and analyzed Git tree counts must not be confused with earlier pre-exclusion stage counts. Candidate RDF files are inventory files identified for RDF processing."@en .
 
 :ShapeInventory a rdfs:Class ;
     rdfs:label "Shape inventory"@en ;
@@ -56,7 +56,7 @@
 
 :FeatureFrequencyAnalysis a rdfs:Class ;
     rdfs:label "Feature frequency analysis"@en ;
-    rdfs:comment "Frequency of SHACL features."@en .
+    s:comment "Frequency of SHACL features."@en .
 
 :FeatureFrequency a rdfs:Class ;
     rdfs:label "Feature frequency"@en ;
@@ -396,7 +396,7 @@
     rdfs:comment "Exclusive fragment classification of dated subdocuments by calendar year."@en ;
     rdfs:range :TemporalFragmentAnalysis .
 :yearly_fragment_count a rdf:Property ;
-    rdfs:label "yearly fragment count"@en ;
+    rdfrdfs:label "yearly fragment count"@en ;
     rdfs:comment "Exclusive fragment classification counts for one calendar year."@en ;
     rdfs:range :YearlyFragmentCount .
 :dated_subdocuments a rdf:Property ;
@@ -551,18 +551,6 @@
 :non_fork_repositories_before_extraction_exclusions a rdf:Property ;
     rdfs:label "non-fork repositories before extraction exclusions"@en ;
     rdfs:comment "Number of non-fork verified repositories before extraction exclusions. This is not the final verified repository count."@en ;
-    rdfs:range xsd:integer .
-:distinct_git_trees_before_extraction_exclusions a rdf:Property ;
-    rdfs:label "distinct Git trees before extraction exclusions"@en ;
-    rdfs:comment "Number of distinct Git trees among non-fork verified repositories before extraction exclusions. This is not the retained Git tree count."@en ;
-    rdfs:range xsd:integer .
-:git_trees_not_retrieved a rdf:Property ;
-    rdfs:label "Git trees not retrieved"@en ;
-    rdfs:comment "Number of distinct Git trees that could not be retrieved during extraction."@en ;
-    rdfs:range xsd:integer .
-:git_trees_without_rdf_files a rdf:Property ;
-    rdfs:label "Git trees without RDF files"@en ;
-    rdfs:comment "Number of retrieved distinct Git trees that contained no RDF files."@en ;
     rdfs:range xsd:integer .
 :repository_content_snapshot_date a rdf:Property ;
     rdfs:label "repository content snapshot date"@en ;

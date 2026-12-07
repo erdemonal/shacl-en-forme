@@ -8,7 +8,7 @@ import { loadStore, runQuery, queryForm, isUpdate } from "./kg-worker.js";
 const SCOPE = new URL(self.registration.scope);
 const ENDPOINT = new URL("sparql", SCOPE).pathname;
 /** Bump when stats.jsonld changes so the worker reloads the graph. */
-const GRAPH_VERSION = "20261207c";
+const GRAPH_VERSION = "20261207e";
 const GRAPH = new URL(
   `../data/stats.jsonld?v=${GRAPH_VERSION}`,
   SCOPE,

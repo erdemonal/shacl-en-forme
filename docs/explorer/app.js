@@ -2,10 +2,10 @@ import {
   EXAMPLES,
   DEFAULT_EXAMPLE_ID,
   getExample,
-} from "./examples.js?v=20261207d";
+} from "./examples.js?v=20261207e";
 
 /** Bump with index.html script query and examples.js import when explorer assets change. */
-const ASSET_VERSION = "20261207d";
+const ASSET_VERSION = "20261207e";
 const YASGUI_VERSION = "4.2.28";
 const YASGUI_DOCS_URL =
   "https://github.com/TriplyDB/Yasgui/blob/master/docs/yasgui/index.md";

@@ -1010,18 +1010,6 @@
       "@id": "sef:non_fork_repositories_before_extraction_exclusions",
       "@type": "xsd:integer"
     },
-    "distinct_git_trees_before_extraction_exclusions": {
-      "@id": "sef:distinct_git_trees_before_extraction_exclusions",
-      "@type": "xsd:integer"
-    },
-    "git_trees_not_retrieved": {
-      "@id": "sef:git_trees_not_retrieved",
-      "@type": "xsd:integer"
-    },
-    "git_trees_without_rdf_files": {
-      "@id": "sef:git_trees_without_rdf_files",
-      "@type": "xsd:integer"
-    },
     "repository_content_snapshot_date": {
       "@id": "sef:repository_content_snapshot_date",
       "@type": "xsd:date"
@@ -1171,9 +1159,6 @@
         "candidate_repositories": 15075,
         "verified_repositories_before_fork_exclusion": 7569,
         "non_fork_repositories_before_extraction_exclusions": 3677,
-        "distinct_git_trees_before_extraction_exclusions": 3659,
-        "git_trees_not_retrieved": 1,
-        "git_trees_without_rdf_files": 1,
         "repository_content_snapshot_date": {
           "@value": "2026-10-11",
           "@type": "xsd:date"

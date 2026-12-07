@@ -371,10 +371,10 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
     <section class="introductory">
         <h2 id="document-outline">Document Outline</h2>
         <p>
-            Section 1 introduces the dataset and describes how shapes are distributed across Git trees, how they use ontology terms, how often their constraints can be satisfied together, and how complex they are.
+            Section 1 introduces the dataset and describes how shapes are distributed across Git trees and how this distribution is influenced by automatic shape generation and document reuse. It also describes how shapes use ontology terms, how often their constraints can be satisfied together, and which decidable fragments they belong to.
         </p>
         <p>
-            Section 2 describes shapes, targets, property paths, and shape characteristics. Section 3 presents occurrence counts and Git tree prevalence for the 33 SHACL Core constraint parameters. Section 4 describes how SHACL documents use SPARQL to define constraints and reusable constraint components.
+            Section 2 describes shapes, targets, property paths, and shape characteristics. Section 3 presents occurrence counts and Git tree prevalence for the 33 SHACL Core constraint parameters and compares their use across shape generators. Section 4 describes how SHACL documents use SPARQL to define constraints and reusable constraint components.
         </p>
     </section>
 
@@ -403,20 +403,20 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
                 A Git tree represents a snapshot of repository contents. Multiple GitHub repositories may reference the same tree. The analysis uses distinct Git trees to avoid counting identical repository snapshots more than once.
             </p>
             <p>
-                Repositories were discovered on 7&nbsp;October&nbsp;2026 through 210 code search and 42 repository search executions on GitHub, yielding 15,075 distinct candidate repositories. The complete list of search queries is available in the <a href="https://github.com/erdemonal/shacl-en-forme/tree/main/supplementary">supplementary materials</a>.
+                Repositories were discovered on 7&nbsp;October&nbsp;2026 using 210 code search and 42 repository search executions on GitHub. These searches identified 15,075 distinct candidate repositories. The complete list of search queries is available in the <a href="https://github.com/erdemonal/shacl-en-forme/tree/main/supplementary">supplementary materials</a>.
             </p>
             <p>
-                Repository verification used parsed Resource Description Framework (RDF) graphs. A repository qualified if a graph contained a SHACL shape declaration, a Core target or constraint predicate, a property path declaration, or a SHACL-SPARQL constraint associated with a shape. Of the 7,569 verified repositories, 3,677 were non-fork repositories representing 3,659 distinct Git trees.
+                Repository verification used parsed Resource Description Framework (RDF) graphs. A repository qualified if a graph contained a SHACL shape declaration, a Core target or constraint predicate, a property path declaration, or a SHACL-SPARQL constraint associated with a shape. This process identified 7,569 verified repositories, including 3,677 non-fork repositories.
             </p>
             <p>
-                During extraction, one Git tree could not be retrieved and another contained no RDF files. The final dataset contains 3,675 repositories representing 3,657 distinct Git trees, each with at least one SHACL shape document. The dataset reflects repository contents as of 11&nbsp;October&nbsp;2026.
+                After excluding forks and Git trees without extracted SHACL shape documents, the final dataset contains 3,675 repositories representing 3,657 distinct Git trees.
             </p>
             <p>
-                Among 550,508 files identified for RDF processing, 548,135 were successfully parsed. A file is counted as a SHACL shape document if it contains at least one SHACL shape. Files containing only annotations or validation reports are not counted.
+                The analysis successfully parsed 548,135 of the 550,508 files identified for RDF processing. A total of 50,625 parsed files contained at least one SHACL shape and were counted as SHACL shape documents. Files containing only annotations or validation reports were not counted.
             </p>
             <figure id="fig-dataset-construction">
-                <img src="images/dataset-construction.svg" alt="Dataset construction stages">
-                <figcaption>Figure 1. Dataset construction stages.</figcaption>
+                <img src="images/dataset-construction.svg" alt="Dataset construction stages (logarithmic scale)">
+                <figcaption>Figure 1. Dataset construction stages (logarithmic scale).</figcaption>
             </figure>
         </section>
 

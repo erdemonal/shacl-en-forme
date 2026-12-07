@@ -274,21 +274,6 @@ sef:DatasetCoverageShape
         sh:path sef:non_fork_repositories_before_extraction_exclusions ;
         sh:datatype xsd:integer ;
         sh:maxCount 1 ;
-    ] ;
-    sh:property [
-        sh:path sef:distinct_git_trees_before_extraction_exclusions ;
-        sh:datatype xsd:integer ;
-        sh:maxCount 1 ;
-    ] ;
-    sh:property [
-        sh:path sef:git_trees_not_retrieved ;
-        sh:datatype xsd:integer ;
-        sh:maxCount 1 ;
-    ] ;
-    sh:property [
-        sh:path sef:git_trees_without_rdf_files ;
-        sh:datatype xsd:integer ;
-        sh:maxCount 1 ;
     ] .
 
 sef:ShapeInventoryShape
