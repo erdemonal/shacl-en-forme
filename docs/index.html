@@ -324,7 +324,7 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
                 <a href="https://w3id.org/shacl-en-forme/vocab/index.jsonld">JSON-LD</a>
             </dd>
             <dt>SPARQL Explorer:</dt>
-            <dd><a href="explorer/">Query the dataset</a></dd>
+            <dd><a href="https://w3id.org/shacl-en-forme/explorer/">Query the dataset</a></dd>
         </dl>
         <hr title="Separator for header">
     </div>
@@ -988,10 +988,10 @@ ex:ErdosConnectionShape a sh:NodeShape ;
                 The dataset contains 1,183,518 shapes explicitly typed as <code>sh:NodeShape</code> or <code>sh:PropertyShape</code>. Each shape IRI was counted once per Git tree and each blank node once per file. The total includes 632 shapes typed as both <code>sh:NodeShape</code> and <code>sh:PropertyShape</code>.
             </p>
             <p>
-                Across 3,225 Git trees, 1,008,575 subjects had a <code>sh:path</code> but no <code>sh:NodeShape</code> or <code>sh:PropertyShape</code> declaration in the same file. Most appeared as the object of <code>sh:property</code>. Not every such subject satisfies the SHACL&nbsp;1.0 shape conditions; those that do were treated as implicit property shapes and included in the analyses of Core constraints, property paths, and SHACL-SPARQL, as well as the comparison between ontology and SHACL constraints.
+                The analysis identified 1,008,575 subjects with a <code>sh:path</code> but no explicit shape type in the same file. These subjects were found in 3,225 Git trees. Most appeared as the object of <code>sh:property</code>. Not every such subject satisfies the SHACL&nbsp;1.0 shape conditions; those that do were treated as implicit property shapes and included in the analyses of Core constraints, property paths, and SHACL-SPARQL, as well as the comparison between ontology and SHACL constraints.
             </p>
             <p>
-                Including these implicit shapes, the analyses use 1,382,895 node shapes and 1,668,131 property shapes as denominators for prevalence. The node shape and property shape columns give the percentage of explicitly and implicitly identified shapes of each kind that use the property listed in the row. Git tree counts also include uses on subjects without an explicit shape type.
+                The analysis identified 1,382,895 node shapes and 1,668,131 property shapes, including shapes without explicit type declarations. Prevalence is measured as the percentage of shapes of each type that use a given property. Git tree counts also include uses on subjects without an explicit shape type.
             </p>
             <div id="constraints"></div>
             <div id="focusNodes"></div>
@@ -1187,7 +1187,7 @@ ex:ErdosConnectionShape a sh:NodeShape ;
             <h3 id="x2.2-node-shapes"><span class="secno">2.2 </span>Node Shapes
             </h3>
             <p>
-                In the dataset, 424,580 shapes are typed as <code>sh:NodeShape</code>.
+                The dataset contains 424,580 shapes explicitly typed as <code>sh:NodeShape</code>.
             </p>
         </section>
 
@@ -1195,7 +1195,7 @@ ex:ErdosConnectionShape a sh:NodeShape ;
             <h3 id="x2.3-property-shapes"><span class="secno">2.3 </span>Property Shapes
             </h3>
             <p>
-                In the dataset, 759,570 shapes are typed as <code>sh:PropertyShape</code>. The property path counts below also include implicit property shapes.
+                The dataset contains 759,570 shapes explicitly typed as <code>sh:PropertyShape</code>. The property path counts below also include implicit property shapes.
             </p>
 
             <section id="property-paths">
@@ -1338,14 +1338,14 @@ ex:ErdosConnectionShape a sh:NodeShape ;
             <code>sh:property</code> ranks first by both measures. <code>sh:class</code> occurs more often than <code>sh:datatype</code>, but <code>sh:datatype</code> appears in more Git trees. Likewise, <code>sh:maxCount</code> occurs more often than <code>sh:minCount</code>, but <code>sh:minCount</code> appears in more Git trees.
         </p>
         <p>
-            The distribution of constraint parameters also differed between shapes attributed to generators and the remaining shapes. For example, <code>sh:class</code> appeared on 53.46% of the attributed shapes compared with 22.80% of the remaining shapes.
+            As shown in Section&nbsp;1.2.1, a large proportion of shapes were attributed to automatic generation tools. To understand how these generators influence the use of SHACL constraints, the analysis measured the percentage of shapes using each constraint parameter within each generator group. The Remaining group contains shapes that could not be attributed to any of the six generators and provides a basis for comparison.
         </p>
         <figure id="fig-generator-constraint-usage">
             <img src="images/generator-constraint-usage.svg" alt="Percentage of shapes using each constraint parameter by attribution group">
             <figcaption>Figure 6. Percentage of shapes using each constraint parameter by attribution group.</figcaption>
         </figure>
         <p>
-            The parameter <code>sh:class</code> appeared on 79.49% of QSE shapes. Nearly all Astrea shapes used <code>sh:nodeKind</code>, and 83.52% of JSC-LD shapes used <code>sh:datatype</code>. Among the six generators, sheXer had the highest proportions of shapes using <code>sh:maxCount</code> and <code>sh:minCount</code>, at 73.56% and 56.48%, respectively. These differences persisted after controlling for repeated document contents.
+            <code>sh:class</code> appears on 79.49% of QSE shapes, compared with 22.80% of the remaining shapes. Nearly all Astrea shapes use <code>sh:nodeKind</code>, while 83.52% of JSC-LD shapes use <code>sh:datatype</code>. sheXer shows a different pattern, with 73.56% of its shapes using <code>sh:maxCount</code> and 56.48% using <code>sh:minCount</code>. These differences persisted after controlling for repeated document contents.
         </p>
 
         <section id="core-components-value-type">

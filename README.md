@@ -13,22 +13,25 @@ SHACL en Forme presents statistics on how the Shapes Constraint Language (SHACL)
 
 ## Dataset and Methodology
 
-Public GitHub repositories were identified on 7 October 2026 through 210 code search queries, together with repository search. Repository verification used parsed Resource Description Framework (RDF) graphs. A repository qualified if a graph contained a SHACL shape declaration, a Core target or constraint predicate, a property path declaration, or a SHACL-SPARQL constraint associated with a shape. After excluding forks and Git trees without extracted SHACL shape documents, the final dataset contains 3,675 repositories representing 3,657 distinct Git trees.
+Public GitHub repositories were discovered on October 7, 2026 using 210 code search and 42 repository search executions. Repository verification used parsed Resource Description Framework (RDF) graphs. A repository qualified if a graph contained a SHACL shape declaration, a Core target or constraint predicate, a property path declaration, or a SHACL-SPARQL constraint associated with a shape. After excluding forks and Git trees without extracted SHACL shape documents, the final dataset contains 3,675 repositories representing 3,657 distinct Git trees.
 
-RDF files were retrieved from the recorded repository revisions and parsed using RDFLib. The analysis successfully parsed 548,135 of the 550,508 files identified for RDF processing. It identified 50,625 SHACL shape documents. A file is counted as a SHACL shape document if it contains at least one SHACL shape. Files containing only annotations or validation reports are not counted.
+RDF files were retrieved from the recorded repository revisions and parsed using RDFLib. The analysis successfully parsed 548,135 of the 550,508 files identified for RDF processing. A total of 50,625 parsed files contained at least one SHACL shape and were counted as SHACL shape documents. The dataset reflects repository contents as of October 11, 2026.
 
-The resource covers SHACL shapes, targets, property paths, Core constraint parameters, and SHACL-SPARQL. Additional analyses cover ontology term declarations, OWL–SHACL constraint comparisons, constraint satisfiability, and decidability and complexity.
+The resource covers SHACL shapes, targets, property paths, Core constraint parameters, and SHACL-SPARQL. It also explores automatic shape generation, document reuse, the relationship between SHACL and ontologies, shape satisfiability, and membership in decidable SHACL fragments.
 
 ## Resources
 
 - [Website](https://w3id.org/shacl-en-forme/)
 - [Statistics (JSON-LD)](https://w3id.org/shacl-en-forme/data/stats.jsonld)
 - Vocabulary: [Turtle](https://w3id.org/shacl-en-forme/vocab/index.ttl), [RDF/XML](https://w3id.org/shacl-en-forme/vocab/index.rdf), [JSON-LD](https://w3id.org/shacl-en-forme/vocab/index.jsonld)
-- [SPARQL Explorer](https://w3id.org/shacl-en-forme/explorer/) — Query the statistics dataset directly in the browser.
+- [SPARQL Explorer](https://w3id.org/shacl-en-forme/explorer/)
+- [Supplementary Materials](supplementary/)
 
 ## SPARQL Queries
 
-The statistics are available as JSON-LD and can be queried using SPARQL. Example queries in [`queries/`](queries/) cover dataset coverage, shape distribution, shape generator attribution, temporal generator analysis by year and by generator, ontology declarations and OWL/RDFS comparisons, satisfiability, decidability fragments, independent fragment coverage, cardinality value distributions, Core constraints, targets, property paths, and SHACL-SPARQL. Run them with:
+The statistics are available as JSON-LD and can be queried using SPARQL. The [SPARQL Explorer](https://w3id.org/shacl-en-forme/explorer/) allows users to query the dataset directly in the browser.
+
+The example queries in [`queries/`](queries/) can also be executed locally:
 
 ```bash
 npm install
