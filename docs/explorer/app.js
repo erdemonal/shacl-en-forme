@@ -5,6 +5,8 @@ import {
 } from "./examples.js";
 
 const YASGUI_VERSION = "4.2.28";
+const YASGUI_DOCS_URL =
+  "https://github.com/TriplyDB/Yasgui/blob/master/docs/yasgui/index.md";
 
 export { EXAMPLES, DEFAULT_EXAMPLE_ID, getExample };
 
@@ -12,11 +14,44 @@ let activeYasgui = null;
 
 function setStatus(msg) {
   const statusEl = document.getElementById("status");
-  if (statusEl) statusEl.textContent = msg;
+  if (!statusEl) return;
+  if (msg) {
+    statusEl.hidden = false;
+    statusEl.textContent = msg;
+  } else {
+    statusEl.textContent = "";
+    statusEl.hidden = true;
+  }
 }
 
 export function localEndpoint() {
   return new URL("sparql", import.meta.url).href;
+}
+
+function sharedUrlParams() {
+  try {
+    const hash = window.location.hash;
+    if (hash && hash.length > 1) {
+      return new URLSearchParams(hash.replace(/^#/, ""));
+    }
+    if (window.location.search.length > 1) {
+      return new URLSearchParams(window.location.search);
+    }
+  } catch {
+  }
+  return null;
+}
+
+function readSharedQueryFromUrl() {
+  const params = sharedUrlParams();
+  const query = params?.get("query");
+  return query && query.length ? query : null;
+}
+
+function readSharedOutputFromUrl() {
+  const params = sharedUrlParams();
+  const output = params?.get("outputFormat");
+  return output && output.length ? output : null;
 }
 
 export async function endpointReady() {
@@ -93,7 +128,7 @@ function populateExampleSelect(yasgui) {
   select.innerHTML = "";
   const placeholder = document.createElement("option");
   placeholder.value = "";
-  placeholder.textContent = "Choose an example (loads into the editor)…";
+  placeholder.textContent = "Select a query";
   select.appendChild(placeholder);
   for (const example of EXAMPLES) {
     const opt = document.createElement("option");
@@ -108,10 +143,70 @@ function populateExampleSelect(yasgui) {
   });
 }
 
+function lockTab(tab, endpoint) {
+  if (!tab) return;
+  if (typeof tab.setEndpoint === "function") tab.setEndpoint(endpoint);
+  if (tab.yasqe) {
+    tab.yasqe.config.requestConfig = () => ({
+      endpoint,
+      method: "POST",
+    });
+  }
+}
+
+function shareableExplorerLink(tab) {
+  const url = new URL(window.location.href);
+  const params = new URLSearchParams();
+  const query =
+    typeof tab.getQuery === "function"
+      ? tab.getQuery()
+      : tab.yasqe && typeof tab.yasqe.getValue === "function"
+        ? tab.yasqe.getValue()
+        : "";
+  if (query) params.set("query", query);
+  try {
+    const plugin = tab.getPersistedJson?.()?.yasr?.settings?.selectedPlugin;
+    if (plugin) params.set("outputFormat", plugin);
+  } catch {
+  }
+  url.hash = params.toString();
+  return url.toString();
+}
+
+function installShareLinkSanitizer(tab) {
+  if (!tab || tab.__sefShareWrapped) return;
+  tab.__sefShareWrapped = true;
+  if (typeof tab.getShareableLink === "function") {
+    tab.getShareableLink = () => shareableExplorerLink(tab);
+  }
+  if (tab.yasqe && tab.yasqe.config) {
+    tab.yasqe.config.createShareableLink = () => shareableExplorerLink(tab);
+  }
+}
+
+function applyYasguiHelpLinks(yasgui) {
+  const tab = yasgui.getTab();
+  if (!tab || !tab.yasr) return;
+  const yasr = tab.yasr;
+  if (yasr.documentationLink) {
+    yasr.documentationLink.href = YASGUI_DOCS_URL;
+  }
+  for (const plugin of Object.values(yasr.plugins || {})) {
+    if (plugin && Object.prototype.hasOwnProperty.call(plugin, "helpReference")) {
+      plugin.helpReference = YASGUI_DOCS_URL;
+    }
+  }
+  if (typeof yasr.updateHelpButton === "function") {
+    yasr.updateHelpButton();
+  }
+}
+
 export async function initYasgui() {
   const yasguiEl = document.getElementById("yasgui");
   if (!yasguiEl) throw new Error("Missing #yasgui element.");
   const endpoint = localEndpoint();
+  const sharedQuery = readSharedQueryFromUrl();
+  const sharedOutput = readSharedOutputFromUrl();
   const defaultExample =
     getExample(DEFAULT_EXAMPLE_ID) || EXAMPLES[0] || null;
   if (!defaultExample) throw new Error("No SPARQL examples available.");
@@ -169,31 +264,39 @@ export async function initYasgui() {
     },
     requestConfig: lockedRequestConfig,
     yasqe: {
-      value: defaultExample.query,
+      value: sharedQuery || defaultExample.query,
       persistent: null,
+    },
+    yasr: {
+      defaultPlugin: sharedOutput || "table",
     },
   });
 
-  function lockTab(tab) {
-    if (!tab) return;
-    if (typeof tab.setEndpoint === "function") tab.setEndpoint(endpoint);
-    if (tab.yasqe) {
-      tab.yasqe.config.requestConfig = lockedRequestConfig;
-    }
+  function prepareTab(tab) {
+    lockTab(tab, endpoint);
+    installShareLinkSanitizer(tab);
   }
 
-  lockTab(yasgui.getTab());
+  prepareTab(yasgui.getTab());
+  applyYasguiHelpLinks(yasgui);
   if (typeof yasgui.on === "function") {
-    yasgui.on("tabSelect", () => lockTab(yasgui.getTab()));
-    yasgui.on("tabAdd", (_y, id) => lockTab(yasgui.getTab(id)));
+    yasgui.on("tabSelect", () => {
+      prepareTab(yasgui.getTab());
+      applyYasguiHelpLinks(yasgui);
+    });
+    yasgui.on("tabAdd", (_y, id) => {
+      prepareTab(yasgui.getTab(id));
+    });
   }
 
   populateExampleSelect(yasgui);
   const select = document.getElementById("example-select");
-  if (select) select.value = defaultExample.id;
+  if (select) {
+    select.value = sharedQuery ? "" : defaultExample.id;
+  }
 
   activeYasgui = yasgui;
-  setStatus(`Ready — ${EXAMPLES.length} examples`);
+  setStatus("");
   return yasgui;
 }
 

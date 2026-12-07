@@ -26,7 +26,7 @@ const TITLES = {
   "generator-feature-usage": "Generator feature usage",
   "generator-feature-usage-attributed": "Generator feature usage (attributed)",
   "independent-fragments": "Independent fragments",
-  "owl-shacl-comparisons": "OWL–SHACL comparisons",
+  "owl-shacl-comparisons": "OWL-SHACL comparisons",
   "property-paths": "Property paths",
   "readme-example": "README example",
   satisfiability: "Satisfiability",
@@ -41,6 +41,39 @@ const TITLES = {
   "term-declarations": "Term declarations",
 };
 
+/**
+ * Documentation order (docs/index.html analysis structure).
+ * Dataset coverage first; all 26 queries preserved.
+ */
+const ORDER = [
+  "coverage",
+  "dataset-construction",
+  "shape-distribution",
+  "generator-attribution",
+  "temporal-generator-analysis",
+  "temporal-generator-by-generator",
+  "term-declarations",
+  "document-declarations",
+  "owl-shacl-comparisons",
+  "satisfiability",
+  "complexity-fragments",
+  "independent-fragments",
+  "scl-feature-combinations",
+  "fragment-attribution",
+  "fragment-attribution-independent",
+  "fragment-attribution-totals",
+  "temporal-fragments",
+  "targets",
+  "property-paths",
+  "core-constraints",
+  "generator-feature-usage",
+  "generator-feature-usage-attributed",
+  "cardinality-values",
+  "sparql-constructs",
+  "sparql-components",
+  "readme-example",
+];
+
 function titleFor(stem) {
   if (TITLES[stem]) return TITLES[stem];
   return stem
@@ -49,18 +82,30 @@ function titleFor(stem) {
     .join(" ");
 }
 
-const files = (await readdir(queriesDir))
-  .filter((f) => f.endsWith(".rq"))
-  .sort((a, b) => a.localeCompare(b));
+const files = (await readdir(queriesDir)).filter((f) => f.endsWith(".rq"));
 
 if (files.length === 0) {
   console.error("No .rq files found in queries/");
   process.exit(1);
 }
 
+const byStem = new Map(
+  files.map((file) => [file.replace(/\.rq$/, ""), file]),
+);
+
+const missingOrder = ORDER.filter((stem) => !byStem.has(stem));
+const unordered = [...byStem.keys()].filter((stem) => !ORDER.includes(stem));
+if (missingOrder.length || unordered.length) {
+  console.error(
+    "Example ORDER mismatch:",
+    { missingOrder, unordered },
+  );
+  process.exit(1);
+}
+
 const examples = [];
-for (const file of files) {
-  const stem = file.replace(/\.rq$/, "");
+for (const stem of ORDER) {
+  const file = byStem.get(stem);
   const query = (await readFile(path.join(queriesDir, file), "utf8")).replace(
     /\r\n/g,
     "\n",
