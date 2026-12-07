@@ -1,7 +1,7 @@
 PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>
 PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
 
-SELECT ?label ?share_percent ?base_or_base_with_c_percent ?outside_sza_only_additional_c_percent ?recursive_subdocuments_excluded ?subdocuments_classified
+SELECT ?label ?subdocuments ?share_percent ?base_or_base_with_c_percent ?outside_sza_only_additional_c_percent ?recursive_subdocuments_excluded ?subdocuments_classified
 WHERE {
   ?dataset a sef:AnalysisResults ;
            sef:has_complexity_classification ?analysis .
@@ -11,7 +11,9 @@ WHERE {
             sef:outside_sza_only_additional_c_percent ?outside_sza_only_additional_c_percent ;
             sef:independent_fragment_coverage ?row .
   ?row sef:fragment ?fragment ;
-       sef:share_percent ?share_percent .
+       sef:subdocuments ?subdocuments .
   ?fragment skos:prefLabel ?label .
+  FILTER (lang(?label) = "en" || lang(?label) = "")
+  BIND ( (?subdocuments * 100.0) / ?subdocuments_classified AS ?share_percent )
 }
-ORDER BY DESC(?share_percent)
+ORDER BY DESC(?subdocuments)

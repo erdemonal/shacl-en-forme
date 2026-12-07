@@ -44,7 +44,7 @@
 
 :DatasetCoverage a rdfs:Class ;
     rdfs:label "Dataset coverage"@en ;
-    rdfs:comment "Counts of collected, parsed, and extracted files and Git trees."@en .
+    rdfs:comment "Dataset construction and coverage counts spanning discovery, verification, selection, and extraction. Final verified repository and retained Git tree counts must not be confused with earlier pre-exclusion stage counts. Candidate RDF files are inventory files identified for RDF processing."@en .
 
 :ShapeInventory a rdfs:Class ;
     rdfs:label "Shape inventory"@en ;
@@ -152,7 +152,7 @@
 
 :DocumentDeclarationAnalysis a rdfs:Class ;
     rdfs:label "Document declaration analysis"@en ;
-    rdfs:comment "SHACL documents that use terms declared in other RDF documents."@en .
+    rdfs:comment "SHACL documents that use class or property IRIs and the presence of matching declarations in other RDF documents. The median maximum per-document declaration coverage is computed only over documents that have at least one matching declaration: for each such document the RDF file declaring the largest share of its terms is identified, and the median of those maximum shares is reported. It is not the percentage of all ontology terms declared, nor the median across all RDF files."@en .
 
 :DeclarationSourceCount a rdfs:Class ;
     rdfs:label "Declaration source count"@en ;
@@ -172,11 +172,15 @@
 
 :ComplexityClassificationAnalysis a rdfs:Class ;
     rdfs:label "Complexity classification analysis"@en ;
-    rdfs:comment "Classification of non-recursive SHACL subdocuments into decidable fragments, including independent fragment coverage."@en .
+    rdfs:comment "Classification of non-recursive SHACL subdocuments into decidable fragments, including independent fragment coverage, SCL feature-combination statistics, attribution-group fragment membership, component-aware document deduplication, and temporal exclusive fragment classification. The counting unit is a subdocument, not a shape, RDF file, or Git tree. Exclusive classification uses the priority order SZA, ZADEC, SZATD, then Outside. Independent fragment membership is overlapping and must not be added as mutually exclusive categories. Outside-fragment feature-combination groups are mutually exclusive and partition the subdocuments outside the three selected decidable fragments. Subdocuments associated with undecidability results in Theorem 14 of Pareti et al. are not individually proven unsatisfiable or undecidable. Fragment complexity bounds concern satisfiability problems, not measured validation runtimes. Falling outside the selected fragments does not imply undecidability. Rounded SCL percentage literals are preserved as reported and must not be replaced by counts inferred from those percentages."@en .
+
+:OutsideSelectedFragmentGroup a rdfs:Class ;
+    rdfs:label "Outside selected fragment group"@en ;
+    rdfs:comment "Mutually exclusive count of subdocuments outside the three selected decidable fragments that satisfy one SCL feature-combination condition."@en .
 
 :FragmentClassificationCount a rdfs:Class ;
     rdfs:label "Fragment classification count"@en ;
-    rdfs:comment "Number and share of subdocuments assigned to one exclusive fragment category."@en .
+    rdfs:comment "Number of subdocuments assigned to one exclusive fragment category. Where a share is stored, it uses the relevant classified subdocument total as its denominator. Derived shares may also be computed from these counts."@en .
 
 :CardinalityValueAnalysis a rdfs:Class ;
     rdfs:label "Cardinality value analysis"@en ;
@@ -184,7 +188,71 @@
 
 :IndependentFragmentCoverage a rdfs:Class ;
     rdfs:label "Independent fragment coverage"@en ;
-    rdfs:comment "Share of classified subdocuments that belong to a fragment when membership is counted independently of exclusive assignment."@en .
+    rdfs:comment "Number and optional share of subdocuments that belong to a fragment when membership is counted independently of exclusive assignment. Independent membership is overlapping."@en .
+
+:FragmentAttributionAnalysis a rdfs:Class ;
+    rdfs:label "Fragment attribution analysis"@en ;
+    rdfs:comment "Exclusive fragment classification and independent fragment membership of SHACL subdocuments by attribution group. Subdocument attribution considers absolute IRI shapes only; blank nodes do not vote. Single-generator attribution requires all considered IRI shapes to be confirmed for the same generator. Mixed means at least one confirmed IRI shape exists alongside an unconfirmed IRI shape or an IRI shape attributed to a different generator. Unattributed means no confirmed IRI shape exists. Mixed and Unattributed are attribution groups, not generators; their combined population corresponds to Remaining in the manuscript figure. Component-aware deduplication groups subdocuments by the multiset of SHA-256 hashes of their member documents. The representative Git tree is selected using the earliest dated member document, with ties resolved by tree SHA. All separate components in the representative tree are retained."@en .
+
+:FragmentPopulation a rdfs:Class ;
+    rdfs:label "Fragment population"@en ;
+    rdfs:comment "Fragment classification counts for one subdocument population, either the original classified subdocuments or the component-deduplicated subdocument population. These populations are distinct from shape populations used in generator attribution and feature usage analysis."@en .
+
+:FragmentAttributionGroup a rdfs:Class ;
+    rdfs:label "Fragment attribution group"@en ;
+    rdfs:comment "Subdocument denominator with exclusive fragment classification and independent fragment membership for one attribution group within a fragment population."@en .
+
+:TemporalFragmentAnalysis a rdfs:Class ;
+    rdfs:label "Temporal fragment analysis"@en ;
+    rdfs:comment "Exclusive fragment classification of dated SHACL subdocuments by calendar year. A subdocument receives the earliest content date among its member documents only when all member documents can be dated. These counts concern the original dated subdocument population. No component-deduplicated annual fragment distribution is recorded."@en .
+
+:YearlyFragmentCount a rdfs:Class ;
+    rdfs:label "Yearly fragment count"@en ;
+    rdfs:comment "Exclusive fragment classification counts for one calendar year within the original dated subdocument population. Fragment shares are derived from these counts and are not stored as separate literals."@en .
+
+:GeneratorAttributionAnalysis a rdfs:Class ;
+    rdfs:label "Generator attribution analysis"@en ;
+    rdfs:comment "Attribution of distinct SHACL shapes to identified shape generators. Shape IRIs are counted once per Git tree. Blank node shapes are distinguished by file. Shapes in different Git trees are counted separately. Unattributed shapes are not classified as manually written shapes. The results concern shape attribution, not the adoption rate of generation tools among practitioners."@en .
+
+:GeneratorAttributionCount a rdfs:Class ;
+    rdfs:label "Generator attribution count"@en ;
+    rdfs:comment "Number and share of distinct shapes attributed to one shape generator. The share uses the total number of attributed shapes as its denominator."@en .
+
+:TopTreeGeneratorAttribution a rdfs:Class ;
+    rdfs:label "Top tree generator attribution"@en ;
+    rdfs:comment "Generator attribution within the Git trees that contain the largest shape collections. The attributed share uses the number of distinct shapes in those trees as its denominator."@en .
+
+:TemporalGeneratorAnalysis a rdfs:Class ;
+    rdfs:label "Temporal generator analysis"@en ;
+    rdfs:comment "Temporal distribution of dated SHACL shapes and shapes attributed to identified generators. Document content dates were determined from the earliest identified Git history record whose content matched the current SHA-256 hash. A shape received the earliest content date among its containing documents, provided that all containing documents could be dated. For document deduplication, identical SHA-256 contents were represented by the earliest dated copy, with ties resolved by Git tree SHA and file path. These dates do not represent actual generator execution dates. The 2026 data cover only part of the year. Unattributed shapes must not be interpreted as manually written shapes. The annual proportion of attributed shapes must not be interpreted as the adoption rate of generation tools. Annual counts for a selected year range are not required to sum to the complete dated population."@en .
+
+:TemporalShapePopulation a rdfs:Class ;
+    rdfs:label "Temporal shape population"@en ;
+    rdfs:comment "Dated shape counts for one temporal population, either the original dated population or the document-deduplicated dated population."@en .
+
+:YearlyShapeCount a rdfs:Class ;
+    rdfs:label "Yearly shape count"@en ;
+    rdfs:comment "Total and attributed shape counts for one calendar year within a temporal shape population. Attribution percentages are derived from these counts and are not stored as separate literals."@en .
+
+:YearlyGeneratorAttributionCount a rdfs:Class ;
+    rdfs:label "Yearly generator attribution count"@en ;
+    rdfs:comment "Number of distinct shapes attributed to one shape generator in one calendar year within a temporal shape population."@en .
+
+:GeneratorFeatureUsageAnalysis a rdfs:Class ;
+    rdfs:label "Generator feature usage analysis"@en ;
+    rdfs:comment "Distinct-shape usage of SHACL features within attribution groups. Each shape is counted at most once for each feature. A shape may use multiple features, so feature percentages do not sum to 100%. Counts are distinct shape counts, not triple occurrence counts or Git tree prevalence. The original population includes all identified shapes, including undated shapes, and must not be confused with the original dated population used in temporal analysis. The document-deduplicated population includes dated shapes retained after controlling for identical document contents. Five attributed shapes have no extracted feature rows and remain in their group denominators. Remaining shapes must not be interpreted as manually written. SHACL Core constraint parameters, target predicates, and sh:path are reported together as features; sh:target is not classified as a SHACL Core target or constraint parameter."@en .
+
+:FeatureUsagePopulation a rdfs:Class ;
+    rdfs:label "Feature usage population"@en ;
+    rdfs:comment "Feature usage counts for one analysis population, either the original population of all identified shapes or the document-deduplicated dated population."@en .
+
+:FeatureUsageGroup a rdfs:Class ;
+    rdfs:label "Feature usage group"@en ;
+    rdfs:comment "Shape denominator and per-feature distinct-shape counts for one attribution group within a feature usage population. An attribution group is either an identified shape generator or the Remaining group."@en .
+
+:FeatureUsageCount a rdfs:Class ;
+    rdfs:label "Feature usage count"@en ;
+    rdfs:comment "Number of distinct shapes in an attribution group that use one SHACL feature. Feature percentages are derived from this count and the group denominator and are not stored as separate literals."@en .
 
 
 #
@@ -286,6 +354,10 @@
     rdfs:label "has cardinality value analysis"@en ;
     rdfs:comment "Distribution of valid sh:minCount and sh:maxCount values."@en ;
     rdfs:range :CardinalityValueAnalysis .
+:has_generator_attribution a rdf:Property ;
+    rdfs:label "has generator attribution"@en ;
+    rdfs:comment "Attribution of distinct SHACL shapes to identified shape generators."@en ;
+    rdfs:range :GeneratorAttributionAnalysis .
 
 :declaration_source_count a rdf:Property ;
     rdfs:label "declaration source count"@en ;
@@ -305,8 +377,36 @@
     rdfs:range :FragmentClassificationCount .
 :independent_fragment_coverage a rdf:Property ;
     rdfs:label "independent fragment coverage"@en ;
-    rdfs:comment "Share of classified subdocuments that belong to a fragment when membership is counted independently of exclusive assignment."@en ;
+    rdfs:comment "Independent fragment membership for classified subdocuments overall or within an attribution group."@en ;
     rdfs:range :IndependentFragmentCoverage .
+:fragment_attribution_analysis a rdf:Property ;
+    rdfs:label "fragment attribution analysis"@en ;
+    rdfs:comment "Attribution-group fragment classification for original and component-deduplicated subdocument populations."@en ;
+    rdfs:range :FragmentAttributionAnalysis .
+:fragment_population a rdf:Property ;
+    rdfs:label "fragment population"@en ;
+    rdfs:comment "One subdocument population used in fragment attribution analysis."@en ;
+    rdfs:range :FragmentPopulation .
+:fragment_attribution_group a rdf:Property ;
+    rdfs:label "fragment attribution group"@en ;
+    rdfs:comment "Exclusive and independent fragment counts for one attribution group."@en ;
+    rdfs:range :FragmentAttributionGroup .
+:temporal_fragment_analysis a rdf:Property ;
+    rdfs:label "temporal fragment analysis"@en ;
+    rdfs:comment "Exclusive fragment classification of dated subdocuments by calendar year."@en ;
+    rdfs:range :TemporalFragmentAnalysis .
+:yearly_fragment_count a rdf:Property ;
+    rdfs:label "yearly fragment count"@en ;
+    rdfs:comment "Exclusive fragment classification counts for one calendar year."@en ;
+    rdfs:range :YearlyFragmentCount .
+:dated_subdocuments a rdf:Property ;
+    rdfs:label "dated subdocuments"@en ;
+    rdfs:comment "Number of SHACL subdocuments with an identified date."@en ;
+    rdfs:range xsd:integer .
+:undated_subdocuments a rdf:Property ;
+    rdfs:label "undated subdocuments"@en ;
+    rdfs:comment "Number of SHACL subdocuments without an identified date."@en ;
+    rdfs:range xsd:integer .
 
 :declaration_source a rdf:Property ;
     rdfs:label "declaration source"@en ;
@@ -440,9 +540,45 @@
     rdfs:comment "Number of verified Git trees unavailable for extraction."@en ;
     rdfs:range xsd:integer .
 
+:candidate_repositories a rdf:Property ;
+    rdfs:label "candidate repositories"@en ;
+    rdfs:comment "Number of candidate repositories identified during discovery, before verification."@en ;
+    rdfs:range xsd:integer .
+:verified_repositories_before_fork_exclusion a rdf:Property ;
+    rdfs:label "verified repositories before fork exclusion"@en ;
+    rdfs:comment "Number of repositories verified to contain SHACL before fork exclusion."@en ;
+    rdfs:range xsd:integer .
+:non_fork_repositories_before_extraction_exclusions a rdf:Property ;
+    rdfs:label "non-fork repositories before extraction exclusions"@en ;
+    rdfs:comment "Number of non-fork verified repositories before extraction exclusions. This is not the final verified repository count."@en ;
+    rdfs:range xsd:integer .
+:distinct_git_trees_before_extraction_exclusions a rdf:Property ;
+    rdfs:label "distinct Git trees before extraction exclusions"@en ;
+    rdfs:comment "Number of distinct Git trees among non-fork verified repositories before extraction exclusions. This is not the retained Git tree count."@en ;
+    rdfs:range xsd:integer .
+:git_trees_not_retrieved a rdf:Property ;
+    rdfs:label "Git trees not retrieved"@en ;
+    rdfs:comment "Number of distinct Git trees that could not be retrieved during extraction."@en ;
+    rdfs:range xsd:integer .
+:git_trees_without_rdf_files a rdf:Property ;
+    rdfs:label "Git trees without RDF files"@en ;
+    rdfs:comment "Number of retrieved distinct Git trees that contained no RDF files."@en ;
+    rdfs:range xsd:integer .
+:repository_content_snapshot_date a rdf:Property ;
+    rdfs:label "repository content snapshot date"@en ;
+    rdfs:comment "Date of the repository content snapshot used for extraction."@en ;
+    rdfs:range xsd:date .
+:repository_search_executions a rdf:Property ;
+    rdfs:label "repository search executions"@en ;
+    rdfs:comment "Number of GitHub repository search executions used during discovery."@en ;
+    rdfs:range xsd:integer .
+:code_search_executions_at_result_limit a rdf:Property ;
+    rdfs:label "code search executions at result limit"@en ;
+    rdfs:comment "Number of code search executions that reached GitHub's 1000-result limit."@en ;
+    rdfs:range xsd:integer .
 :inventory_files a rdf:Property ;
     rdfs:label "inventory files"@en ;
-    rdfs:comment "Number of files identified for RDF processing in the inventory."@en ;
+    rdfs:comment "Number of candidate RDF files identified for RDF processing in the inventory."@en ;
     rdfs:range xsd:integer .
 :parsed_files a rdf:Property ;
     rdfs:label "parsed files"@en ;
@@ -906,12 +1042,88 @@
     rdfs:range xsd:decimal .
 :shapes a rdf:Property ;
     rdfs:label "shapes"@en ;
-    rdfs:comment "Count of distinct constraint structures for a satisfiability outcome."@en ;
+    rdfs:comment "Count of shapes or distinct constraint structures for an analysis outcome."@en ;
     rdfs:range xsd:integer .
 :share_percent a rdf:Property ;
     rdfs:label "share percent"@en ;
-    rdfs:comment "Share of a total expressed as a percentage."@en ;
+    rdfs:comment "Share of a total expressed as a percentage. For generator attribution counts, the denominator is the total number of attributed shapes."@en ;
     rdfs:range xsd:decimal .
+:generator_attribution a rdf:Property ;
+    rdfs:label "generator attribution"@en ;
+    rdfs:comment "Attributed shape count and share for one shape generator."@en ;
+    rdfs:range :GeneratorAttributionCount .
+:generator a rdf:Property ;
+    rdfs:label "generator"@en ;
+    rdfs:comment "Identified shape generator used in attribution."@en ;
+    rdfs:range skos:Concept .
+:attributed_shapes a rdf:Property ;
+    rdfs:label "attributed shapes"@en ;
+    rdfs:comment "Number of distinct shapes attributed to identified shape generators for the focus node."@en ;
+    rdfs:range xsd:integer .
+:unattributed_shapes a rdf:Property ;
+    rdfs:label "unattributed shapes"@en ;
+    rdfs:comment "Number of distinct shapes not attributed to the identified shape generators. Unattributed shapes are not classified as manually written shapes."@en ;
+    rdfs:range xsd:integer .
+:attributed_share_percent a rdf:Property ;
+    rdfs:label "attributed share percent"@en ;
+    rdfs:comment "Share of distinct shapes attributed to identified shape generators, expressed as a percentage of the relevant shape total for the focus node."@en ;
+    rdfs:range xsd:decimal .
+:top_tree_attribution a rdf:Property ;
+    rdfs:label "top tree attribution"@en ;
+    rdfs:comment "Generator attribution within the Git trees that contain the largest shape collections."@en ;
+    rdfs:range :TopTreeGeneratorAttribution .
+:temporal_analysis a rdf:Property ;
+    rdfs:label "temporal analysis"@en ;
+    rdfs:comment "Temporal analysis of dated shapes and generator attribution."@en ;
+    rdfs:range :TemporalGeneratorAnalysis .
+:temporal_population a rdf:Property ;
+    rdfs:label "temporal population"@en ;
+    rdfs:comment "One temporal shape population used in temporal generator analysis."@en ;
+    rdfs:range :TemporalShapePopulation .
+:population_kind a rdf:Property ;
+    rdfs:label "population kind"@en ;
+    rdfs:comment "Identifies the analysis population. For temporal analysis, either the original dated population or the document-deduplicated dated population. For feature usage analysis, either the original population of all identified shapes or the document-deduplicated dated population. The original feature usage population must not be confused with the original dated population."@en ;
+    rdfs:range skos:Concept .
+:yearly_shape_count a rdf:Property ;
+    rdfs:label "yearly shape count"@en ;
+    rdfs:comment "Total and attributed shape counts for one calendar year."@en ;
+    rdfs:range :YearlyShapeCount .
+:year a rdf:Property ;
+    rdfs:label "year"@en ;
+    rdfs:comment "Calendar year of a temporal count."@en ;
+    rdfs:range xsd:gYear .
+:dated_shape_documents a rdf:Property ;
+    rdfs:label "dated shape documents"@en ;
+    rdfs:comment "Number of SHACL shape documents with an identified date."@en ;
+    rdfs:range xsd:integer .
+:dated_shapes a rdf:Property ;
+    rdfs:label "dated shapes"@en ;
+    rdfs:comment "Number of distinct shapes with an identified date in a temporal shape population."@en ;
+    rdfs:range xsd:integer .
+:yearly_generator_attribution a rdf:Property ;
+    rdfs:label "yearly generator attribution"@en ;
+    rdfs:comment "Attributed shape count for one shape generator in one calendar year."@en ;
+    rdfs:range :YearlyGeneratorAttributionCount .
+:feature_usage_analysis a rdf:Property ;
+    rdfs:label "feature usage analysis"@en ;
+    rdfs:comment "Generator-specific and Remaining-group SHACL feature usage analysis."@en ;
+    rdfs:range :GeneratorFeatureUsageAnalysis .
+:feature_usage_population a rdf:Property ;
+    rdfs:label "feature usage population"@en ;
+    rdfs:comment "One feature usage population used in generator feature usage analysis."@en ;
+    rdfs:range :FeatureUsagePopulation .
+:feature_usage_group a rdf:Property ;
+    rdfs:label "feature usage group"@en ;
+    rdfs:comment "Feature usage counts for one attribution group within a feature usage population."@en ;
+    rdfs:range :FeatureUsageGroup .
+:attribution_group a rdf:Property ;
+    rdfs:label "attribution group"@en ;
+    rdfs:comment "Attribution group for feature usage: an identified shape generator or the Remaining group. Remaining is an attribution group, not a shape generator."@en ;
+    rdfs:range skos:Concept .
+:feature_usage a rdf:Property ;
+    rdfs:label "feature usage"@en ;
+    rdfs:comment "Distinct-shape count for one SHACL feature within an attribution group."@en ;
+    rdfs:range :FeatureUsageCount .
 :subdocuments a rdf:Property ;
     rdfs:label "subdocuments"@en ;
     rdfs:comment "Number of SHACL subdocuments assigned to a fragment category."@en ;
@@ -1002,7 +1214,43 @@
     rdfs:range xsd:date .
 :code_search_queries a rdf:Property ;
     rdfs:label "code search queries"@en ;
-    rdfs:comment "Number of GitHub code search queries used during repository discovery."@en ;
+    rdfs:comment "Number of GitHub code search executions used during repository discovery."@en ;
+    rdfs:range xsd:integer .
+:median_maximum_declaration_coverage_percent a rdf:Property ;
+    rdfs:label "median maximum declaration coverage percent"@en ;
+    rdfs:comment "Approximate median, over SHACL documents with at least one matching declaration, of the largest share of each document's terms declared by a single RDF file. This is not the percentage of all ontology terms declared and not the median across all RDF files."@en ;
+    rdfs:range xsd:decimal .
+:distinct_scl_feature_combinations a rdf:Property ;
+    rdfs:label "distinct SCL feature combinations"@en ;
+    rdfs:comment "Number of distinct combinations of the eight SCL features observed among classified non-recursive subdocuments."@en ;
+    rdfs:range xsd:integer .
+:base_language_only_percent a rdf:Property ;
+    rdfs:label "base language only percent"@en ;
+    rdfs:comment "Rounded share of classified non-recursive subdocuments that use only the SCL base language."@en ;
+    rdfs:range xsd:decimal .
+:base_language_with_c_only_percent a rdf:Property ;
+    rdfs:label "base language with C only percent"@en ;
+    rdfs:comment "Rounded share of classified non-recursive subdocuments that use the SCL base language with feature C as their only additional feature."@en ;
+    rdfs:range xsd:decimal .
+:subdocuments_outside_sza a rdf:Property ;
+    rdfs:label "subdocuments outside SZA"@en ;
+    rdfs:comment "Number of classified non-recursive subdocuments outside exclusive SZA assignment."@en ;
+    rdfs:range xsd:integer .
+:outside_selected_fragment_group a rdf:Property ;
+    rdfs:label "outside selected fragment group"@en ;
+    rdfs:comment "One mutually exclusive SCL feature-combination group among subdocuments outside the three selected decidable fragments."@en ;
+    rdfs:range :OutsideSelectedFragmentGroup .
+:feature_combination_condition a rdf:Property ;
+    rdfs:label "feature combination condition"@en ;
+    rdfs:comment "SCL feature-combination condition identifying one outside-selected-fragment group."@en ;
+    rdfs:range skos:Concept .
+:undecidability_associated_subdocuments a rdf:Property ;
+    rdfs:label "undecidability associated subdocuments"@en ;
+    rdfs:comment "Number of classified subdocuments that contain at least one feature combination associated with an undecidability result in Theorem 14 of Pareti et al. These subdocuments are not individually proven unsatisfiable or undecidable."@en ;
+    rdfs:range xsd:integer .
+:undecidability_generalized_rdf_only_subdocuments a rdf:Property ;
+    rdfs:label "undecidability generalized RDF only subdocuments"@en ;
+    rdfs:comment "Number of undecidability-associated subdocuments linked only to Theorem 14 combinations whose undecidability results apply to generalized RDF."@en ;
     rdfs:range xsd:integer .
 :explicitly_typed_shapes a rdf:Property ;
     rdfs:label "explicitly typed shapes"@en ;
@@ -1469,3 +1717,93 @@
 :vocab_dublin_core_elements a skos:Concept ;
     skos:inScheme :ReferencedVocabularyScheme ;
     skos:prefLabel "Dublin Core Elements"@en .
+
+:ShapeGeneratorScheme a skos:ConceptScheme ;
+    skos:prefLabel "Shape generator scheme"@en .
+
+:generator_qse a skos:Concept ;
+    skos:inScheme :ShapeGeneratorScheme ;
+    skos:prefLabel "QSE"@en .
+
+:generator_riskman a skos:Concept ;
+    skos:inScheme :ShapeGeneratorScheme ;
+    skos:prefLabel "Riskman"@en .
+
+:generator_astrea a skos:Concept ;
+    skos:inScheme :ShapeGeneratorScheme ;
+    skos:prefLabel "Astrea"@en .
+
+:generator_jsc_ld a skos:Concept ;
+    skos:inScheme :ShapeGeneratorScheme ;
+    skos:prefLabel "JSC-LD"@en .
+
+:generator_shacl_play a skos:Concept ;
+    skos:inScheme :ShapeGeneratorScheme ;
+    skos:prefLabel "SHACL Play"@en .
+
+:generator_shexer a skos:Concept ;
+    skos:inScheme :ShapeGeneratorScheme ;
+    skos:prefLabel "sheXer"@en .
+
+:TemporalPopulationScheme a skos:ConceptScheme ;
+    skos:prefLabel "Temporal population scheme"@en .
+
+:population_original_dated a skos:Concept ;
+    skos:inScheme :TemporalPopulationScheme ;
+    skos:prefLabel "Original dated population"@en .
+
+:population_document_deduplicated a skos:Concept ;
+    skos:inScheme :TemporalPopulationScheme ;
+    skos:prefLabel "Document-deduplicated dated population"@en .
+
+:FeatureUsagePopulationScheme a skos:ConceptScheme ;
+    skos:prefLabel "Feature usage population scheme"@en .
+
+:population_original a skos:Concept ;
+    skos:inScheme :FeatureUsagePopulationScheme ;
+    skos:prefLabel "Original population"@en .
+
+:AttributionGroupScheme a skos:ConceptScheme ;
+    skos:prefLabel "Attribution group scheme"@en .
+
+:attribution_remaining a skos:Concept ;
+    skos:inScheme :AttributionGroupScheme ;
+    skos:prefLabel "Remaining"@en .
+
+:attribution_mixed a skos:Concept ;
+    skos:inScheme :AttributionGroupScheme ;
+    skos:prefLabel "Mixed"@en .
+
+:attribution_unattributed a skos:Concept ;
+    skos:inScheme :AttributionGroupScheme ;
+    skos:prefLabel "Unattributed"@en .
+
+:FragmentPopulationScheme a skos:ConceptScheme ;
+    skos:prefLabel "Fragment population scheme"@en .
+
+:population_fragment_original a skos:Concept ;
+    skos:inScheme :FragmentPopulationScheme ;
+    skos:prefLabel "Original fragment population"@en .
+
+:population_component_deduplicated a skos:Concept ;
+    skos:inScheme :FragmentPopulationScheme ;
+    skos:prefLabel "Component-deduplicated fragment population"@en .
+
+:OutsideFragmentConditionScheme a skos:ConceptScheme ;
+    skos:prefLabel "Outside selected fragment condition scheme"@en .
+
+:outside_contains_o a skos:Concept ;
+    skos:inScheme :OutsideFragmentConditionScheme ;
+    skos:prefLabel "Contains O"@en .
+
+:outside_contains_s_and_c_without_o a skos:Concept ;
+    skos:inScheme :OutsideFragmentConditionScheme ;
+    skos:prefLabel "Contains S and C, without O"@en .
+
+:outside_contains_c_and_t_without_s_or_o a skos:Concept ;
+    skos:inScheme :OutsideFragmentConditionScheme ;
+    skos:prefLabel "Contains C and T, without S or O"@en .
+
+:outside_contains_s_and_e_without_c_or_o a skos:Concept ;
+    skos:inScheme :OutsideFragmentConditionScheme ;
+    skos:prefLabel "Contains S and E, without C or O"@en .

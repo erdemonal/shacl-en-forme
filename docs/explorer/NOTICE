@@ -1,0 +1,12 @@
+This directory reuses and adapts code from the SOSA/SSN Usage Observatory explorer
+(https://github.com/maximelefrancois86/sosa-ssn-observatory), specifically the
+Oxigraph Web Worker pattern in explorer/kg-worker.js and the SPARQL Service Worker
+in explorer/sw.js.
+
+Copyright (c) 2026 Maxime Lefrançois, Mines Saint-Étienne
+Licensed under the MIT License (see LICENSE-MIT.txt).
+
+Oxigraph (https://github.com/oxigraph/oxigraph) is used via CDN under
+MIT OR Apache-2.0.
+
+YASGUI (@triply/yasgui) is used via CDN under the MIT License.

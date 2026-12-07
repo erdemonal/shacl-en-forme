@@ -878,6 +878,197 @@
     "explicitly_typed_shapes": {
       "@id": "sef:explicitly_typed_shapes",
       "@type": "xsd:integer"
+    },
+    "GeneratorAttributionAnalysis": "sef:GeneratorAttributionAnalysis",
+    "GeneratorAttributionCount": "sef:GeneratorAttributionCount",
+    "TopTreeGeneratorAttribution": "sef:TopTreeGeneratorAttribution",
+    "has_generator_attribution": {
+      "@id": "sef:has_generator_attribution"
+    },
+    "generator_attribution": {
+      "@id": "sef:generator_attribution",
+      "@container": "@set"
+    },
+    "generator": {
+      "@id": "sef:generator",
+      "@type": "@id"
+    },
+    "attributed_shapes": {
+      "@id": "sef:attributed_shapes",
+      "@type": "xsd:integer"
+    },
+    "unattributed_shapes": {
+      "@id": "sef:unattributed_shapes",
+      "@type": "xsd:integer"
+    },
+    "attributed_share_percent": {
+      "@id": "sef:attributed_share_percent",
+      "@type": "xsd:decimal"
+    },
+    "top_tree_attribution": {
+      "@id": "sef:top_tree_attribution"
+    },
+    "TemporalGeneratorAnalysis": "sef:TemporalGeneratorAnalysis",
+    "TemporalShapePopulation": "sef:TemporalShapePopulation",
+    "YearlyShapeCount": "sef:YearlyShapeCount",
+    "temporal_analysis": {
+      "@id": "sef:temporal_analysis"
+    },
+    "temporal_population": {
+      "@id": "sef:temporal_population",
+      "@container": "@set"
+    },
+    "population_kind": {
+      "@id": "sef:population_kind",
+      "@type": "@id"
+    },
+    "yearly_shape_count": {
+      "@id": "sef:yearly_shape_count",
+      "@container": "@set"
+    },
+    "year": {
+      "@id": "sef:year",
+      "@type": "xsd:gYear"
+    },
+    "dated_shape_documents": {
+      "@id": "sef:dated_shape_documents",
+      "@type": "xsd:integer"
+    },
+    "dated_shapes": {
+      "@id": "sef:dated_shapes",
+      "@type": "xsd:integer"
+    },
+    "YearlyGeneratorAttributionCount": "sef:YearlyGeneratorAttributionCount",
+    "yearly_generator_attribution": {
+      "@id": "sef:yearly_generator_attribution",
+      "@container": "@set"
+    },
+    "GeneratorFeatureUsageAnalysis": "sef:GeneratorFeatureUsageAnalysis",
+    "FeatureUsagePopulation": "sef:FeatureUsagePopulation",
+    "FeatureUsageGroup": "sef:FeatureUsageGroup",
+    "FeatureUsageCount": "sef:FeatureUsageCount",
+    "feature_usage_analysis": {
+      "@id": "sef:feature_usage_analysis"
+    },
+    "feature_usage_population": {
+      "@id": "sef:feature_usage_population",
+      "@container": "@set"
+    },
+    "feature_usage_group": {
+      "@id": "sef:feature_usage_group",
+      "@container": "@set"
+    },
+    "attribution_group": {
+      "@id": "sef:attribution_group",
+      "@type": "@id"
+    },
+    "feature_usage": {
+      "@id": "sef:feature_usage",
+      "@container": "@set"
+    },
+    "FragmentAttributionAnalysis": "sef:FragmentAttributionAnalysis",
+    "FragmentPopulation": "sef:FragmentPopulation",
+    "FragmentAttributionGroup": "sef:FragmentAttributionGroup",
+    "TemporalFragmentAnalysis": "sef:TemporalFragmentAnalysis",
+    "YearlyFragmentCount": "sef:YearlyFragmentCount",
+    "fragment_attribution_analysis": {
+      "@id": "sef:fragment_attribution_analysis"
+    },
+    "fragment_population": {
+      "@id": "sef:fragment_population",
+      "@container": "@set"
+    },
+    "fragment_attribution_group": {
+      "@id": "sef:fragment_attribution_group",
+      "@container": "@set"
+    },
+    "temporal_fragment_analysis": {
+      "@id": "sef:temporal_fragment_analysis"
+    },
+    "yearly_fragment_count": {
+      "@id": "sef:yearly_fragment_count",
+      "@container": "@set"
+    },
+    "dated_subdocuments": {
+      "@id": "sef:dated_subdocuments",
+      "@type": "xsd:integer"
+    },
+    "undated_subdocuments": {
+      "@id": "sef:undated_subdocuments",
+      "@type": "xsd:integer"
+    },
+    "OutsideSelectedFragmentGroup": "sef:OutsideSelectedFragmentGroup",
+    "candidate_repositories": {
+      "@id": "sef:candidate_repositories",
+      "@type": "xsd:integer"
+    },
+    "verified_repositories_before_fork_exclusion": {
+      "@id": "sef:verified_repositories_before_fork_exclusion",
+      "@type": "xsd:integer"
+    },
+    "non_fork_repositories_before_extraction_exclusions": {
+      "@id": "sef:non_fork_repositories_before_extraction_exclusions",
+      "@type": "xsd:integer"
+    },
+    "distinct_git_trees_before_extraction_exclusions": {
+      "@id": "sef:distinct_git_trees_before_extraction_exclusions",
+      "@type": "xsd:integer"
+    },
+    "git_trees_not_retrieved": {
+      "@id": "sef:git_trees_not_retrieved",
+      "@type": "xsd:integer"
+    },
+    "git_trees_without_rdf_files": {
+      "@id": "sef:git_trees_without_rdf_files",
+      "@type": "xsd:integer"
+    },
+    "repository_content_snapshot_date": {
+      "@id": "sef:repository_content_snapshot_date",
+      "@type": "xsd:date"
+    },
+    "repository_search_executions": {
+      "@id": "sef:repository_search_executions",
+      "@type": "xsd:integer"
+    },
+    "code_search_executions_at_result_limit": {
+      "@id": "sef:code_search_executions_at_result_limit",
+      "@type": "xsd:integer"
+    },
+    "median_maximum_declaration_coverage_percent": {
+      "@id": "sef:median_maximum_declaration_coverage_percent",
+      "@type": "xsd:decimal"
+    },
+    "distinct_scl_feature_combinations": {
+      "@id": "sef:distinct_scl_feature_combinations",
+      "@type": "xsd:integer"
+    },
+    "base_language_only_percent": {
+      "@id": "sef:base_language_only_percent",
+      "@type": "xsd:decimal"
+    },
+    "base_language_with_c_only_percent": {
+      "@id": "sef:base_language_with_c_only_percent",
+      "@type": "xsd:decimal"
+    },
+    "subdocuments_outside_sza": {
+      "@id": "sef:subdocuments_outside_sza",
+      "@type": "xsd:integer"
+    },
+    "outside_selected_fragment_group": {
+      "@id": "sef:outside_selected_fragment_group",
+      "@container": "@set"
+    },
+    "feature_combination_condition": {
+      "@id": "sef:feature_combination_condition",
+      "@type": "@id"
+    },
+    "undecidability_associated_subdocuments": {
+      "@id": "sef:undecidability_associated_subdocuments",
+      "@type": "xsd:integer"
+    },
+    "undecidability_generalized_rdf_only_subdocuments": {
+      "@id": "sef:undecidability_generalized_rdf_only_subdocuments",
+      "@type": "xsd:integer"
     }
   },
   "@graph": [
@@ -922,7 +1113,19 @@
           "@value": "2026-10-07",
           "@type": "xsd:date"
         },
-        "code_search_queries": 210
+        "code_search_queries": 210,
+        "candidate_repositories": 15075,
+        "verified_repositories_before_fork_exclusion": 7569,
+        "non_fork_repositories_before_extraction_exclusions": 3677,
+        "distinct_git_trees_before_extraction_exclusions": 3659,
+        "git_trees_not_retrieved": 1,
+        "git_trees_without_rdf_files": 1,
+        "repository_content_snapshot_date": {
+          "@value": "2026-10-11",
+          "@type": "xsd:date"
+        },
+        "repository_search_executions": 42,
+        "code_search_executions_at_result_limit": 33
       },
       "has_shape_inventory": {
         "@type": "ShapeInventory",
@@ -2006,7 +2209,7 @@
         "verified_repositories": 3675,
         "repositories_whose_tree_was_extracted": 3675,
         "repositories_whose_tree_was_not_extracted": 0,
-        "verified_repositories_before_analysis_exclusion": 3677
+        "non_fork_repositories_before_extraction_exclusions": 3677
       },
       "has_concentration": {
         "@type": "ConcentrationAnalysis",
@@ -2880,7 +3083,11 @@
           }
         ],
         "documents_with_single_file_declaring_all_terms": 8571,
-        "documents_with_singleton_term_matches_only": 7263
+        "documents_with_singleton_term_matches_only": 7263,
+        "median_maximum_declaration_coverage_percent": {
+          "@value": "72",
+          "@type": "xsd:decimal"
+        }
       },
       "has_satisfiability_analysis": {
         "@type": "SatisfiabilityAnalysis",
@@ -3002,18 +3209,961 @@
           {
             "@type": "IndependentFragmentCoverage",
             "fragment": "sef:fragment_SZA",
-            "share_percent": {
-              "@value": "75.56",
-              "@type": "xsd:decimal"
-            }
+            "subdocuments": 234424
           },
           {
             "@type": "IndependentFragmentCoverage",
             "fragment": "sef:fragment_ZADEC",
-            "share_percent": {
-              "@value": "92.92",
-              "@type": "xsd:decimal"
+            "subdocuments": 288283
+          },
+          {
+            "@type": "IndependentFragmentCoverage",
+            "fragment": "sef:fragment_SZATD",
+            "subdocuments": 234929
+          }
+        ],
+        "fragment_attribution_analysis": {
+          "@type": "FragmentAttributionAnalysis",
+          "fragment_population": [
+            {
+              "@type": "FragmentPopulation",
+              "population_kind": "sef:population_fragment_original",
+              "subdocuments": 310247,
+              "fragment_attribution_group": [
+                {
+                  "@type": "FragmentAttributionGroup",
+                  "attribution_group": "sef:generator_astrea",
+                  "subdocuments": 38816,
+                  "fragment_count": [
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 38282
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 534
+                    }
+                  ],
+                  "independent_fragment_coverage": [
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 38282
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 38816
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZATD",
+                      "subdocuments": 38286
+                    }
+                  ]
+                },
+                {
+                  "@type": "FragmentAttributionGroup",
+                  "attribution_group": "sef:generator_jsc_ld",
+                  "subdocuments": 830,
+                  "fragment_count": [
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 315
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 515
+                    }
+                  ],
+                  "independent_fragment_coverage": [
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 315
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 830
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZATD",
+                      "subdocuments": 315
+                    }
+                  ]
+                },
+                {
+                  "@type": "FragmentAttributionGroup",
+                  "attribution_group": "sef:generator_qse",
+                  "subdocuments": 24344,
+                  "fragment_count": [
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 23849
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 495
+                    }
+                  ],
+                  "independent_fragment_coverage": [
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 23849
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 24344
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZATD",
+                      "subdocuments": 23849
+                    }
+                  ]
+                },
+                {
+                  "@type": "FragmentAttributionGroup",
+                  "attribution_group": "sef:generator_riskman",
+                  "subdocuments": 14960,
+                  "fragment_count": [
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 14960
+                    }
+                  ],
+                  "independent_fragment_coverage": [
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 14960
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZATD",
+                      "subdocuments": 14960
+                    }
+                  ]
+                },
+                {
+                  "@type": "FragmentAttributionGroup",
+                  "attribution_group": "sef:generator_shacl_play",
+                  "subdocuments": 488,
+                  "fragment_count": [
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 213
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 275
+                    }
+                  ],
+                  "independent_fragment_coverage": [
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 213
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 488
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZATD",
+                      "subdocuments": 213
+                    }
+                  ]
+                },
+                {
+                  "@type": "FragmentAttributionGroup",
+                  "attribution_group": "sef:generator_shexer",
+                  "subdocuments": 107,
+                  "fragment_count": [
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 106
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_outside_selected",
+                      "subdocuments": 1
+                    }
+                  ],
+                  "independent_fragment_coverage": [
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 106
+                    }
+                  ]
+                },
+                {
+                  "@type": "FragmentAttributionGroup",
+                  "attribution_group": "sef:attribution_mixed",
+                  "subdocuments": 44,
+                  "fragment_count": [
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 5
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 38
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_outside_selected",
+                      "subdocuments": 1
+                    }
+                  ],
+                  "independent_fragment_coverage": [
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 5
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 43
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZATD",
+                      "subdocuments": 5
+                    }
+                  ]
+                },
+                {
+                  "@type": "FragmentAttributionGroup",
+                  "attribution_group": "sef:attribution_unattributed",
+                  "subdocuments": 230658,
+                  "fragment_count": [
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 156800
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 70724
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_SZATD",
+                      "subdocuments": 222
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_outside_selected",
+                      "subdocuments": 2912
+                    }
+                  ],
+                  "independent_fragment_coverage": [
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 156800
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 223656
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZATD",
+                      "subdocuments": 157301
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "@type": "FragmentPopulation",
+              "population_kind": "sef:population_component_deduplicated",
+              "subdocuments": 257165,
+              "fragment_attribution_group": [
+                {
+                  "@type": "FragmentAttributionGroup",
+                  "attribution_group": "sef:generator_astrea",
+                  "subdocuments": 38813,
+                  "fragment_count": [
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 38279
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 534
+                    }
+                  ],
+                  "independent_fragment_coverage": [
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 38279
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 38813
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZATD",
+                      "subdocuments": 38283
+                    }
+                  ]
+                },
+                {
+                  "@type": "FragmentAttributionGroup",
+                  "attribution_group": "sef:generator_jsc_ld",
+                  "subdocuments": 779,
+                  "fragment_count": [
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 297
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 482
+                    }
+                  ],
+                  "independent_fragment_coverage": [
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 297
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 779
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZATD",
+                      "subdocuments": 297
+                    }
+                  ]
+                },
+                {
+                  "@type": "FragmentAttributionGroup",
+                  "attribution_group": "sef:generator_qse",
+                  "subdocuments": 16910,
+                  "fragment_count": [
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 16470
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 440
+                    }
+                  ],
+                  "independent_fragment_coverage": [
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 16470
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 16910
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZATD",
+                      "subdocuments": 16470
+                    }
+                  ]
+                },
+                {
+                  "@type": "FragmentAttributionGroup",
+                  "attribution_group": "sef:generator_riskman",
+                  "subdocuments": 7480,
+                  "fragment_count": [
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 7480
+                    }
+                  ],
+                  "independent_fragment_coverage": [
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 7480
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZATD",
+                      "subdocuments": 7480
+                    }
+                  ]
+                },
+                {
+                  "@type": "FragmentAttributionGroup",
+                  "attribution_group": "sef:generator_shacl_play",
+                  "subdocuments": 439,
+                  "fragment_count": [
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 173
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 266
+                    }
+                  ],
+                  "independent_fragment_coverage": [
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 173
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 439
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZATD",
+                      "subdocuments": 173
+                    }
+                  ]
+                },
+                {
+                  "@type": "FragmentAttributionGroup",
+                  "attribution_group": "sef:generator_shexer",
+                  "subdocuments": 104,
+                  "fragment_count": [
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 103
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_outside_selected",
+                      "subdocuments": 1
+                    }
+                  ],
+                  "independent_fragment_coverage": [
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 103
+                    }
+                  ]
+                },
+                {
+                  "@type": "FragmentAttributionGroup",
+                  "attribution_group": "sef:attribution_mixed",
+                  "subdocuments": 44,
+                  "fragment_count": [
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 5
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 38
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_outside_selected",
+                      "subdocuments": 1
+                    }
+                  ],
+                  "independent_fragment_coverage": [
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 5
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 43
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZATD",
+                      "subdocuments": 5
+                    }
+                  ]
+                },
+                {
+                  "@type": "FragmentAttributionGroup",
+                  "attribution_group": "sef:attribution_unattributed",
+                  "subdocuments": 192596,
+                  "fragment_count": [
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 125521
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 64783
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_SZATD",
+                      "subdocuments": 158
+                    },
+                    {
+                      "@type": "FragmentClassificationCount",
+                      "fragment": "sef:fragment_outside_selected",
+                      "subdocuments": 2134
+                    }
+                  ],
+                  "independent_fragment_coverage": [
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZA",
+                      "subdocuments": 125521
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_ZADEC",
+                      "subdocuments": 187375
+                    },
+                    {
+                      "@type": "IndependentFragmentCoverage",
+                      "fragment": "sef:fragment_SZATD",
+                      "subdocuments": 125828
+                    }
+                  ]
+                }
+              ]
             }
+          ]
+        },
+        "temporal_fragment_analysis": {
+          "@type": "TemporalFragmentAnalysis",
+          "dated_subdocuments": 307909,
+          "undated_subdocuments": 2338,
+          "yearly_fragment_count": [
+            {
+              "@type": "YearlyFragmentCount",
+              "year": {
+                "@value": "2015",
+                "@type": "xsd:gYear"
+              },
+              "subdocuments": 184,
+              "fragment_count": [
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZA",
+                  "subdocuments": 104
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_ZADEC",
+                  "subdocuments": 80
+                }
+              ]
+            },
+            {
+              "@type": "YearlyFragmentCount",
+              "year": {
+                "@value": "2016",
+                "@type": "xsd:gYear"
+              },
+              "subdocuments": 271,
+              "fragment_count": [
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZA",
+                  "subdocuments": 194
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_ZADEC",
+                  "subdocuments": 71
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZATD",
+                  "subdocuments": 2
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_outside_selected",
+                  "subdocuments": 4
+                }
+              ]
+            },
+            {
+              "@type": "YearlyFragmentCount",
+              "year": {
+                "@value": "2017",
+                "@type": "xsd:gYear"
+              },
+              "subdocuments": 1347,
+              "fragment_count": [
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZA",
+                  "subdocuments": 766
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_ZADEC",
+                  "subdocuments": 519
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZATD",
+                  "subdocuments": 8
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_outside_selected",
+                  "subdocuments": 54
+                }
+              ]
+            },
+            {
+              "@type": "YearlyFragmentCount",
+              "year": {
+                "@value": "2018",
+                "@type": "xsd:gYear"
+              },
+              "subdocuments": 2492,
+              "fragment_count": [
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZA",
+                  "subdocuments": 1853
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_ZADEC",
+                  "subdocuments": 560
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZATD",
+                  "subdocuments": 8
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_outside_selected",
+                  "subdocuments": 71
+                }
+              ]
+            },
+            {
+              "@type": "YearlyFragmentCount",
+              "year": {
+                "@value": "2019",
+                "@type": "xsd:gYear"
+              },
+              "subdocuments": 7327,
+              "fragment_count": [
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZA",
+                  "subdocuments": 6286
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_ZADEC",
+                  "subdocuments": 952
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZATD",
+                  "subdocuments": 9
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_outside_selected",
+                  "subdocuments": 80
+                }
+              ]
+            },
+            {
+              "@type": "YearlyFragmentCount",
+              "year": {
+                "@value": "2020",
+                "@type": "xsd:gYear"
+              },
+              "subdocuments": 5482,
+              "fragment_count": [
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZA",
+                  "subdocuments": 4555
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_ZADEC",
+                  "subdocuments": 887
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZATD",
+                  "subdocuments": 1
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_outside_selected",
+                  "subdocuments": 39
+                }
+              ]
+            },
+            {
+              "@type": "YearlyFragmentCount",
+              "year": {
+                "@value": "2021",
+                "@type": "xsd:gYear"
+              },
+              "subdocuments": 21708,
+              "fragment_count": [
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZA",
+                  "subdocuments": 19610
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_ZADEC",
+                  "subdocuments": 2044
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZATD",
+                  "subdocuments": 8
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_outside_selected",
+                  "subdocuments": 46
+                }
+              ]
+            },
+            {
+              "@type": "YearlyFragmentCount",
+              "year": {
+                "@value": "2022",
+                "@type": "xsd:gYear"
+              },
+              "subdocuments": 13705,
+              "fragment_count": [
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZA",
+                  "subdocuments": 6226
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_ZADEC",
+                  "subdocuments": 7400
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZATD",
+                  "subdocuments": 14
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_outside_selected",
+                  "subdocuments": 65
+                }
+              ]
+            },
+            {
+              "@type": "YearlyFragmentCount",
+              "year": {
+                "@value": "2023",
+                "@type": "xsd:gYear"
+              },
+              "subdocuments": 21491,
+              "fragment_count": [
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZA",
+                  "subdocuments": 17564
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_ZADEC",
+                  "subdocuments": 3598
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZATD",
+                  "subdocuments": 18
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_outside_selected",
+                  "subdocuments": 311
+                }
+              ]
+            },
+            {
+              "@type": "YearlyFragmentCount",
+              "year": {
+                "@value": "2024",
+                "@type": "xsd:gYear"
+              },
+              "subdocuments": 30318,
+              "fragment_count": [
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZA",
+                  "subdocuments": 20350
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_ZADEC",
+                  "subdocuments": 9232
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZATD",
+                  "subdocuments": 17
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_outside_selected",
+                  "subdocuments": 719
+                }
+              ]
+            },
+            {
+              "@type": "YearlyFragmentCount",
+              "year": {
+                "@value": "2025",
+                "@type": "xsd:gYear"
+              },
+              "subdocuments": 84193,
+              "fragment_count": [
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZA",
+                  "subdocuments": 69565
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_ZADEC",
+                  "subdocuments": 14401
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZATD",
+                  "subdocuments": 14
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_outside_selected",
+                  "subdocuments": 213
+                }
+              ]
+            },
+            {
+              "@type": "YearlyFragmentCount",
+              "year": {
+                "@value": "2026",
+                "@type": "xsd:gYear"
+              },
+              "subdocuments": 119391,
+              "fragment_count": [
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZA",
+                  "subdocuments": 85934
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_ZADEC",
+                  "subdocuments": 32041
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_SZATD",
+                  "subdocuments": 119
+                },
+                {
+                  "@type": "FragmentClassificationCount",
+                  "fragment": "sef:fragment_outside_selected",
+                  "subdocuments": 1297
+                }
+              ]
+            }
+          ]
+        },
+        "distinct_scl_feature_combinations": 62,
+        "base_language_only_percent": {
+          "@value": "69.30",
+          "@type": "xsd:decimal"
+        },
+        "base_language_with_c_only_percent": {
+          "@value": "21.60",
+          "@type": "xsd:decimal"
+        },
+        "subdocuments_outside_sza": 75823,
+        "undecidability_associated_subdocuments": 225,
+        "undecidability_generalized_rdf_only_subdocuments": 14,
+        "outside_selected_fragment_group": [
+          {
+            "@type": "OutsideSelectedFragmentGroup",
+            "feature_combination_condition": "sef:outside_contains_o",
+            "subdocuments": 1052
+          },
+          {
+            "@type": "OutsideSelectedFragmentGroup",
+            "feature_combination_condition": "sef:outside_contains_s_and_c_without_o",
+            "subdocuments": 1651
+          },
+          {
+            "@type": "OutsideSelectedFragmentGroup",
+            "feature_combination_condition": "sef:outside_contains_c_and_t_without_s_or_o",
+            "subdocuments": 185
+          },
+          {
+            "@type": "OutsideSelectedFragmentGroup",
+            "feature_combination_condition": "sef:outside_contains_s_and_e_without_c_or_o",
+            "subdocuments": 26
           }
         ]
       },
@@ -3034,6 +4184,1987 @@
         },
         "min_count_at_least_two_occurrences": 5532,
         "max_count_at_least_one_occurrences": 622859
+      },
+      "has_generator_attribution": {
+        "@type": "GeneratorAttributionAnalysis",
+        "distinct_shape_total": 3062787,
+        "attributed_shapes": 1138750,
+        "unattributed_shapes": 1924037,
+        "attributed_share_percent": {
+          "@value": "37.18",
+          "@type": "xsd:decimal"
+        },
+        "generator_attribution": [
+          {
+            "@type": "GeneratorAttributionCount",
+            "generator": "sef:generator_qse",
+            "shapes": 617963,
+            "share_percent": {
+              "@value": "54.27",
+              "@type": "xsd:decimal"
+            }
+          },
+          {
+            "@type": "GeneratorAttributionCount",
+            "generator": "sef:generator_riskman",
+            "shapes": 281122,
+            "share_percent": {
+              "@value": "24.69",
+              "@type": "xsd:decimal"
+            }
+          },
+          {
+            "@type": "GeneratorAttributionCount",
+            "generator": "sef:generator_astrea",
+            "shapes": 158857,
+            "share_percent": {
+              "@value": "13.95",
+              "@type": "xsd:decimal"
+            }
+          },
+          {
+            "@type": "GeneratorAttributionCount",
+            "generator": "sef:generator_jsc_ld",
+            "shapes": 57502,
+            "share_percent": {
+              "@value": "5.05",
+              "@type": "xsd:decimal"
+            }
+          },
+          {
+            "@type": "GeneratorAttributionCount",
+            "generator": "sef:generator_shacl_play",
+            "shapes": 12782,
+            "share_percent": {
+              "@value": "1.12",
+              "@type": "xsd:decimal"
+            }
+          },
+          {
+            "@type": "GeneratorAttributionCount",
+            "generator": "sef:generator_shexer",
+            "shapes": 10524,
+            "share_percent": {
+              "@value": "0.92",
+              "@type": "xsd:decimal"
+            }
+          }
+        ],
+        "top_tree_attribution": {
+          "@type": "TopTreeGeneratorAttribution",
+          "tree_count": 37,
+          "distinct_shapes": 1671854,
+          "attributed_shapes": 1114257,
+          "attributed_share_percent": {
+            "@value": "66.65",
+            "@type": "xsd:decimal"
+          }
+        },
+        "temporal_analysis": {
+          "@type": "TemporalGeneratorAnalysis",
+          "dated_shape_documents": 50154,
+          "shape_documents": 50625,
+          "distinct_shape_total": 3062787,
+          "temporal_population": [
+            {
+              "@type": "TemporalShapePopulation",
+              "population_kind": "sef:population_original_dated",
+              "dated_shapes": 3028595,
+              "attributed_shapes": 1135884,
+              "yearly_shape_count": [
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2015",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 973,
+                  "attributed_shapes": 0
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2016",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 1482,
+                  "attributed_shapes": 0
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2017",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 7512,
+                  "attributed_shapes": 0
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2018",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 67374,
+                  "attributed_shapes": 0
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2019",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 27451,
+                  "attributed_shapes": 0
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2020",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 80007,
+                  "attributed_shapes": 46231,
+                  "yearly_generator_attribution": [
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_astrea",
+                      "shapes": 46231
+                    }
+                  ]
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2021",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 137271,
+                  "attributed_shapes": 41779,
+                  "yearly_generator_attribution": [
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_astrea",
+                      "shapes": 41690
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shexer",
+                      "shapes": 89
+                    }
+                  ]
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2022",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 138569,
+                  "attributed_shapes": 29598,
+                  "yearly_generator_attribution": [
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_astrea",
+                      "shapes": 502
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_jsc_ld",
+                      "shapes": 28159
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shexer",
+                      "shapes": 937
+                    }
+                  ]
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2023",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 431788,
+                  "attributed_shapes": 218041,
+                  "yearly_generator_attribution": [
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_astrea",
+                      "shapes": 1781
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_jsc_ld",
+                      "shapes": 29343
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_qse",
+                      "shapes": 186384
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shacl_play",
+                      "shapes": 323
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shexer",
+                      "shapes": 210
+                    }
+                  ]
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2024",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 374116,
+                  "attributed_shapes": 189067,
+                  "yearly_generator_attribution": [
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_astrea",
+                      "shapes": 934
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_qse",
+                      "shapes": 186996
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shacl_play",
+                      "shapes": 1112
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shexer",
+                      "shapes": 25
+                    }
+                  ]
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2025",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 736674,
+                  "attributed_shapes": 375936,
+                  "yearly_generator_attribution": [
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_astrea",
+                      "shapes": 39681
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_qse",
+                      "shapes": 55059
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_riskman",
+                      "shapes": 281122
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shacl_play",
+                      "shapes": 11
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shexer",
+                      "shapes": 63
+                    }
+                  ]
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2026",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 1025378,
+                  "attributed_shapes": 235232,
+                  "yearly_generator_attribution": [
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_astrea",
+                      "shapes": 28038
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_qse",
+                      "shapes": 186760
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shacl_play",
+                      "shapes": 11336
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shexer",
+                      "shapes": 9098
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "@type": "TemporalShapePopulation",
+              "population_kind": "sef:population_document_deduplicated",
+              "dated_shapes": 2225968,
+              "attributed_shapes": 740544,
+              "yearly_shape_count": [
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2015",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 707,
+                  "attributed_shapes": 0
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2016",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 1211,
+                  "attributed_shapes": 0
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2017",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 6232,
+                  "attributed_shapes": 0
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2018",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 63071,
+                  "attributed_shapes": 0
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2019",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 23383,
+                  "attributed_shapes": 0
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2020",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 74387,
+                  "attributed_shapes": 46231,
+                  "yearly_generator_attribution": [
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_astrea",
+                      "shapes": 46231
+                    }
+                  ]
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2021",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 125142,
+                  "attributed_shapes": 41757,
+                  "yearly_generator_attribution": [
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_astrea",
+                      "shapes": 41690
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shexer",
+                      "shapes": 67
+                    }
+                  ]
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2022",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 110296,
+                  "attributed_shapes": 29599,
+                  "yearly_generator_attribution": [
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_astrea",
+                      "shapes": 502
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_jsc_ld",
+                      "shapes": 28159
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shexer",
+                      "shapes": 938
+                    }
+                  ]
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2023",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 357657,
+                  "attributed_shapes": 217488,
+                  "yearly_generator_attribution": [
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_astrea",
+                      "shapes": 1781
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_jsc_ld",
+                      "shapes": 28847
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_qse",
+                      "shapes": 186326
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shacl_play",
+                      "shapes": 323
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shexer",
+                      "shapes": 211
+                    }
+                  ]
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2024",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 197722,
+                  "attributed_shapes": 51862,
+                  "yearly_generator_attribution": [
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_astrea",
+                      "shapes": 913
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_qse",
+                      "shapes": 50166
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shacl_play",
+                      "shapes": 758
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shexer",
+                      "shapes": 25
+                    }
+                  ]
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2025",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 505409,
+                  "attributed_shapes": 186492,
+                  "yearly_generator_attribution": [
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_astrea",
+                      "shapes": 39663
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_qse",
+                      "shapes": 6179
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_riskman",
+                      "shapes": 140576
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shacl_play",
+                      "shapes": 11
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shexer",
+                      "shapes": 63
+                    }
+                  ]
+                },
+                {
+                  "@type": "YearlyShapeCount",
+                  "year": {
+                    "@value": "2026",
+                    "@type": "xsd:gYear"
+                  },
+                  "shapes": 760751,
+                  "attributed_shapes": 167115,
+                  "yearly_generator_attribution": [
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_astrea",
+                      "shapes": 28038
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_qse",
+                      "shapes": 119747
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shacl_play",
+                      "shapes": 11336
+                    },
+                    {
+                      "@type": "YearlyGeneratorAttributionCount",
+                      "generator": "sef:generator_shexer",
+                      "shapes": 7994
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        },
+        "feature_usage_analysis": {
+          "@type": "GeneratorFeatureUsageAnalysis",
+          "feature_usage_population": [
+            {
+              "@type": "FeatureUsagePopulation",
+              "population_kind": "sef:population_original",
+              "distinct_shape_total": 3062787,
+              "feature_usage_group": [
+                {
+                  "@type": "FeatureUsageGroup",
+                  "attribution_group": "sef:generator_astrea",
+                  "shapes": 158857,
+                  "feature_usage": [
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:and",
+                      "shapes": 81
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:class",
+                      "shapes": 27421
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:datatype",
+                      "shapes": 15922
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:disjoint",
+                      "shapes": 57
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:equals",
+                      "shapes": 7819
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:hasValue",
+                      "shapes": 986
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:in",
+                      "shapes": 27
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxCount",
+                      "shapes": 7330
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxInclusive",
+                      "shapes": 1089
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxLength",
+                      "shapes": 119
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minCount",
+                      "shapes": 2375
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minInclusive",
+                      "shapes": 1876
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minLength",
+                      "shapes": 1
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:node",
+                      "shapes": 6
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:nodeKind",
+                      "shapes": 156008
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:not",
+                      "shapes": 2805
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:or",
+                      "shapes": 968
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:path",
+                      "shapes": 81002
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:pattern",
+                      "shapes": 11528
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:property",
+                      "shapes": 21507
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedMaxCount",
+                      "shapes": 1945
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedMinCount",
+                      "shapes": 1475
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedValueShape",
+                      "shapes": 2425
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetClass",
+                      "shapes": 73245
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetSubjectsOf",
+                      "shapes": 2
+                    }
+                  ]
+                },
+                {
+                  "@type": "FeatureUsageGroup",
+                  "attribution_group": "sef:generator_jsc_ld",
+                  "shapes": 57502,
+                  "feature_usage": [
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:datatype",
+                      "shapes": 48024
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:hasValue",
+                      "shapes": 52
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:in",
+                      "shapes": 2774
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxCount",
+                      "shapes": 7471
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxInclusive",
+                      "shapes": 250
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxLength",
+                      "shapes": 1030
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minCount",
+                      "shapes": 7516
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minExclusive",
+                      "shapes": 20
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minInclusive",
+                      "shapes": 1464
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minLength",
+                      "shapes": 482
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:or",
+                      "shapes": 506
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:path",
+                      "shapes": 55629
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:pattern",
+                      "shapes": 4426
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:property",
+                      "shapes": 787
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetClass",
+                      "shapes": 807
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:xone",
+                      "shapes": 23
+                    }
+                  ]
+                },
+                {
+                  "@type": "FeatureUsageGroup",
+                  "attribution_group": "sef:generator_qse",
+                  "shapes": 617963,
+                  "feature_usage": [
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:class",
+                      "shapes": 491193
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:closed",
+                      "shapes": 1278
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:datatype",
+                      "shapes": 66653
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:hasValue",
+                      "shapes": 179
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:in",
+                      "shapes": 3959
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxCount",
+                      "shapes": 9107
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minCount",
+                      "shapes": 15127
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:node",
+                      "shapes": 12129
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:nodeKind",
+                      "shapes": 8972
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:or",
+                      "shapes": 36923
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:path",
+                      "shapes": 140339
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:pattern",
+                      "shapes": 221
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:property",
+                      "shapes": 4872
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetClass",
+                      "shapes": 4626
+                    }
+                  ]
+                },
+                {
+                  "@type": "FeatureUsageGroup",
+                  "attribution_group": "sef:generator_riskman",
+                  "shapes": 281122,
+                  "feature_usage": [
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:and",
+                      "shapes": 40948
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:class",
+                      "shapes": 81896
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:node",
+                      "shapes": 20474
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:not",
+                      "shapes": 20474
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:or",
+                      "shapes": 14960
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:path",
+                      "shapes": 102370
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:property",
+                      "shapes": 61422
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedMinCount",
+                      "shapes": 40948
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedValueShape",
+                      "shapes": 40948
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetClass",
+                      "shapes": 14960
+                    }
+                  ]
+                },
+                {
+                  "@type": "FeatureUsageGroup",
+                  "attribution_group": "sef:generator_shacl_play",
+                  "shapes": 12782,
+                  "feature_usage": [
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:class",
+                      "shapes": 8223
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:datatype",
+                      "shapes": 2425
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:hasValue",
+                      "shapes": 305
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:in",
+                      "shapes": 276
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:languageIn",
+                      "shapes": 297
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxCount",
+                      "shapes": 2008
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minCount",
+                      "shapes": 1477
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:nodeKind",
+                      "shapes": 3943
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:or",
+                      "shapes": 1567
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:path",
+                      "shapes": 3506
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:property",
+                      "shapes": 297
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetClass",
+                      "shapes": 301
+                    }
+                  ]
+                },
+                {
+                  "@type": "FeatureUsageGroup",
+                  "attribution_group": "sef:generator_shexer",
+                  "shapes": 10524,
+                  "feature_usage": [
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:datatype",
+                      "shapes": 74
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:hasValue",
+                      "shapes": 16
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:in",
+                      "shapes": 3935
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxCount",
+                      "shapes": 7741
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minCount",
+                      "shapes": 5944
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:node",
+                      "shapes": 2130
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:nodeKind",
+                      "shapes": 1139
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:or",
+                      "shapes": 10
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:path",
+                      "shapes": 10149
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:pattern",
+                      "shapes": 20
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:property",
+                      "shapes": 365
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetClass",
+                      "shapes": 354
+                    }
+                  ]
+                },
+                {
+                  "@type": "FeatureUsageGroup",
+                  "attribution_group": "sef:attribution_remaining",
+                  "shapes": 1924037,
+                  "feature_usage": [
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:and",
+                      "shapes": 15051
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:class",
+                      "shapes": 438713
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:closed",
+                      "shapes": 29267
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:datatype",
+                      "shapes": 397861
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:disjoint",
+                      "shapes": 834
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:equals",
+                      "shapes": 986
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:flags",
+                      "shapes": 19944
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:hasValue",
+                      "shapes": 67804
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:ignoredProperties",
+                      "shapes": 14776
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:in",
+                      "shapes": 51050
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:languageIn",
+                      "shapes": 2236
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:lessThan",
+                      "shapes": 1443
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:lessThanOrEquals",
+                      "shapes": 575
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxCount",
+                      "shapes": 486580
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxExclusive",
+                      "shapes": 1105
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxInclusive",
+                      "shapes": 13752
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxLength",
+                      "shapes": 10968
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minCount",
+                      "shapes": 410588
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minExclusive",
+                      "shapes": 3897
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minInclusive",
+                      "shapes": 23557
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minLength",
+                      "shapes": 7758
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:node",
+                      "shapes": 82349
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:nodeKind",
+                      "shapes": 378003
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:not",
+                      "shapes": 6422
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:or",
+                      "shapes": 61885
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:path",
+                      "shapes": 1275136
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:pattern",
+                      "shapes": 50373
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:property",
+                      "shapes": 238232
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedMaxCount",
+                      "shapes": 12650
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedMinCount",
+                      "shapes": 23540
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedValueShape",
+                      "shapes": 32821
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedValueShapesDisjoint",
+                      "shapes": 2227
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:target",
+                      "shapes": 17495
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetClass",
+                      "shapes": 240207
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetNode",
+                      "shapes": 10256
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetObjectsOf",
+                      "shapes": 9139
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetSubjectsOf",
+                      "shapes": 11860
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:uniqueLang",
+                      "shapes": 3767
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:xone",
+                      "shapes": 3445
+                    }
+                  ]
+                }
+              ]
+            },
+            {
+              "@type": "FeatureUsagePopulation",
+              "population_kind": "sef:population_document_deduplicated",
+              "distinct_shape_total": 2225968,
+              "feature_usage_group": [
+                {
+                  "@type": "FeatureUsageGroup",
+                  "attribution_group": "sef:generator_astrea",
+                  "shapes": 158818,
+                  "feature_usage": [
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:and",
+                      "shapes": 81
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:class",
+                      "shapes": 27413
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:datatype",
+                      "shapes": 15907
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:disjoint",
+                      "shapes": 57
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:equals",
+                      "shapes": 7819
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:hasValue",
+                      "shapes": 986
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:in",
+                      "shapes": 27
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxCount",
+                      "shapes": 7330
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxInclusive",
+                      "shapes": 1089
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxLength",
+                      "shapes": 119
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minCount",
+                      "shapes": 2375
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minInclusive",
+                      "shapes": 1876
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minLength",
+                      "shapes": 1
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:node",
+                      "shapes": 6
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:nodeKind",
+                      "shapes": 155969
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:not",
+                      "shapes": 2805
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:or",
+                      "shapes": 968
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:path",
+                      "shapes": 80973
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:pattern",
+                      "shapes": 11513
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:property",
+                      "shapes": 21500
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedMaxCount",
+                      "shapes": 1945
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedMinCount",
+                      "shapes": 1475
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedValueShape",
+                      "shapes": 2425
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetClass",
+                      "shapes": 73235
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetSubjectsOf",
+                      "shapes": 2
+                    }
+                  ]
+                },
+                {
+                  "@type": "FeatureUsageGroup",
+                  "attribution_group": "sef:generator_jsc_ld",
+                  "shapes": 57006,
+                  "feature_usage": [
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:datatype",
+                      "shapes": 47696
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:hasValue",
+                      "shapes": 27
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:in",
+                      "shapes": 2741
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxCount",
+                      "shapes": 7247
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxInclusive",
+                      "shapes": 234
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxLength",
+                      "shapes": 1030
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minCount",
+                      "shapes": 7270
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minExclusive",
+                      "shapes": 20
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minInclusive",
+                      "shapes": 1332
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minLength",
+                      "shapes": 482
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:or",
+                      "shapes": 506
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:path",
+                      "shapes": 55183
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:pattern",
+                      "shapes": 4414
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:property",
+                      "shapes": 751
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetClass",
+                      "shapes": 769
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:xone",
+                      "shapes": 23
+                    }
+                  ]
+                },
+                {
+                  "@type": "FeatureUsageGroup",
+                  "attribution_group": "sef:generator_qse",
+                  "shapes": 362418,
+                  "feature_usage": [
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:class",
+                      "shapes": 278754
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:closed",
+                      "shapes": 852
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:datatype",
+                      "shapes": 42609
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:hasValue",
+                      "shapes": 96
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:in",
+                      "shapes": 2627
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxCount",
+                      "shapes": 5179
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minCount",
+                      "shapes": 10601
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:node",
+                      "shapes": 7810
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:nodeKind",
+                      "shapes": 3951
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:or",
+                      "shapes": 26162
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:path",
+                      "shapes": 91007
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:pattern",
+                      "shapes": 75
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:property",
+                      "shapes": 3299
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetClass",
+                      "shapes": 3216
+                    }
+                  ]
+                },
+                {
+                  "@type": "FeatureUsageGroup",
+                  "attribution_group": "sef:generator_riskman",
+                  "shapes": 140576,
+                  "feature_usage": [
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:and",
+                      "shapes": 20476
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:class",
+                      "shapes": 40952
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:node",
+                      "shapes": 10238
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:not",
+                      "shapes": 10238
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:or",
+                      "shapes": 7482
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:path",
+                      "shapes": 51190
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:property",
+                      "shapes": 30714
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedMinCount",
+                      "shapes": 20476
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedValueShape",
+                      "shapes": 20476
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetClass",
+                      "shapes": 7482
+                    }
+                  ]
+                },
+                {
+                  "@type": "FeatureUsageGroup",
+                  "attribution_group": "sef:generator_shacl_play",
+                  "shapes": 12428,
+                  "feature_usage": [
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:class",
+                      "shapes": 8200
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:datatype",
+                      "shapes": 2233
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:hasValue",
+                      "shapes": 305
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:in",
+                      "shapes": 276
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:languageIn",
+                      "shapes": 297
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxCount",
+                      "shapes": 1970
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minCount",
+                      "shapes": 1451
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:nodeKind",
+                      "shapes": 3776
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:or",
+                      "shapes": 1474
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:path",
+                      "shapes": 3417
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:property",
+                      "shapes": 288
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetClass",
+                      "shapes": 292
+                    }
+                  ]
+                },
+                {
+                  "@type": "FeatureUsageGroup",
+                  "attribution_group": "sef:generator_shexer",
+                  "shapes": 9298,
+                  "feature_usage": [
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:datatype",
+                      "shapes": 55
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:hasValue",
+                      "shapes": 8
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:in",
+                      "shapes": 3613
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxCount",
+                      "shapes": 7063
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minCount",
+                      "shapes": 5376
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:node",
+                      "shapes": 2079
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:nodeKind",
+                      "shapes": 849
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:or",
+                      "shapes": 10
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:path",
+                      "shapes": 8954
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:pattern",
+                      "shapes": 20
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:property",
+                      "shapes": 334
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetClass",
+                      "shapes": 323
+                    }
+                  ]
+                },
+                {
+                  "@type": "FeatureUsageGroup",
+                  "attribution_group": "sef:attribution_remaining",
+                  "shapes": 1485424,
+                  "feature_usage": [
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:and",
+                      "shapes": 14547
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:class",
+                      "shapes": 347719
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:closed",
+                      "shapes": 25248
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:datatype",
+                      "shapes": 296742
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:disjoint",
+                      "shapes": 548
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:equals",
+                      "shapes": 699
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:flags",
+                      "shapes": 19430
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:hasValue",
+                      "shapes": 52770
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:ignoredProperties",
+                      "shapes": 12912
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:in",
+                      "shapes": 41847
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:languageIn",
+                      "shapes": 1784
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:lessThan",
+                      "shapes": 901
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:lessThanOrEquals",
+                      "shapes": 363
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxCount",
+                      "shapes": 365182
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxExclusive",
+                      "shapes": 814
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxInclusive",
+                      "shapes": 9650
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:maxLength",
+                      "shapes": 10165
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minCount",
+                      "shapes": 332376
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minExclusive",
+                      "shapes": 2777
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minInclusive",
+                      "shapes": 16905
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:minLength",
+                      "shapes": 6449
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:node",
+                      "shapes": 62339
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:nodeKind",
+                      "shapes": 320878
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:not",
+                      "shapes": 4632
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:or",
+                      "shapes": 43834
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:path",
+                      "shapes": 968086
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:pattern",
+                      "shapes": 45438
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:property",
+                      "shapes": 192161
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedMaxCount",
+                      "shapes": 11777
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedMinCount",
+                      "shapes": 19132
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedValueShape",
+                      "shapes": 28160
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:qualifiedValueShapesDisjoint",
+                      "shapes": 1627
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:target",
+                      "shapes": 17150
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetClass",
+                      "shapes": 218269
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetNode",
+                      "shapes": 5636
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetObjectsOf",
+                      "shapes": 7992
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:targetSubjectsOf",
+                      "shapes": 9961
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:uniqueLang",
+                      "shapes": 3129
+                    },
+                    {
+                      "@type": "FeatureUsageCount",
+                      "feature": "sh:xone",
+                      "shapes": 2738
+                    }
+                  ]
+                }
+              ]
+            }
+          ]
+        }
       }
     },
     {
@@ -3698,6 +6829,216 @@
         "@language": "en"
       },
       "inScheme": "sef:FragmentScheme"
+    },
+    {
+      "@id": "sef:ShapeGeneratorScheme",
+      "@type": "ConceptScheme",
+      "prefLabel": {
+        "@value": "Shape generator scheme",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "sef:generator_qse",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "QSE",
+        "@language": "en"
+      },
+      "inScheme": "sef:ShapeGeneratorScheme"
+    },
+    {
+      "@id": "sef:generator_riskman",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Riskman",
+        "@language": "en"
+      },
+      "inScheme": "sef:ShapeGeneratorScheme"
+    },
+    {
+      "@id": "sef:generator_astrea",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Astrea",
+        "@language": "en"
+      },
+      "inScheme": "sef:ShapeGeneratorScheme"
+    },
+    {
+      "@id": "sef:generator_jsc_ld",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "JSC-LD",
+        "@language": "en"
+      },
+      "inScheme": "sef:ShapeGeneratorScheme"
+    },
+    {
+      "@id": "sef:generator_shacl_play",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "SHACL Play",
+        "@language": "en"
+      },
+      "inScheme": "sef:ShapeGeneratorScheme"
+    },
+    {
+      "@id": "sef:generator_shexer",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "sheXer",
+        "@language": "en"
+      },
+      "inScheme": "sef:ShapeGeneratorScheme"
+    },
+    {
+      "@id": "sef:TemporalPopulationScheme",
+      "@type": "ConceptScheme",
+      "prefLabel": {
+        "@value": "Temporal population scheme",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "sef:population_original_dated",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Original dated population",
+        "@language": "en"
+      },
+      "inScheme": "sef:TemporalPopulationScheme"
+    },
+    {
+      "@id": "sef:population_document_deduplicated",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Document-deduplicated dated population",
+        "@language": "en"
+      },
+      "inScheme": "sef:TemporalPopulationScheme"
+    },
+    {
+      "@id": "sef:FeatureUsagePopulationScheme",
+      "@type": "ConceptScheme",
+      "prefLabel": {
+        "@value": "Feature usage population scheme",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "sef:population_original",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Original population",
+        "@language": "en"
+      },
+      "inScheme": "sef:FeatureUsagePopulationScheme"
+    },
+    {
+      "@id": "sef:AttributionGroupScheme",
+      "@type": "ConceptScheme",
+      "prefLabel": {
+        "@value": "Attribution group scheme",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "sef:attribution_remaining",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Remaining",
+        "@language": "en"
+      },
+      "inScheme": "sef:AttributionGroupScheme"
+    },
+    {
+      "@id": "sef:attribution_mixed",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Mixed",
+        "@language": "en"
+      },
+      "inScheme": "sef:AttributionGroupScheme"
+    },
+    {
+      "@id": "sef:attribution_unattributed",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Unattributed",
+        "@language": "en"
+      },
+      "inScheme": "sef:AttributionGroupScheme"
+    },
+    {
+      "@id": "sef:FragmentPopulationScheme",
+      "@type": "ConceptScheme",
+      "prefLabel": {
+        "@value": "Fragment population scheme",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "sef:population_fragment_original",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Original fragment population",
+        "@language": "en"
+      },
+      "inScheme": "sef:FragmentPopulationScheme"
+    },
+    {
+      "@id": "sef:population_component_deduplicated",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Component-deduplicated fragment population",
+        "@language": "en"
+      },
+      "inScheme": "sef:FragmentPopulationScheme"
+    },
+    {
+      "@id": "sef:OutsideFragmentConditionScheme",
+      "@type": "ConceptScheme",
+      "prefLabel": {
+        "@value": "Outside selected fragment condition scheme",
+        "@language": "en"
+      }
+    },
+    {
+      "@id": "sef:outside_contains_o",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Contains O",
+        "@language": "en"
+      },
+      "inScheme": "sef:OutsideFragmentConditionScheme"
+    },
+    {
+      "@id": "sef:outside_contains_s_and_c_without_o",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Contains S and C, without O",
+        "@language": "en"
+      },
+      "inScheme": "sef:OutsideFragmentConditionScheme"
+    },
+    {
+      "@id": "sef:outside_contains_c_and_t_without_s_or_o",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Contains C and T, without S or O",
+        "@language": "en"
+      },
+      "inScheme": "sef:OutsideFragmentConditionScheme"
+    },
+    {
+      "@id": "sef:outside_contains_s_and_e_without_c_or_o",
+      "@type": "Concept",
+      "prefLabel": {
+        "@value": "Contains S and E, without C or O",
+        "@language": "en"
+      },
+      "inScheme": "sef:OutsideFragmentConditionScheme"
     }
   ]
 }

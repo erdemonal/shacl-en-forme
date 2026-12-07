@@ -323,6 +323,8 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
                 <a href="https://w3id.org/shacl-en-forme/vocab/index.rdf">RDF/XML</a>,
                 <a href="https://w3id.org/shacl-en-forme/vocab/index.jsonld">JSON-LD</a>
             </dd>
+            <dt>SPARQL Explorer:</dt>
+            <dd><a href="explorer/">Query the dataset</a></dd>
         </dl>
         <hr title="Separator for header">
     </div>
@@ -333,7 +335,8 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
         <ol class="toc"><li class="tocline"><a href="#introduction">Introduction</a></li>
 <li class="tocline"><a href="#usage-in-practice"><span class="secno">1 </span>Usage in Practice</a>
 <ol class="toc"><li class="tocline"><a href="#dataset-and-coverage"><span class="secno">1.1 </span>Dataset and Coverage</a></li>
-<li class="tocline"><a href="#shape-distribution"><span class="secno">1.2 </span>Shape Distribution</a></li>
+<li class="tocline"><a href="#shape-distribution"><span class="secno">1.2 </span>Shape Distribution</a>
+<ol class="toc"><li class="tocline"><a href="#shape-generation-and-document-reuse"><span class="secno">1.2.1 </span>Shape Generation and Document Reuse</a></li></ol></li>
 <li class="tocline"><a href="#ontology-alignment"><span class="secno">1.3 </span>SHACL and Ontology Usage</a>
 <ol class="toc"><li class="tocline"><a href="#shacl-references-to-ontology-terms"><span class="secno">1.3.1 </span>Class and Property Declarations for SHACL Terms</a></li>
 <li class="tocline"><a href="#ontology-terms-shared-across-documents"><span class="secno">1.3.2 </span>Class and Property Declarations in Other RDF Documents</a></li>
@@ -400,40 +403,21 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
                 A Git tree represents a snapshot of repository contents. Multiple GitHub repositories may reference the same tree. The analysis uses distinct Git trees to avoid counting identical repository snapshots more than once.
             </p>
             <p>
-                Repositories were discovered on 7&nbsp;October&nbsp;2026 using 210 code search queries, together with repository search. Repository verification used parsed Resource Description Framework (RDF) graphs. A repository qualified if a graph contained a SHACL shape declaration, a Core target or constraint predicate, a property path declaration, or a SHACL-SPARQL constraint associated with a shape. After excluding forks and Git trees without extracted SHACL shape documents, the final dataset contains 3,675 repositories representing 3,657 distinct Git trees.
+                Repositories were discovered on 7&nbsp;October&nbsp;2026 through 210 code search and 42 repository search executions on GitHub, yielding 15,075 distinct candidate repositories. The complete list of search queries is available in the <a href="https://github.com/erdemonal/shacl-en-forme/tree/main/supplementary/discovery">supplementary materials</a>.
             </p>
             <p>
-                Among 550,508 files identified for RDF processing, 548,135 were successfully parsed.
+                Repository verification used parsed Resource Description Framework (RDF) graphs. A repository qualified if a graph contained a SHACL shape declaration, a Core target or constraint predicate, a property path declaration, or a SHACL-SPARQL constraint associated with a shape. Of the 7,569 verified repositories, 3,677 were non-fork repositories representing 3,659 distinct Git trees.
             </p>
             <p>
-                A file is counted as a SHACL shape document if it contains at least one SHACL shape. Files containing only annotations or validation reports are not counted.
+                During extraction, one Git tree could not be retrieved and another contained no RDF files. The final dataset contains 3,675 repositories representing 3,657 distinct Git trees, each with at least one SHACL shape document. The dataset reflects repository contents as of 11&nbsp;October&nbsp;2026.
             </p>
-            <table class="data coverage-counts" style="table-layout:fixed;width:100%">
-                <colgroup>
-                    <col style="width:75%">
-                    <col style="width:25%">
-                </colgroup>
-                <thead>
-                    <tr>
-                        <th>Measurement</th>
-                        <th>Count</th>
-                    </tr>
-                </thead>
-                <tbody>
-                    <tr>
-                        <th scope="row">Analyzed Git trees</th>
-                        <td>3,657</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Shape documents</th>
-                        <td>50,625</td>
-                    </tr>
-                    <tr>
-                        <th scope="row">Parsed RDF files</th>
-                        <td>548,135</td>
-                    </tr>
-                </tbody>
-            </table>
+            <p>
+                Among 550,508 files identified for RDF processing, 548,135 were successfully parsed. A file is counted as a SHACL shape document if it contains at least one SHACL shape. Files containing only annotations or validation reports are not counted.
+            </p>
+            <figure id="fig-dataset-construction">
+                <img src="images/dataset-construction.svg" alt="Dataset construction stages">
+                <figcaption>Figure 1. Dataset construction stages.</figcaption>
+            </figure>
         </section>
 
         <section id="shape-distribution">
@@ -474,11 +458,71 @@ github.com style (c) Vasily Polovnyov <vast@whiteants.net>
                 </tbody>
             </table>
             <p>
-                The 37 Git trees with the most shapes contain 54.59% of all shapes in the dataset. Several of these trees contained large collections of shapes generated from RDF instance data using Quality Shapes Extraction (QSE) and sheXer, from ontologies using Astrea, and from JSON Schema using JSON Schema for Linked Data (JSC-LD). DBpedia shapes generated using QSE were also reused in three Git trees for research experiments.
+                More than half of all distinct shapes in the dataset were found in just 37 Git trees. Because a few large collections can dominate occurrence counts, later sections report Git tree prevalence alongside occurrences.
             </p>
-            <p>
-                Because a few large collections can dominate occurrence counts, later sections report Git tree prevalence alongside occurrences.
-            </p>
+
+            <section id="shape-generation-and-document-reuse">
+                <h4 id="x1.2.1-shape-generation-and-document-reuse"><span class="secno">1.2.1 </span>Shape Generation and Document Reuse
+                </h4>
+                <h5 class="research-question">How does automatic shape generation influence the distribution of SHACL shapes?</h5>
+                <p>
+                    Automatic shape generation helps explain why shapes are concentrated in a small number of Git trees. The analysis identified 1,138,750 shapes attributed to six generators, representing 37.18% of all distinct shapes. Almost all of these shapes were found in the 37 Git trees with the largest collections, where they represented 66.65% of the shapes. Shapes that could not be attributed to any of the generators were not assumed to have been written manually.
+                </p>
+                <table class="data">
+                    <thead>
+                        <tr>
+                            <th>Generator</th>
+                            <th>Attributed shapes</th>
+                            <th>Share of attributed shapes</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        <tr>
+                            <th scope="row">QSE</th>
+                            <td>617,963</td>
+                            <td>54.27%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Riskman</th>
+                            <td>281,122</td>
+                            <td>24.69%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">Astrea</th>
+                            <td>158,857</td>
+                            <td>13.95%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">JSC-LD</th>
+                            <td>57,502</td>
+                            <td>5.05%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">SHACL Play</th>
+                            <td>12,782</td>
+                            <td>1.12%</td>
+                        </tr>
+                        <tr>
+                            <th scope="row">sheXer</th>
+                            <td>10,524</td>
+                            <td>0.92%</td>
+                        </tr>
+                    </tbody>
+                </table>
+                <p>
+                    QSE and Riskman together represent nearly four fifths of the shapes in the table. Their predominance partly reflects the reuse of large shape collections across Git trees. DBpedia shapes generated using QSE were found in three Git trees used for research experiments. Similarly, two Git trees contained largely identical collections of Riskman constraints.
+                </p>
+                <p>
+                    Git commit histories were used to determine when the current contents of shape documents first appeared in their repositories. Dates were obtained for 98.88% of all distinct shapes. These dates do not correspond to the dates of shape generation. To assess the effect of document reuse, the annual proportions were also calculated using the earliest dated copy of each distinct document content.
+                </p>
+                <figure id="fig-temporal-generator-attribution">
+                    <img src="images/temporal-generator-attribution.svg" alt="Annual distribution of shapes by generator and their share among dated shapes before and after document deduplication">
+                    <figcaption>Figure 2. Annual distribution of shapes by generator and their share among dated shapes before and after document deduplication.</figcaption>
+                </figure>
+                <p>
+                    Most of the shapes attributed to generators in 2023 and 2024 came from QSE, while Riskman was the main contributor in 2025. The proportion of shapes attributed to generators varied across years without a steady increase. After controlling for repeated document contents, this proportion decreased from 50.5% to 26.2% in 2024 and from 51.0% to 36.9% in 2025.
+                </p>
+            </section>
         </section>
 
         <section id="ontology-alignment">
@@ -883,7 +927,36 @@ ex:ErdosConnectionShape a sh:NodeShape ;
                 Most subdocuments fall under SZA, followed by ZADEC. In total, 99.06% of the analyzed subdocuments belonged to at least one of the three selected decidable fragments. The complexity results concern the satisfiability problems of the fragments, not the running time of individual subdocuments. Falling outside the three selected fragments does not mean that a subdocument is undecidable. The results describe connected groups of shapes rather than entire SHACL documents.
             </p>
             <p>
-                Independently of exclusive assignment, 75.56% of the classified subdocuments belong to SZA and 92.92% belong to ZADEC. Overall, 90.89% of the subdocuments use only the base language or the base language with feature&nbsp;C. Among the subdocuments outside SZA, 88.37% use C as their only additional feature.
+                When considered independently, SZA covered 75.56% of the subdocuments, ZADEC covered 92.92%, and SZATD covered 75.72%. A subdocument may belong to more than one fragment, so these percentages do not sum to 100%.
+            </p>
+            <p>
+                The analysis identified 62 combinations of the eight SCL features, but 90.89% of the subdocuments used only two of these combinations. The base language alone covered 69.30% of the subdocuments, and another 21.60% used only feature&nbsp;C in addition to the base language. Feature&nbsp;C was the only additional feature used in 88.37% of the 75,823 subdocuments outside SZA. All of these subdocuments belonged to ZADEC.
+            </p>
+            <p>
+                The three selected fragments did not cover 2,914 subdocuments. The two most common reasons were the use of feature&nbsp;O and the combination of S and C without O, observed in 1,052 and 1,651 subdocuments, respectively. The remaining subdocuments combined C and T without S or O in 185 cases and S and E without C or O in 26 cases. The feature sets of 225 subdocuments included at least one of the combinations shown to lead to undecidability in <a href="https://arxiv.org/abs/2108.13063">Theorem&nbsp;14</a>, including 14 subdocuments associated only with fragments for which the undecidability results apply to generalized RDF.
+            </p>
+            <p>
+                The distribution across decidable fragments also varied among generators.
+            </p>
+            <figure id="fig-fragment-by-attribution">
+                <img src="images/fragment-by-attribution.svg" alt="Exclusive fragment classification by attribution group">
+                <figcaption>Figure 3. Exclusive fragment classification by attribution group. Remaining includes mixed and unattributed subdocuments.</figcaption>
+            </figure>
+            <p>
+                Almost all subdocuments attributed to Astrea and QSE belonged to SZA, as did all Riskman subdocuments. For sheXer, 106 of the 107 subdocuments were classified under ZADEC, and one fell outside the three selected fragments. This distribution is consistent with the frequent use of cardinality constraints in sheXer shapes.
+            </p>
+            <p>
+                After controlling for repeated document contents, 257,165 subdocuments remained. The proportion classified under SZA decreased from 75.56% to 73.19%, while the differences between generators remained similar.
+            </p>
+            <p>
+                Dates could be assigned to 307,909 subdocuments, representing 99.25% of those included in the fragment classification.
+            </p>
+            <figure id="fig-fragment-annual">
+                <img src="images/fragment-annual.svg" alt="Annual distribution of SHACL subdocuments under the exclusive fragment classification">
+                <figcaption>Figure 4. Annual distribution of SHACL subdocuments under the exclusive fragment classification.</figcaption>
+            </figure>
+            <p>
+                The proportion of subdocuments classified under SZA varied over time, ranging from 45.43% in 2022 to 90.34% in 2021.
             </p>
         </section>
 
@@ -1246,10 +1319,20 @@ ex:ErdosConnectionShape a sh:NodeShape ;
         </p>
         <figure id="fig-core-constraints">
             <img src="images/core-constraints.svg" alt="The ten most frequent SHACL Core constraint parameters by occurrence count and Git tree prevalence">
-            <figcaption>Figure 1. The ten most frequent SHACL Core constraint parameters by occurrence count and Git tree prevalence.</figcaption>
+            <figcaption>Figure 5. The ten most frequent SHACL Core constraint parameters by occurrence count and Git tree prevalence.</figcaption>
         </figure>
         <p>
             <code>sh:property</code> ranks first by both measures. <code>sh:class</code> occurs more often than <code>sh:datatype</code>, but <code>sh:datatype</code> appears in more Git trees. Likewise, <code>sh:maxCount</code> occurs more often than <code>sh:minCount</code>, but <code>sh:minCount</code> appears in more Git trees.
+        </p>
+        <p>
+            The distribution of constraint parameters also differed between shapes attributed to generators and the remaining shapes. For example, <code>sh:class</code> appeared on 53.46% of the attributed shapes compared with 22.80% of the remaining shapes.
+        </p>
+        <figure id="fig-generator-constraint-usage">
+            <img src="images/generator-constraint-usage.svg" alt="Percentage of shapes using each constraint parameter by attribution group">
+            <figcaption>Figure 6. Percentage of shapes using each constraint parameter by attribution group.</figcaption>
+        </figure>
+        <p>
+            The parameter <code>sh:class</code> appeared on 79.49% of QSE shapes. Nearly all Astrea shapes used <code>sh:nodeKind</code>, and 83.52% of JSC-LD shapes used <code>sh:datatype</code>. Among the six generators, sheXer had the highest proportions of shapes using <code>sh:maxCount</code> and <code>sh:minCount</code>, at 73.56% and 56.48%, respectively. These differences persisted after controlling for repeated document contents.
         </p>
 
         <section id="core-components-value-type">
@@ -1637,7 +1720,7 @@ ex:ErdosConnectionShape a sh:NodeShape ;
             </p>
             <figure id="fig-sparql-constructs">
                 <img src="images/sparql-constructs.svg" alt="Prevalence of SPARQL constructs in Git trees with parsed SELECT queries">
-                <figcaption>Figure 2. Prevalence of SPARQL constructs in Git trees with parsed SELECT queries.</figcaption>
+                <figcaption>Figure 7. Prevalence of SPARQL constructs in Git trees with parsed SELECT queries.</figcaption>
             </figure>
             <p>
                 <code>FILTER</code> was the most widespread construct, appearing in 965 trees, followed by <code>NOT EXISTS</code> in 692. Queries in 47 trees used <code>MINUS</code>, which SHACL&nbsp;1.0 <a href="https://www.w3.org/TR/shacl/#pre-binding">prohibits</a> in SPARQL-based constraints. The 61 constraint references containing <code>MINUS</code> corresponded to only three distinct normalized SELECT queries. One of these was a W3C negative test query that appeared 59 times across 46 Git trees.

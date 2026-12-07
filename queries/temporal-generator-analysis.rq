@@ -1,0 +1,24 @@
+PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?population_label ?year ?shapes ?attributed_shapes ?attributed_share_percent ?dated_shapes ?population_attributed_shapes ?dated_shape_documents ?shape_documents ?distinct_shape_total
+WHERE {
+  ?dataset a sef:AnalysisResults ;
+           sef:has_generator_attribution ?ga .
+  ?ga sef:temporal_analysis ?analysis .
+  ?analysis sef:dated_shape_documents ?dated_shape_documents ;
+            sef:shape_documents ?shape_documents ;
+            sef:distinct_shape_total ?distinct_shape_total ;
+            sef:temporal_population ?population .
+  ?population sef:population_kind ?kind ;
+              sef:dated_shapes ?dated_shapes ;
+              sef:attributed_shapes ?population_attributed_shapes ;
+              sef:yearly_shape_count ?row .
+  ?kind skos:prefLabel ?population_label .
+  FILTER (lang(?population_label) = "en" || lang(?population_label) = "")
+  ?row sef:year ?year ;
+       sef:shapes ?shapes ;
+       sef:attributed_shapes ?attributed_shapes .
+  BIND ( (?attributed_shapes * 100.0) / ?shapes AS ?attributed_share_percent )
+}
+ORDER BY ?population_label ?year

@@ -5,7 +5,9 @@
   "license": "CC-BY-4.0",
   "scripts": {
     "query": "node scripts/run-queries.mjs",
-    "test": "node scripts/run-queries.mjs --strict"
+    "test": "node scripts/run-queries.mjs --strict",
+    "explorer:examples": "node scripts/generate-explorer-examples.mjs",
+    "explorer:serve": "node scripts/serve-docs.mjs"
   },
   "devDependencies": {
     "@comunica/query-sparql": "^5.4.1",

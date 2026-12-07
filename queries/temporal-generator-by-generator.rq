@@ -1,0 +1,23 @@
+PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?population_label ?year ?generator_label ?shapes ?year_shapes ?year_attributed_shapes
+WHERE {
+  ?dataset a sef:AnalysisResults ;
+           sef:has_generator_attribution ?ga .
+  ?ga sef:temporal_analysis ?analysis .
+  ?analysis sef:temporal_population ?population .
+  ?population sef:population_kind ?kind ;
+              sef:yearly_shape_count ?row .
+  ?kind skos:prefLabel ?population_label .
+  FILTER (lang(?population_label) = "en" || lang(?population_label) = "")
+  ?row sef:year ?year ;
+       sef:shapes ?year_shapes ;
+       sef:attributed_shapes ?year_attributed_shapes ;
+       sef:yearly_generator_attribution ?grow .
+  ?grow sef:generator ?generator ;
+        sef:shapes ?shapes .
+  ?generator skos:prefLabel ?generator_label .
+  FILTER (lang(?generator_label) = "en" || lang(?generator_label) = "")
+}
+ORDER BY ?population_label ?year DESC(?shapes) ?generator_label

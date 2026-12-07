@@ -1,0 +1,37 @@
+PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?population_label ?feature ?shapes ?attributed_shapes ?feature_share_percent
+WHERE {
+  {
+    SELECT ?population ?feature (SUM(?group_feature_shapes) AS ?shapes)
+    WHERE {
+      ?dataset a sef:AnalysisResults ;
+               sef:has_generator_attribution ?ga .
+      ?ga sef:feature_usage_analysis ?analysis .
+      ?analysis sef:feature_usage_population ?population .
+      ?population sef:feature_usage_group ?group .
+      ?group sef:attribution_group ?ag ;
+             sef:feature_usage ?usage .
+      ?ag skos:inScheme sef:ShapeGeneratorScheme .
+      ?usage sef:feature ?feature ;
+             sef:shapes ?group_feature_shapes .
+    }
+    GROUP BY ?population ?feature
+  }
+  ?population sef:population_kind ?kind .
+  ?kind skos:prefLabel ?population_label .
+  FILTER (lang(?population_label) = "en" || lang(?population_label) = "")
+  {
+    SELECT ?population (SUM(?group_shapes) AS ?attributed_shapes)
+    WHERE {
+      ?population sef:feature_usage_group ?group .
+      ?group sef:attribution_group ?ag ;
+             sef:shapes ?group_shapes .
+      ?ag skos:inScheme sef:ShapeGeneratorScheme .
+    }
+    GROUP BY ?population
+  }
+  BIND ( (?shapes * 100.0) / ?attributed_shapes AS ?feature_share_percent )
+}
+ORDER BY ?population_label ?feature

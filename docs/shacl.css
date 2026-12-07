@@ -48,16 +48,10 @@ pre {
             margin-bottom: 16px;
         }
 
-        .def-sparql {}
-
         .def-sparql-body {
             margin-top: 0px;
             margin-bottom: 0px;
         }
-
-        .def-text {}
-
-        .def-text-body {}
 
         .def-header {
             color: #a0a0a0;
@@ -319,7 +313,6 @@ h5.research-question {
   margin: 0.25em 0 1em 0;
 }
 
-/* Same CSS scale for all figures so equal TeX font sizes stay equal on the page. */
 #fig-ontology-usage img {
   width: 590px; /* 268 × 2.2 */
   max-width: 100%;
@@ -337,6 +330,11 @@ h5.research-question {
 }
 #fig-sparql-constructs img {
   width: 726px; /* 330 × 2.2 */
+  max-width: 100%;
+  height: auto;
+}
+#fig-temporal-generator-attribution img {
+  width: 1118px; /* 508 × 2.2 */
   max-width: 100%;
   height: auto;
 }

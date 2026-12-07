@@ -1,0 +1,45 @@
+PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>
+
+SELECT ?stage_order ?stage ?count
+WHERE {
+  ?dataset a sef:AnalysisResults ;
+           sef:has_coverage ?coverage .
+  {
+    ?coverage sef:candidate_repositories ?count .
+    BIND (1 AS ?stage_order)
+    BIND ("Candidate repositories" AS ?stage)
+  } UNION {
+    ?coverage sef:verified_repositories_before_fork_exclusion ?count .
+    BIND (2 AS ?stage_order)
+    BIND ("Verified repositories before fork exclusion" AS ?stage)
+  } UNION {
+    ?coverage sef:non_fork_repositories_before_extraction_exclusions ?count .
+    BIND (3 AS ?stage_order)
+    BIND ("Non-fork repositories before extraction exclusions" AS ?stage)
+  } UNION {
+    ?coverage sef:distinct_git_trees_before_extraction_exclusions ?count .
+    BIND (4 AS ?stage_order)
+    BIND ("Distinct Git trees before extraction exclusions" AS ?stage)
+  } UNION {
+    ?coverage sef:verified_repositories ?count .
+    BIND (5 AS ?stage_order)
+    BIND ("Final repositories" AS ?stage)
+  } UNION {
+    ?coverage sef:extracted_unique_trees ?count .
+    BIND (6 AS ?stage_order)
+    BIND ("Retained Git trees" AS ?stage)
+  } UNION {
+    ?coverage sef:inventory_files ?count .
+    BIND (7 AS ?stage_order)
+    BIND ("Candidate RDF files" AS ?stage)
+  } UNION {
+    ?coverage sef:parsed_files ?count .
+    BIND (8 AS ?stage_order)
+    BIND ("Parsed RDF files" AS ?stage)
+  } UNION {
+    ?coverage sef:shape_documents ?count .
+    BIND (9 AS ?stage_order)
+    BIND ("Shape documents" AS ?stage)
+  }
+}
+ORDER BY ?stage_order

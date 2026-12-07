@@ -24,10 +24,11 @@ The resource covers SHACL shapes, targets, property paths, Core constraint param
 - [Website](https://w3id.org/shacl-en-forme/)
 - [Statistics (JSON-LD)](https://w3id.org/shacl-en-forme/data/stats.jsonld)
 - Vocabulary: [Turtle](https://w3id.org/shacl-en-forme/vocab/index.ttl), [RDF/XML](https://w3id.org/shacl-en-forme/vocab/index.rdf), [JSON-LD](https://w3id.org/shacl-en-forme/vocab/index.jsonld)
+- [SPARQL Explorer](https://w3id.org/shacl-en-forme/explorer/) — Query the statistics dataset directly in the browser.
 
 ## SPARQL Queries
 
-The statistics are available as JSON-LD and can be queried using SPARQL. Example queries in [`queries/`](queries/) cover dataset coverage, shape distribution, ontology declarations and OWL/RDFS comparisons, satisfiability, decidability fragments, independent fragment coverage, cardinality value distributions, Core constraints, targets, property paths, and SHACL-SPARQL. Run them with:
+The statistics are available as JSON-LD and can be queried using SPARQL. Example queries in [`queries/`](queries/) cover dataset coverage, shape distribution, shape generator attribution, temporal generator analysis by year and by generator, ontology declarations and OWL/RDFS comparisons, satisfiability, decidability fragments, independent fragment coverage, cardinality value distributions, Core constraints, targets, property paths, and SHACL-SPARQL. Run them with:
 
 ```bash
 npm install

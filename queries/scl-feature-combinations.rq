@@ -1,0 +1,23 @@
+PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?condition_label ?subdocuments ?subdocuments_classified ?distinct_scl_feature_combinations ?base_language_only_percent ?base_language_with_c_only_percent ?base_or_base_with_c_percent ?subdocuments_outside_sza ?outside_sza_only_additional_c_percent ?undecidability_associated_subdocuments ?undecidability_generalized_rdf_only_subdocuments
+WHERE {
+  ?dataset a sef:AnalysisResults ;
+           sef:has_complexity_classification ?analysis .
+  ?analysis sef:subdocuments_classified ?subdocuments_classified ;
+            sef:distinct_scl_feature_combinations ?distinct_scl_feature_combinations ;
+            sef:base_language_only_percent ?base_language_only_percent ;
+            sef:base_language_with_c_only_percent ?base_language_with_c_only_percent ;
+            sef:base_or_base_with_c_percent ?base_or_base_with_c_percent ;
+            sef:subdocuments_outside_sza ?subdocuments_outside_sza ;
+            sef:outside_sza_only_additional_c_percent ?outside_sza_only_additional_c_percent ;
+            sef:undecidability_associated_subdocuments ?undecidability_associated_subdocuments ;
+            sef:undecidability_generalized_rdf_only_subdocuments ?undecidability_generalized_rdf_only_subdocuments ;
+            sef:outside_selected_fragment_group ?group .
+  ?group sef:feature_combination_condition ?condition ;
+         sef:subdocuments ?subdocuments .
+  ?condition skos:prefLabel ?condition_label .
+  FILTER (lang(?condition_label) = "en" || lang(?condition_label) = "")
+}
+ORDER BY DESC(?subdocuments)

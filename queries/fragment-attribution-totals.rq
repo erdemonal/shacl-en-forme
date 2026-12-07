@@ -1,0 +1,28 @@
+PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?population_label ?fragment_label ?subdocuments ?population_subdocuments ?share_percent
+WHERE {
+  {
+    SELECT ?population ?fragment (SUM(?group_subdocuments) AS ?subdocuments)
+    WHERE {
+      ?dataset a sef:AnalysisResults ;
+               sef:has_complexity_classification ?analysis .
+      ?analysis sef:fragment_attribution_analysis ?fa .
+      ?fa sef:fragment_population ?population .
+      ?population sef:fragment_attribution_group ?group .
+      ?group sef:fragment_count ?row .
+      ?row sef:fragment ?fragment ;
+           sef:subdocuments ?group_subdocuments .
+    }
+    GROUP BY ?population ?fragment
+  }
+  ?population sef:population_kind ?kind ;
+              sef:subdocuments ?population_subdocuments .
+  ?kind skos:prefLabel ?population_label .
+  FILTER (lang(?population_label) = "en" || lang(?population_label) = "")
+  ?fragment skos:prefLabel ?fragment_label .
+  FILTER (lang(?fragment_label) = "en" || lang(?fragment_label) = "")
+  BIND ( (?subdocuments * 100.0) / ?population_subdocuments AS ?share_percent )
+}
+ORDER BY ?population_label DESC(?subdocuments)

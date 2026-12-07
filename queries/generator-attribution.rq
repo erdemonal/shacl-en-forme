@@ -1,0 +1,25 @@
+PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?label ?shapes ?share_percent ?attributed_shapes ?distinct_shape_total ?attributed_share_percent ?unattributed_shapes ?top_trees ?top_tree_shapes ?top_tree_attributed_shapes ?top_tree_attributed_share_percent
+WHERE {
+  ?dataset a sef:AnalysisResults ;
+           sef:has_generator_attribution ?analysis .
+  ?analysis sef:distinct_shape_total ?distinct_shape_total ;
+            sef:attributed_shapes ?attributed_shapes ;
+            sef:unattributed_shapes ?unattributed_shapes ;
+            sef:attributed_share_percent ?attributed_share_percent ;
+            sef:generator_attribution ?record ;
+            sef:top_tree_attribution ?top .
+  ?record a sef:GeneratorAttributionCount ;
+          sef:generator ?generator ;
+          sef:shapes ?shapes ;
+          sef:share_percent ?share_percent .
+  ?generator skos:prefLabel ?label .
+  FILTER (lang(?label) = "en" || lang(?label) = "")
+  ?top sef:tree_count ?top_trees ;
+       sef:distinct_shapes ?top_tree_shapes ;
+       sef:attributed_shapes ?top_tree_attributed_shapes ;
+       sef:attributed_share_percent ?top_tree_attributed_share_percent .
+}
+ORDER BY DESC(?shapes)

@@ -1,0 +1,21 @@
+PREFIX sef: <https://w3id.org/shacl-en-forme/vocab#>
+PREFIX skos: <http://www.w3.org/2004/02/skos/core#>
+
+SELECT ?year ?fragment_label ?subdocuments ?year_subdocuments ?share_percent ?dated_subdocuments ?undated_subdocuments
+WHERE {
+  ?dataset a sef:AnalysisResults ;
+           sef:has_complexity_classification ?analysis .
+  ?analysis sef:temporal_fragment_analysis ?ta .
+  ?ta sef:dated_subdocuments ?dated_subdocuments ;
+      sef:undated_subdocuments ?undated_subdocuments ;
+      sef:yearly_fragment_count ?row .
+  ?row sef:year ?year ;
+       sef:subdocuments ?year_subdocuments ;
+       sef:fragment_count ?fc .
+  ?fc sef:fragment ?fragment ;
+      sef:subdocuments ?subdocuments .
+  ?fragment skos:prefLabel ?fragment_label .
+  FILTER (lang(?fragment_label) = "en" || lang(?fragment_label) = "")
+  BIND ( (?subdocuments * 100.0) / ?year_subdocuments AS ?share_percent )
+}
+ORDER BY ?year DESC(?subdocuments)
