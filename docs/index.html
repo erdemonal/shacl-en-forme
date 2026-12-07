@@ -738,7 +738,7 @@ ex:SeminarShape a sh:NodeShape ;
         <section id="constraint-satisfiability">
             <h3 id="x1.4-constraint-satisfiability"><span class="secno">1.4 </span>SHACL Constraint Satisfiability
             </h3>
-            <h4 class="research-question">How many shapes were satisfiable?</h4>
+            <h4 class="research-question">How often are SHACL constraints satisfiable?</h4>
             <p>
                 A shape is satisfiable if there is an RDF graph in which at least one node satisfies all its constraints.
             </p>
@@ -755,7 +755,7 @@ ex:BuildingShape a sh:NodeShape ;
                 This shape requires at least two distinct addresses for <code>ex:EmseCoursFauriel</code> but allows at most one. No node can satisfy both constraints.
             </p>
             <p>
-                The satisfiability check covered all constraints in two sections of SHACL&nbsp;1.0, <a href="https://www.w3.org/TR/shacl/#core-components-count">Cardinality Constraint Components</a> and <a href="https://www.w3.org/TR/shacl/#core-components-others">Other Constraint Components</a>. It also covered <code>sh:class</code> and <code>sh:nodeKind</code> from Value Type Constraint Components, <code>sh:equals</code> and <code>sh:disjoint</code> from Property Pair Constraint Components, and <code>sh:not</code>, <code>sh:and</code>, and <code>sh:or</code> from Logical Constraint Components. From Shape-based Constraint Components, it covered <code>sh:node</code>, <code>sh:property</code>, <code>sh:qualifiedValueShape</code>, <code>sh:qualifiedMinCount</code>, and <code>sh:qualifiedMaxCount</code>.
+                The satisfiability check covered all constraints in two sections of SHACL&nbsp;1.0, <a href="https://www.w3.org/TR/shacl/#core-components-count">Cardinality Constraint Components</a> and <a href="https://www.w3.org/TR/shacl/#core-components-others">Other Constraint Components</a>. It also covered <code>sh:class</code> and <code>sh:nodeKind</code> from Value Type Constraint Components, <code>sh:equals</code> and <code>sh:disjoint</code> from Property Pair Constraint Components, and <code>sh:not</code>, <code>sh:and</code>, and <code>sh:or</code> from Logical Constraint Components. The supported shape-based constraint parameters were <code>sh:node</code>, <code>sh:property</code>, <code>sh:qualifiedValueShape</code>, <code>sh:qualifiedMinCount</code>, and <code>sh:qualifiedMaxCount</code>.
             </p>
             <p>
                 The analysis included all seven forms of SHACL property paths. Each shape was analyzed together with the shapes it referenced. Shapes with the same constraint structure were counted once.
@@ -812,16 +812,16 @@ ex:BuildingShape a sh:NodeShape ;
                 Some of the 226 structures classified as unsatisfiable were deliberately written with conflicting constraints to test conflict detection. In 110 cases, the translation did not recognize a custom path predicate and applied <code>sh:hasValue</code> directly to the focus node, requiring it to match multiple distinct values at once. The analysis also treated five shapes marked <code>sh:deactivated true</code> as active and classified them as unsatisfiable. Three shapes had two <code>sh:in</code> values each. The <a href="https://www.w3.org/TR/shacl/#syntax-rule-in-maxCount">SHACL&nbsp;1.0 syntax rules</a> allow at most one <code>sh:in</code> value per shape.
             </p>
             <p>
-                For the remaining 8,595 structures, the analysis gave no definite answer. Among the 1,374 inconclusive runs, 285 ended without a decision, 294 timed out, and 795 produced output the software could not interpret. Unsupported input refers to shapes the software could not process, for example because it could not find a referenced shape or encountered a malformed RDF list. In 579 cases, an error interrupted execution. In 215 of those cases, the software encountered an RDF literal where it expected a property path. The remaining 364 errors involved numerical parsing and complex property path encoding.
+                The analysis gave no definite answer for 8,595 constraint structures. The 1,374 inconclusive runs included 285 runs that ended without a decision, 294 timeouts, and 795 cases in which the software produced output that could not be interpreted. Unsupported input refers to shapes the software could not process, for example because it could not find a referenced shape or encountered a malformed RDF list. In 579 cases, an error interrupted execution. In 215 of those cases, the software encountered an RDF literal where it expected a property path. The remaining 364 errors involved numerical parsing and complex property path encoding.
             </p>
         </section>
 
         <section id="decidability-and-complexity">
             <h3 id="x1.5-decidability-and-complexity"><span class="secno">1.5 </span>SHACL Decidability and Complexity
             </h3>
-            <h4 class="research-question">How complex are SHACL shapes?</h4>
+            <h4 class="research-question">Which decidable SHACL fragments are used in practice?</h4>
             <p>
-                Satisfiability is undecidable for full SHACL, but <a href="https://arxiv.org/abs/2108.13063">Satisfiability and Containment of Recursive SHACL</a> identifies decidable fragments with known complexity bounds. A SHACL fragment is a restriction of the language that allows only certain features. These fragments are distinguished by eight prominent SHACL features, listed in the following table.
+                Satisfiability is undecidable for full SHACL, but <a href="https://arxiv.org/abs/2108.13063">Satisfiability and Containment of Recursive SHACL</a> identifies decidable fragments with known complexity bounds. A SHACL fragment is a restriction of the language that allows only certain features. These fragments extend a common base language with combinations of the eight additional features listed below.
             </p>
             <table class="data">
                 <thead>
@@ -855,7 +855,7 @@ ex:BuildingShape a sh:NodeShape ;
                     <tr>
                         <th scope="row">S</th>
                         <td>Sequence paths</td>
-                        <td>SHACL list</td>
+                        <td>RDF list encoding a sequence path</td>
                     </tr>
                     <tr>
                         <th scope="row">Z</th>
@@ -892,10 +892,13 @@ ex:ErdosConnectionShape a sh:NodeShape ;
                 This shape requires Antoine Zimmermann to be connected to Paul Erdős through three consecutive coauthorship relations. The sequence path corresponds to the S feature of the SZA fragment.
             </p>
             <p>
-                Related shapes were grouped into subdocuments to avoid excluding entire SHACL documents when some shapes could not be classified. Shape dependencies were preserved, and only subdocuments with complete references and supported constraints were considered. Recursive shapes were excluded because <a href="https://www.w3.org/TR/shacl/#shapes-recursion">SHACL&nbsp;1.0</a> leaves their validation semantics undefined. The analysis excluded 286 recursive subdocuments. In total, 310,247 non-recursive subdocuments were classified.
+                A shape may refer to other shapes whose constraints also need to be considered when determining fragment membership. Shapes connected through references were grouped into subdocuments, which can span multiple RDF documents, to avoid excluding entire SHACL documents when some shapes could not be classified. Only subdocuments with complete references and supported constraints were considered. Recursive shapes were excluded because <a href="https://www.w3.org/TR/shacl/#shapes-recursion">SHACL&nbsp;1.0</a> leaves their validation semantics undefined. The analysis excluded 286 recursive subdocuments. In total, 310,247 non-recursive subdocuments were classified.
             </p>
             <p>
-                Decidability means that an algorithm can always determine if SHACL constraints are satisfiable. Complexity describes how the computational resources needed to make this decision grow with the input size. The classification uses ZADEC and SZATD, the two largest decidable fragments identified in that work, together with SZA. SZA was selected because it covers sequence, zero-or-one, and alternative paths under an ExpTime-complete satisfiability bound. Their satisfiability complexity results are given in Theorems 9, 11, and 12. When a subdocument matched multiple fragments, the tighter complexity bound was used.
+                Decidability means that an algorithm can always determine if SHACL constraints are satisfiable. Complexity describes how the computational resources needed to make this decision grow with the input size. The classification uses ZADEC and SZATD, the two largest decidable fragments identified in that work, together with SZA. SZA was selected because it allows sequence, zero-or-one, and alternative paths while its satisfiability problem is ExpTime-complete. Their satisfiability complexity results are given in Theorems 9, 11, and 12.
+            </p>
+            <p>
+                A subdocument may belong to more than one fragment. Each subdocument belonging to at least one of the selected fragments was assigned to the fragment with the lowest known satisfiability complexity upper bound.
             </p>
             <table class="data">
                 <thead>
@@ -934,19 +937,19 @@ ex:ErdosConnectionShape a sh:NodeShape ;
                 </tbody>
             </table>
             <p>
-                Most subdocuments fall under SZA, followed by ZADEC. In total, 99.06% of the analyzed subdocuments belonged to at least one of the three selected decidable fragments. The complexity results concern the satisfiability problems of the fragments, not the running time of individual subdocuments. Falling outside the three selected fragments does not mean that a subdocument is undecidable. The results describe connected groups of shapes rather than entire SHACL documents.
+                Most subdocuments fall under SZA, followed by ZADEC. In total, 99.06% of the analyzed subdocuments belonged to at least one of the three selected decidable fragments. The complexity results concern the worst-case complexity of the satisfiability problems of the fragments, not the running time of individual subdocuments. Falling outside these fragments does not imply undecidability. The results describe connected groups of shapes rather than entire SHACL documents.
             </p>
             <p>
-                When considered independently, SZA covered 75.56% of the subdocuments, ZADEC covered 92.92%, and SZATD covered 75.72%. A subdocument may belong to more than one fragment, so these percentages do not sum to 100%.
+                The coverage of each fragment was also measured independently, allowing a subdocument to belong to multiple fragments. SZA covers 75.56% of the analyzed subdocuments, ZADEC covers 92.92%, and SZATD covers 75.72%.
             </p>
             <p>
-                The analysis identified 62 combinations of the eight SCL features, but 90.89% of the subdocuments used only two of these combinations. The base language alone covered 69.30% of the subdocuments, and another 21.60% used only feature&nbsp;C in addition to the base language. Feature&nbsp;C was the only additional feature used in 88.37% of the 75,823 subdocuments outside SZA. All of these subdocuments belonged to ZADEC.
+                The differences in fragment coverage can be explained by the features used in the subdocuments. The analysis identified 62 combinations of the eight SCL features, but 90.89% of the subdocuments used only two of these combinations. The base language alone covered 69.30% of the subdocuments, and another 21.60% used only feature&nbsp;C in addition to the base language. Feature&nbsp;C was the only additional feature used in 88.37% of the 75,823 subdocuments outside SZA. All of these subdocuments belonged to ZADEC.
             </p>
             <p>
                 The three selected fragments did not cover 2,914 subdocuments. The two most common reasons were the use of feature&nbsp;O and the combination of S and C without O, observed in 1,052 and 1,651 subdocuments, respectively. The remaining subdocuments combined C and T without S or O in 185 cases and S and E without C or O in 26 cases. The feature sets of 225 subdocuments included at least one of the combinations shown to lead to undecidability in <a href="https://arxiv.org/abs/2108.13063">Theorem&nbsp;14</a>, including 14 subdocuments associated only with fragments for which the undecidability results apply to generalized RDF.
             </p>
             <p>
-                The distribution across decidable fragments also varied among generators.
+                As discussed in Section&nbsp;1.2.1, a generator can produce large collections of shapes with similar constraint structures. To understand how automatic generation influences fragment membership, a subdocument was attributed to a generator if all its shapes identified by absolute IRIs were attributed to the same generator.
             </p>
             <figure id="fig-fragment-by-attribution">
                 <img src="images/fragment-by-attribution.svg" alt="Exclusive fragment classification by attribution group">
@@ -956,10 +959,10 @@ ex:ErdosConnectionShape a sh:NodeShape ;
                 Almost all subdocuments attributed to Astrea and QSE belonged to SZA, as did all Riskman subdocuments. For sheXer, 106 of the 107 subdocuments were classified under ZADEC, and one fell outside the three selected fragments. This distribution is consistent with the frequent use of cardinality constraints in sheXer shapes.
             </p>
             <p>
-                After controlling for repeated document contents, 257,165 subdocuments remained. The proportion classified under SZA decreased from 75.56% to 73.19%, while the differences between generators remained similar.
+                Document reuse can also influence fragment coverage. After controlling for repeated document contents, 257,165 subdocuments remained. The proportion classified under SZA decreased from 75.56% to 73.19%, while the differences between generators remained similar.
             </p>
             <p>
-                Dates could be assigned to 307,909 subdocuments, representing 99.25% of those included in the fragment classification.
+                The dates obtained from Git commit histories in Section&nbsp;1.2.1 were also used to study fragment membership over time. Dates could be assigned to 307,909 subdocuments, representing 99.25% of those included in the fragment classification.
             </p>
             <figure id="fig-fragment-annual">
                 <img src="images/fragment-annual.svg" alt="Annual distribution of SHACL subdocuments under the exclusive fragment classification">
