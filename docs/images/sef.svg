@@ -1,9 +1,44 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title">
-  <title id="title">SHACL en Forme</title>
-  <rect x="5" y="5" width="118" height="118" fill="white"/>
-  <rect x="30" y="26" width="23" height="42" fill="#0055A4"/>
-  <rect x="76" y="26" width="22" height="42" fill="#EF4135"/>
-  <path d="M30 26 H98 V68 H30Z M30 47 H98 M53 26 V68 M76 26 V68" stroke="#152c50" stroke-width="2.5" fill="none"/>
-  <circle cx="87" cy="36" r="7" stroke="white" fill="#EF4135" stroke-width="2.5"/>
-  <text x="64" y="104" text-anchor="middle" font-family="Arial, Liberation Sans, sans-serif" font-weight="bold"><tspan font-size="34" fill="#0055A4">S</tspan><tspan font-size="22" fill="#152c50">E</tspan><tspan font-size="34" fill="#EF4135">F</tspan></text>
+
+<?xml version='1.0' encoding='UTF-8'?>
+<!-- Created with Inkscape (http://www.inkscape.org/) -->
+<svg xmlns:inkscape="http://www.inkscape.org/namespaces/inkscape"
+     xmlns:sodipodi="http://sodipodi.sourceforge.net/DTD/sodipodi-0.dtd"
+     xmlns:xlink="http://www.w3.org/1999/xlink"
+     xmlns="http://www.w3.org/2000/svg"
+     xmlns:svg="http://www.w3.org/2000/svg"
+     viewBox="0 0 500 500"
+     version="1.1"
+     id="svg5"
+     inkscape:version="1.1.2 (b8e25be833, 2022-02-05)"
+     sodipodi:docname="The_Dark_Side_of_the_Moon_Cover.svg">
+  <sodipodi:namedview id="namedview7" pagecolor="#ffffff" bordercolor="#666666" borderopacity="1.0" inkscape:pageshadow="2" inkscape:pageopacity="0.0" inkscape:pagecheckerboard="0" inkscape:document-units="mm" showgrid="false" inkscape:zoom="0.11558817" inkscape:cx="3006.363" inkscape:cy="670.48384" inkscape:window-width="1366" inkscape:window-height="706" inkscape:window-x="-8" inkscape:window-y="-8" inkscape:window-maximized="1" inkscape:current-layer="layer1"/>
+  <defs id="defs2">
+    <linearGradient inkscape:collect="always" id="linearGradient72873">
+      <stop style="stop-color:#ffffff;stop-opacity:1" offset="0" id="stop72869"/>
+      <stop style="stop-color:#000000;stop-opacity:0" offset="1" id="stop72871"/>
+    </linearGradient>
+    <filter inkscape:collect="always" style="color-interpolation-filters:sRGB" id="filter12094-9" x="-0.050018855" y="-0.058010979" width="1.1000377" height="1.116022">
+      <feGaussianBlur inkscape:collect="always" stdDeviation="1.3527075" id="feGaussianBlur12096-4"/>
+    </filter>
+    <linearGradient inkscape:collect="always" xlink:href="#linearGradient72873" id="linearGradient72875" x1="423.39258" y1="536.35156" x2="492.83841" y2="536.35156" gradientUnits="userSpaceOnUse" gradientTransform="matrix(0.5889886,0,0,0.5889886,-22.134324,-70.874723)"/>
+  </defs>
+  <g inkscape:label="Calque 1" inkscape:groupmode="layer" id="layer1" transform="translate(-18.052645,-57.805073)">
+    <rect style="opacity:1;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1440.85;stroke-linecap:round;stroke-linejoin:round;paint-order:markers fill stroke" id="rect26200" width="499.99957" height="499.99957" x="18.05307" y="57.805073"/>
+    <path id="rect1633" style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:13.5013;stroke-linecap:round;stroke-linejoin:round;paint-order:markers fill stroke" d="M 229.64795,240.87625 18.052645,289.46206 v 3.60181 L 227.23908,245.03023 Z"/>
+    <path id="path7863-0" style="opacity:1;fill:#816292;fill-opacity:1;stroke:none;stroke-width:0.588988px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 299.66052,227.68268 19.80359,34.14984 198.58809,51.21554 V 266.8044 Z" transform="matrix(1.0275 0.06 0 1 -14.25 -18)"/>
+    <path id="path7931-3" style="opacity:1;fill:#79bbcb;fill-opacity:1;stroke:none;stroke-width:0.588988px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 299.66052,227.68268 15.83482,27.30514 202.55686,48.59271 V 266.8044 Z" transform="matrix(1.0275 0.06 0 1 -14.25 -18)"/>
+    <path id="path8112-1" style="opacity:1;fill:#7fb531;fill-opacity:1;stroke:none;stroke-width:0.588988px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 299.66052,227.68268 12.48035,21.52109 205.91133,45.77546 V 266.8044 Z" transform="matrix(1.0275 0.06 0 1 -14.25 -18)"/>
+    <path id="path8263-6" style="opacity:1;fill:#f3dd16;fill-opacity:1;stroke:none;stroke-width:0.588988px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 301.38032,230.64833 7.63384,13.16251 209.03804,43.00307 v -19.62758 z" transform="matrix(1.0275 0.06 0 1 -14.25 -18)"/>
+    <path id="path8414-1" style="opacity:1;fill:#f09622;fill-opacity:1;stroke:none;stroke-width:0.588988px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 299.66052,227.68268 6.18898,10.67312 212.2027,40.34917 V 266.8044 Z" transform="matrix(1.0275 0.06 0 1 -14.25 -18)"/>
+    <path id="path8583-3" style="opacity:1;fill:#da4239;fill-opacity:1;stroke:none;stroke-width:0.588988px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 299.66052,227.68268 3.1336,5.40443 215.25808,37.12699 v -8.51848 z" transform="matrix(1.0275 0.06 0 1 -14.25 -18)"/>
+    <g transform="translate(155 165) scale(0.43)" id="shacl-symbol">
+      <path d="M383.476,267.343c-2.544-1.346-5.14-2.493-7.743-3.516l1.863-0.15c0,0-16.608-7.354-18.057-60.722  c-1.438-53.372,15.828-62.478,15.828-62.478l-2.48,0.109c13.045-6.69,24.265-17.267,31.669-31.216  c19.295-36.291,5.488-81.362-30.81-100.657C337.436-10.563,292.374,3.207,273.09,39.53c-7.927,14.899-10.178,31.273-7.677,46.733  l-0.851-1.306c0,0,4.373,19.365-41.032,47.55c-45.397,28.2-65.877,14.159-65.877,14.159l1.302,1.925  c-1.298-0.803-2.544-1.624-3.901-2.333c-36.306-19.294-81.38-5.509-100.667,30.804c-19.281,36.309-5.489,81.365,30.813,100.668  c27.064,14.364,58.974,10.36,81.461-7.655l-0.487,0.946c0,0,16.531-13.599,64.16,11.973c37.601,20.178,43.184,39.956,43.899,47.383  c-0.983,27.57,13.388,54.618,39.389,68.433c36.301,19.299,81.374,5.498,100.657-30.804  C433.571,331.704,419.786,286.624,383.476,267.343z M299.542,277.128c-6.018,2.129-23.203,4.487-59.389-14.921  c-39.187-21.04-45.005-38.615-45.855-43.891c0.557-6.401,0.202-12.791-0.891-19.02l0.239,0.359c0,0-3.189-17.096,41.65-44.943  c40.133-24.908,58.376-19.955,61.771-18.653c2.185,1.485,4.45,2.867,6.825,4.131c4.518,2.398,9.174,4.283,13.888,5.672  c5.52,5.257,15.678,20.178,16.733,59.413c1.078,39.535-10.533,54.779-16.865,60.168C311.122,268.399,305.022,272.34,299.542,277.128  z" fill="#0C479C" stroke="#FFFFFF" stroke-width="4" stroke-linejoin="round"/>
+      <path d="M294.631,32.4c-21.659,23.694-22.118,58.544-1.246,78.264c-10.316-9.935-10.093-30.608,0.33-50.387   c1.342-1.774,5.224-5.961,10.898-4.055c0.569,0.194,0.951,0.245,1.17,0.213c1.284,0.278,2.601,0.439,3.96,0.381   c8.622-0.393,15.288-7.684,14.898-16.307c-0.175-3.868-1.78-7.292-4.26-9.92c20.007-13.107,42.968-14.61,52.375-6.016l0.359,0.025   C351.625,4.97,316.493,8.476,294.631,32.4z" fill="#FFFFFF"/>
+      <path d="M76.205,251.381c-0.184-0.19-0.371-0.406-0.562-0.598c0.121,0.125,0.235,0.279,0.378,0.407L76.205,251.381z" fill="#FFFFFF"/>
+      <path d="M76.894,172.52c-21.663,23.694-22.114,58.541-1.251,78.264c-10.313-9.935-10.092-30.608,0.331-50.387   c1.345-1.778,5.231-5.961,10.906-4.055c0.565,0.195,0.946,0.242,1.167,0.212c1.283,0.275,2.603,0.44,3.959,0.377   c8.623-0.392,15.288-7.684,14.899-16.303c-0.179-3.867-1.782-7.296-4.252-9.92c19.995-13.107,42.959-14.617,52.366-6.021   l0.355,0.03C133.891,145.086,98.751,148.591,76.894,172.52z" fill="#FFFFFF"/>
+      <path d="M306.701,370.015c-0.187-0.191-0.374-0.404-0.564-0.594c0.117,0.125,0.237,0.279,0.378,0.402   L306.701,370.015z" fill="#FFFFFF"/>
+      <path d="M307.39,291.145c-21.666,23.704-22.118,58.553-1.254,78.276c-10.317-9.935-10.09-30.611,0.331-50.388   c1.344-1.781,5.227-5.96,10.906-4.053c0.568,0.189,0.941,0.242,1.166,0.212c1.282,0.277,2.605,0.44,3.963,0.381   c8.617-0.396,15.28-7.692,14.891-16.32c-0.176-3.864-1.781-7.288-4.252-9.917c20.002-13.103,42.959-14.61,52.37-6.016l0.355,0.029   C364.383,263.718,329.241,267.226,307.39,291.145z" fill="#FFFFFF"/>
+    </g>
+  </g>
+  <title>Dark Side of the SHACL</title>
 </svg>
