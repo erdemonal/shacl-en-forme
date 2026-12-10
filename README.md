@@ -1,6 +1,6 @@
-<a href="https://w3id.org/shacl-en-forme/"><img src="docs/images/sef.svg?v=20261210b" align="right" width="120" height="120" alt="SHACL en Forme"></a>
+# SHACL en Forme <a href="https://w3id.org/shacl-en-forme/"><img src="docs/images/sef.svg?v=20261210b" align="right" width="120" height="120" alt="SHACL en Forme"></a>
 
-**SHACL en Forme**
+**SHACL Usage in the Wild**
 
 [![DOI](https://zenodo.org/badge/DOI/10.5281/zenodo.24444343.svg)](https://doi.org/10.5281/zenodo.24444343)
 [![100.00 % FAIR](https://img.shields.io/badge/FAIR_assessment-100.00_%25-green)](https://w3id.org/fairchecker/assessment/6afdf0f106b01a7def4eed72)
@@ -8,8 +8,6 @@
 
 [![SHACL validation](https://github.com/erdemonal/shacl-en-forme/actions/workflows/shacl-validation.yml/badge.svg)](https://github.com/erdemonal/shacl-en-forme/actions/workflows/shacl-validation.yml)
 [![SPARQL tests](https://github.com/erdemonal/shacl-en-forme/actions/workflows/sparql-tests.yml/badge.svg)](https://github.com/erdemonal/shacl-en-forme/actions/workflows/sparql-tests.yml)
-
-**SHACL Usage in the Wild**
 
 SHACL en Forme presents statistics on how the Shapes Constraint Language (SHACL) is used in public GitHub repositories.
 
