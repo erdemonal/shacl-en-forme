@@ -23,6 +23,7 @@
   </defs>
   <g inkscape:label="Calque 1" inkscape:groupmode="layer" id="layer1" transform="translate(-18.052645,-57.805073)">
     <rect style="opacity:1;fill:#000000;fill-opacity:1;stroke:none;stroke-width:1440.85;stroke-linecap:round;stroke-linejoin:round;paint-order:markers fill stroke" id="rect26200" width="499.99957" height="499.99957" x="18.05307" y="57.805073"/>
+    <g transform="translate(268 307) scale(1.18) translate(-268 -251)">
     <path id="rect1633" style="opacity:1;fill:#ffffff;fill-opacity:1;stroke:none;stroke-width:13.5013;stroke-linecap:round;stroke-linejoin:round;paint-order:markers fill stroke" d="M 229.64795,240.87625 18.052645,289.46206 v 3.60181 L 227.23908,245.03023 Z"/>
     <path id="path7863-0" style="opacity:1;fill:#816292;fill-opacity:1;stroke:none;stroke-width:0.588988px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 299.66052,227.68268 19.80359,34.14984 198.58809,51.21554 V 266.8044 Z" transform="matrix(1.0275 0.06 0 1 -14.25 -18)"/>
     <path id="path7931-3" style="opacity:1;fill:#79bbcb;fill-opacity:1;stroke:none;stroke-width:0.588988px;stroke-linecap:butt;stroke-linejoin:miter;stroke-opacity:1" d="m 299.66052,227.68268 15.83482,27.30514 202.55686,48.59271 V 266.8044 Z" transform="matrix(1.0275 0.06 0 1 -14.25 -18)"/>
@@ -37,6 +38,7 @@
       <path d="M76.894,172.52c-21.663,23.694-22.114,58.541-1.251,78.264c-10.313-9.935-10.092-30.608,0.331-50.387   c1.345-1.778,5.231-5.961,10.906-4.055c0.565,0.195,0.946,0.242,1.167,0.212c1.283,0.275,2.603,0.44,3.959,0.377   c8.623-0.392,15.288-7.684,14.899-16.303c-0.179-3.867-1.782-7.296-4.252-9.92c19.995-13.107,42.959-14.617,52.366-6.021   l0.355,0.03C133.891,145.086,98.751,148.591,76.894,172.52z" fill="#FFFFFF"/>
       <path d="M306.701,370.015c-0.187-0.191-0.374-0.404-0.564-0.594c0.117,0.125,0.237,0.279,0.378,0.402   L306.701,370.015z" fill="#FFFFFF"/>
       <path d="M307.39,291.145c-21.666,23.704-22.118,58.553-1.254,78.276c-10.317-9.935-10.09-30.611,0.331-50.388   c1.344-1.781,5.227-5.96,10.906-4.053c0.568,0.189,0.941,0.242,1.166,0.212c1.282,0.277,2.605,0.44,3.963,0.381   c8.617-0.396,15.28-7.692,14.891-16.32c-0.176-3.864-1.781-7.288-4.252-9.917c20.002-13.103,42.959-14.61,52.37-6.016l0.355,0.029   C364.383,263.718,329.241,267.226,307.39,291.145z" fill="#FFFFFF"/>
+    </g>
     </g>
   </g>
   <title>Dark Side of the SHACL</title>
