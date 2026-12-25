@@ -1,0 +1,8 @@
+The SPARQL Explorer is adapted from the SOSA/SSN Usage Observatory:
+https://github.com/maximelefrancois86/sosa-ssn-observatory
+
+Copyright (c) 2026 Maxime Lefrançois, Mines Saint-Étienne
+Licensed under the MIT License (see LICENSE-MIT.txt).
+
+Oxigraph is licensed under MIT OR Apache-2.0.
+YASGUI is licensed under the MIT License.
